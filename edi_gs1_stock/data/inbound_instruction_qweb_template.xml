@@ -100,8 +100,8 @@
                                 </t>
                             </avpList>
                             <plannedReceiptQuantity
-                                t-att="ship_item.plannedReceiptQuantity.attrs"
-                                t-esc="ship_item.plannedReceiptQuantity.value"
+                                t-att="ship_item._plannedQty.attrs"
+                                t-esc="ship_item._plannedQty.value"
                                 measurementUnitCode="KGM"
                             >300.0</plannedReceiptQuantity>
                         </warehousingInboundInstructionShipmentItem>
