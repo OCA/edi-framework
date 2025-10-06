@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 17.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2025-09-15 08:42+0000\n"
+"PO-Revision-Date: 2025-10-07 09:43+0000\n"
 "Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: none\n"
 "Language: it\n"
@@ -243,7 +243,7 @@ msgstr "Ricevuto ACK su"
 #. module: edi_core_oca
 #: model:ir.model,name:edi_core_oca.model_edi_exchange_consumer_mixin
 msgid "Abstract record where exchange records can be assigned"
-msgstr "Record astratto dove i recod di scambio possono essere assegnati"
+msgstr "Record astratto dove i record di scambio possono essere assegnati"
 
 #. module: edi_core_oca
 #: model:ir.model.fields,field_description:edi_core_oca.field_edi_exchange_record__ack_expected
@@ -348,7 +348,7 @@ msgid ""
 "Auto generate output for records missing their payload. If active, a cron "
 "will take care of generating the output when not set yet. "
 msgstr ""
-"Genera automaticamento l'output per i record che hanno perso il loro "
+"Genera automaticamente l'output per i record che hanno perso il loro "
 "contenuto. Se attiva, un cron gestirà la generazione dell'output quando non "
 "ancora impostato. "
 
@@ -416,7 +416,7 @@ msgstr "Annulla"
 #. module: edi_core_oca
 #: model:ir.model.fields,field_description:edi_core_oca.field_edi_exchange_type__check_model_id
 msgid "Checker"
-msgstr ""
+msgstr "Controllore"
 
 #. module: edi_core_oca
 #: model:ir.model.fields,field_description:edi_core_oca.field_edi_backend__backend_type_code
@@ -628,37 +628,37 @@ msgstr "Mixin ID EDI"
 #. module: edi_core_oca
 #: model:ir.model,name:edi_core_oca.model_edi_oca_handler_check
 msgid "EDI OCA Handler Check"
-msgstr ""
+msgstr "Controllo handler OCA EDI"
 
 #. module: edi_core_oca
 #: model:ir.model,name:edi_core_oca.model_edi_oca_handler_generate
 msgid "EDI OCA Handler Generate"
-msgstr ""
+msgstr "Genera handler OCA EDI"
 
 #. module: edi_core_oca
 #: model:ir.model,name:edi_core_oca.model_edi_oca_handler_input_validate
 msgid "EDI OCA Handler Input Validate"
-msgstr ""
+msgstr "Validazione ingresso handler OCA EDI"
 
 #. module: edi_core_oca
 #: model:ir.model,name:edi_core_oca.model_edi_oca_handler_output_validate
 msgid "EDI OCA Handler Output Validate"
-msgstr ""
+msgstr "Validazione uscita handler OCA EDI"
 
 #. module: edi_core_oca
 #: model:ir.model,name:edi_core_oca.model_edi_oca_handler_process
 msgid "EDI OCA Handler Process"
-msgstr ""
+msgstr "Processo handler OCA EDI"
 
 #. module: edi_core_oca
 #: model:ir.model,name:edi_core_oca.model_edi_oca_handler_receive
 msgid "EDI OCA Handler Receive"
-msgstr ""
+msgstr "Ricezione handler OCA EDI"
 
 #. module: edi_core_oca
 #: model:ir.model,name:edi_core_oca.model_edi_oca_handler_send
 msgid "EDI OCA Handler Send"
-msgstr ""
+msgstr "Invio handler OCA EDI"
 
 #. module: edi_core_oca
 #: model:ir.model,name:edi_core_oca.model_edi_exchange_record
@@ -981,7 +981,7 @@ msgstr "Scambi - in attesa"
 #. module: edi_core_oca
 #: model_terms:ir.ui.view,arch_db:edi_core_oca.edi_exchange_type_view_form
 msgid "Execution handlers"
-msgstr ""
+msgstr "Esecuzione handler"
 
 #. module: edi_core_oca
 #: model:ir.model.fields,field_description:edi_core_oca.field_edi_exchange_record__external_identifier
@@ -1069,9 +1069,8 @@ msgstr "Genera record di scambio"
 
 #. module: edi_core_oca
 #: model:ir.model.fields,field_description:edi_core_oca.field_edi_exchange_type__generate_model_id
-#, fuzzy
 msgid "Generator"
-msgstr "Genera"
+msgstr "Generatore"
 
 #. module: edi_core_oca
 #: model_terms:ir.ui.view,arch_db:edi_core_oca.edi_exchange_record_view_search
@@ -1179,7 +1178,7 @@ msgstr "Input"
 #. module: edi_core_oca
 #: model:ir.model.fields,field_description:edi_core_oca.field_edi_exchange_type__input_validate_model_id
 msgid "Input Validator"
-msgstr ""
+msgstr "Validatore ingresso"
 
 #. module: edi_core_oca
 #: model:ir.model.fields,help:edi_core_oca.field_edi_id_mixin__edi_id
@@ -1189,38 +1188,37 @@ msgstr "Identificatore interno o esterno per i record."
 #. module: edi_core_oca
 #: model:ir.model.fields,field_description:edi_core_oca.field_ir_model__is_edi_checker
 msgid "Is Edi Checker"
-msgstr ""
+msgstr "È un controllore EDI"
 
 #. module: edi_core_oca
 #: model:ir.model.fields,field_description:edi_core_oca.field_ir_model__is_edi_generator
 msgid "Is Edi Generator"
-msgstr ""
+msgstr "È un generatore EDI"
 
 #. module: edi_core_oca
 #: model:ir.model.fields,field_description:edi_core_oca.field_ir_model__is_edi_input_validator
 msgid "Is Edi Input Validator"
-msgstr ""
+msgstr "È un validatore ingresso EDI"
 
 #. module: edi_core_oca
 #: model:ir.model.fields,field_description:edi_core_oca.field_ir_model__is_edi_output_validator
 msgid "Is Edi Output Validator"
-msgstr ""
+msgstr "È un validatore uscita EDI"
 
 #. module: edi_core_oca
 #: model:ir.model.fields,field_description:edi_core_oca.field_ir_model__is_edi_processor
 msgid "Is Edi Processor"
-msgstr ""
+msgstr "È un elaboratore EDI"
 
 #. module: edi_core_oca
 #: model:ir.model.fields,field_description:edi_core_oca.field_ir_model__is_edi_receiver
-#, fuzzy
 msgid "Is Edi Receiver"
-msgstr "Ricevuto"
+msgstr "È un ricevitore EDI"
 
 #. module: edi_core_oca
 #: model:ir.model.fields,field_description:edi_core_oca.field_ir_model__is_edi_sender
 msgid "Is Edi Sender"
-msgstr ""
+msgstr "È un mittente EDI"
 
 #. module: edi_core_oca
 #: model:ir.model.fields,field_description:edi_core_oca.field_edi_exchange_record__message_is_follower
@@ -1306,9 +1304,8 @@ msgstr ""
 
 #. module: edi_core_oca
 #: model:ir.model,name:edi_core_oca.model_ir_model
-#, fuzzy
 msgid "Models"
-msgstr "Modello"
+msgstr "Modelli"
 
 #. module: edi_core_oca
 #: model:ir.model.fields,field_description:edi_core_oca.field_edi_backend__name
@@ -1329,7 +1326,7 @@ msgstr "Nuovo"
 #. odoo-python
 #: code:addons/edi_core_oca/models/edi_backend.py:0
 msgid "No handler for %(action)s"
-msgstr ""
+msgstr "Nessun handler per %(action)s"
 
 #. module: edi_core_oca
 #: model:ir.model.fields,field_description:edi_core_oca.field_edi_exchange_record__message_needaction_counter
@@ -1381,7 +1378,7 @@ msgstr "Output ha inviato auto elaborato"
 #. module: edi_core_oca
 #: model:ir.model.fields,field_description:edi_core_oca.field_edi_exchange_type__output_validate_model_id
 msgid "Output Validator"
-msgstr ""
+msgstr "Validatore uscita"
 
 #. module: edi_core_oca
 #: model:ir.model.fields,field_description:edi_core_oca.field_edi_exchange_record__parent_id
@@ -1413,9 +1410,8 @@ msgstr "Processato"
 
 #. module: edi_core_oca
 #: model:ir.model.fields,field_description:edi_core_oca.field_edi_exchange_type__process_model_id
-#, fuzzy
 msgid "Processor"
-msgstr "Processato"
+msgstr "Processore"
 
 #. module: edi_core_oca
 #: model:ir.model.fields,field_description:edi_core_oca.field_edi_exchange_type__quick_exec
@@ -1435,9 +1431,8 @@ msgstr "Ricevuto"
 
 #. module: edi_core_oca
 #: model:ir.model.fields,field_description:edi_core_oca.field_edi_exchange_type__receive_model_id
-#, fuzzy
 msgid "Receiver"
-msgstr "Ricevuto"
+msgstr "Ricevitore"
 
 #. module: edi_core_oca
 #: model:ir.ui.menu,name:edi_core_oca.menu_edi_exchange_record_recent
@@ -1567,7 +1562,7 @@ msgstr "Regole per gestire scambi e UI automaticamente"
 #. module: edi_core_oca
 #: model:ir.model.fields,field_description:edi_core_oca.field_edi_exchange_type__send_model_id
 msgid "Sender"
-msgstr ""
+msgstr "Mittente"
 
 #. module: edi_core_oca
 #: model:ir.model.fields.selection,name:edi_core_oca.selection__edi_exchange_record__edi_exchange_state__output_sent
