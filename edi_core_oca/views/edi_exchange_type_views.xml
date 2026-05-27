@@ -83,6 +83,7 @@
                                         name="process_model_id"
                                         invisible="direction != 'input'"
                                         options="{'no_create': True}"
+                                        required="direction == 'input'"
                                     />
                                     <field
                                         name="input_validate_model_id"
@@ -93,11 +94,13 @@
                                         name="generate_model_id"
                                         invisible="direction != 'output'"
                                         options="{'no_create': True}"
+                                        required="direction == 'output' and exchange_file_auto_generate"
                                     />
                                     <field
                                         name="send_model_id"
                                         invisible="direction != 'output'"
                                         options="{'no_create': True}"
+                                        required="direction == 'output'"
                                     />
                                     <field
                                         name="output_validate_model_id"
