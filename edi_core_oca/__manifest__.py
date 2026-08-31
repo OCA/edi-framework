@@ -51,6 +51,9 @@
             "edi_core_oca/static/src/xml/widget_edi.xml",
         ],
     },
-    "demo": ["demo/edi_backend_demo.xml"],
+    "demo": [
+        "demo/edi_backend_demo.xml",
+        "demo/edi_configuration_demo.xml",
+    ],
     "installable": True,
 }
