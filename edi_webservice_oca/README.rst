@@ -1,7 +1,3 @@
-.. image:: https://odoo-community.org/readme-banner-image
-   :target: https://odoo-community.org/get-involved?utm_source=readme
-   :alt: Odoo Community Association
-
 ==============
 EDI WebService
 ==============
@@ -17,7 +13,7 @@ EDI WebService
 .. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
-.. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
+.. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fedi--framework-lightgray.png?logo=github
@@ -32,56 +28,22 @@ EDI WebService
 
 |badge1| |badge2| |badge3| |badge4| |badge5|
 
-Plug webservice module within EDI framework. Allows to configure attach
-webservices on an EDI backend and/or on an exchange type.
+**Deprecated as a direct dependency.** This module is now just an
+umbrella kept to preserve existing installations: it depends on both
+``edi_webservice_core_oca`` (the ``webservice.backend`` link on
+``edi.backend``, no ``component`` dependency) and
+``edi_webservice_component_oca`` (the deprecated ``component``-based
+send integration), both of which used to be part of this module. A
+warning is logged on startup as a reminder.
+
+New code should depend on ``edi_webservice_core_oca`` directly, and
+additionally on ``edi_webservice_component_oca`` only if it actually
+uses the ``component``-based ``edi.webservice.send`` integration.
 
 **Table of contents**
 
 .. contents::
    :local:
-
-Configuration
-=============
-
-Go to "EDI -> Config -> Backends" and edit or create one. Find the tab
-"Webservice" and add a webservice. On the webservice record you can
-specify all the general parameters to connect to the service (see
-webservice README for more details).
-
-If you want to take full control on if/how the webservice is used you
-can do it via exchange type's advanced settings.
-
-Hence, assuming your webservice has a URL configured as
-\`\ https://my.endpoint/%7Bpath%7D\ \`:
-
-::
-
-   components:
-     send:
-       usage: webservice.send  # or any custom component usage inheriting from this
-       work_ctx:
-         webservice:
-           method: post  # mandatory
-           url_params:
-             path: endpoint1/foo
-
-For each call related to this type, you'll get a POST request against
-https://my.endpoint/endpoint/foo.
-
-``url_params`` can contain all the keys need for URL interpolation.
-
-In addition, you can user ``url`` to override the full url used for the
-call per exchange type.
-
-If you want to send data as bytes you can use the option send_as_bytes
-like:
-
-::
-
-   [...]
-         webservice:
-           send_as_bytes: true
-   [...]
 
 Bug Tracker
 ===========
