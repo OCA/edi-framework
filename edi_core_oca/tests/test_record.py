@@ -262,3 +262,48 @@ class EDIRecordTestCase(EDIBackendCommonTestCase):
         message = self.partner.message_ids[0]
         self.assertIn("Test notification", message.body)
         self.assertIn(f"/odoo/edi-exchange-records/{record.id}", message.body)
+
+    def test_notify_related_record_policy_default(self):
+        """Notes of every level are posted by default."""
+        record = self.backend.create_record(
+            "test_csv_output", {"model": self.partner._name, "res_id": self.partner.id}
+        )
+        self.assertEqual(record.type_id.notify_related_record_policy, "always")
+        for level in ("info", "warning", "error"):
+            messages = self.partner.message_ids
+            record._notify_related_record(f"Note {level}", level=level)
+            new_message = self.partner.message_ids - messages
+            self.assertEqual(len(new_message), 1)
+            self.assertIn(f"Note {level}", new_message.body)
+
+    def test_notify_related_record_policy_levels(self):
+        """Each policy posts the notes of its levels only."""
+        record = self.backend.create_record(
+            "test_csv_output", {"model": self.partner._name, "res_id": self.partner.id}
+        )
+        expected = {
+            "always": {"info", "warning", "error"},
+            "level_warning": {"warning", "error"},
+            "level_error": {"error"},
+            "never": set(),
+        }
+        for policy, levels in expected.items():
+            record.type_id.notify_related_record_policy = policy
+            for level in ("info", "warning", "error"):
+                with self.subTest(policy=policy, level=level):
+                    messages = self.partner.message_ids
+                    record._notify_related_record(f"{policy} {level}", level=level)
+                    posted = len(self.partner.message_ids - messages)
+                    self.assertEqual(posted, 1 if level in levels else 0)
+
+    def test_notify_related_record_unknown_level_is_posted(self):
+        """A note of an unknown level is posted, whatever the policy."""
+        record = self.backend.create_record(
+            "test_csv_output", {"model": self.partner._name, "res_id": self.partner.id}
+        )
+        record.type_id.notify_related_record_policy = "level_error"
+        messages = self.partner.message_ids
+        record._notify_related_record("Unknown level note", level="critical")
+        new_message = self.partner.message_ids - messages
+        self.assertEqual(len(new_message), 1)
+        self.assertIn("Unknown level note", new_message.body)
