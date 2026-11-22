@@ -168,3 +168,19 @@ Typical use cases:
 - Switching between EDI and email delivery based on partner
   preferences
 
+
+## Notes on the related records
+
+Each step of an exchange (generated, sent, processed...) posts a note on
+the records the exchange relates to. For frequent exchanges these notes
+bury the chatter of the records: set the *Notify related records policy*
+of the exchange type to restrict them:
+
+- *Always*: every note (default)
+- *Warnings and errors*: skip the notes of the successful steps
+- *Errors only*
+- *Never*
+
+Other modules can add policies by extending the selection of
+`notify_related_record_policy` and implementing them in
+`edi.exchange.record._must_notify_related_record`.
