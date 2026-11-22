@@ -223,6 +223,21 @@ class EDIExchangeType(models.Model):
         "(default is always 'Raise Error').",
     )
     allow_empty_files_on_receive = fields.Boolean(string="Allow Empty Files")
+    notify_related_record_policy = fields.Selection(
+        selection=[
+            ("always", "Always"),
+            ("level_warning", "Warnings and errors"),
+            ("level_error", "Errors only"),
+            ("never", "Never"),
+        ],
+        default="always",
+        required=True,
+        help="Which notes are posted on the related records by the exchanges "
+        "of this type. Restrict them for frequent exchanges, whose notes "
+        "would bury the chatter of their records. "
+        "'Warnings and errors' and 'Errors only' post the notes of that level "
+        "or higher.",
+    )
 
     _code_uniq = models.Constraint(
         "unique(code, backend_id)", "The code must be unique per backend"
