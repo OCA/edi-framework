@@ -19,8 +19,8 @@ msgstr ""
 #. module: edi_exchange_deduplicate_oca
 #: model:ir.model.fields,help:edi_exchange_deduplicate_oca.field_edi_exchange_type__deduplicate_on_send
 msgid ""
-"Before sending an exchange record, check if a fresher one does not exist for"
-" same record; if so, mark oldest one as obsolete."
+"Before sending an exchange record, check if a fresher one does not exist for "
+"same record; if so, mark oldest one as obsolete."
 msgstr ""
 "Prima di inviare un record di scambio, controlla se ne esiste uno più "
 "recente per lo stesso record; se così, marca il vecchio come obsoleto."
@@ -62,21 +62,16 @@ msgstr "Record di scambio EDI"
 
 #. module: edi_exchange_deduplicate_oca
 #: model:ir.actions.server,name:edi_exchange_deduplicate_oca.cron_edi_backend_delete_obsolete_records_ir_actions_server
-#: model:ir.cron,cron_name:edi_exchange_deduplicate_oca.cron_edi_backend_delete_obsolete_records
 msgid "EDI exchange delete obsolete records"
 msgstr "Scambio EDI cancella record obsoleti"
-
-#. module: edi_exchange_deduplicate_oca
-#: model:ir.model.fields,field_description:edi_exchange_deduplicate_oca.field_edi_exchange_record__edi_exchange_state
-msgid "Exchange state"
-msgstr "Stato scambio"
 
 #. module: edi_exchange_deduplicate_oca
 #: model:ir.model.fields,help:edi_exchange_deduplicate_oca.field_edi_exchange_record__block_obsolescence
 msgid "Flag record that can never be marked as obsolete"
 msgstr "Segna record che non devono mai essere marcati obsoleti"
 
-#. module: edi_exchange_deduplicate_oca
-#: model:ir.model.fields.selection,name:edi_exchange_deduplicate_oca.selection__edi_exchange_record__edi_exchange_state__obsolete
-msgid "Obsolete"
-msgstr "Obsoleto"
+#~ msgid "Exchange state"
+#~ msgstr "Stato scambio"
+
+#~ msgid "Obsolete"
+#~ msgstr "Obsoleto"
