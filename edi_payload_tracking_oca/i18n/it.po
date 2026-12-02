@@ -13,7 +13,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: it\n"
-"PO-Revision-Date: 2026-11-23 11:46+0000\n"
+"PO-Revision-Date: 2026-12-02 12:46+0000\n"
 "X-Generator: Weblate 2026.11.2\n"
 
 #. module: edi_payload_tracking_oca
@@ -35,12 +35,12 @@ msgstr "Nome visualizzato"
 #. module: edi_payload_tracking_oca
 #: model:ir.model,name:edi_payload_tracking_oca.model_edi_payload_consumer_mixin
 msgid "EDI exported payload consumer mixin"
-msgstr "Mixin del consumatore del carico esportato EDI"
+msgstr "Mixin del consumatore del contenuto esportato EDI"
 
 #. module: edi_payload_tracking_oca
 #: model:ir.model,name:edi_payload_tracking_oca.model_edi_payload_output
 msgid "EDI payload output"
-msgstr "Carico EDI in uscita"
+msgstr "Contenuto EDI in uscita"
 
 #. module: edi_payload_tracking_oca
 #: model:ir.model.fields,field_description:edi_payload_tracking_oca.field_edi_payload_consumer_mixin__id
@@ -66,12 +66,12 @@ msgstr "Modello"
 #. module: edi_payload_tracking_oca
 #: model:ir.model.constraint,message:edi_payload_tracking_oca.constraint_edi_payload_output_record_uniq
 msgid "Only one exported payload is allowed per record."
-msgstr "È consentito un solo carico esportato per record."
+msgstr "È consentito un solo contenuto esportato per record."
 
 #. module: edi_payload_tracking_oca
 #: model:ir.model.fields,field_description:edi_payload_tracking_oca.field_edi_payload_output__payload
 msgid "Payload"
-msgstr "Carico"
+msgstr "Contenuto"
 
 #. module: edi_payload_tracking_oca
 #: model:ir.model.fields,field_description:edi_payload_tracking_oca.field_edi_payload_output__res_id
