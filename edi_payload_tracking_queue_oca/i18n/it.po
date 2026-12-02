@@ -13,7 +13,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: it\n"
-"PO-Revision-Date: 2026-11-23 11:46+0000\n"
+"PO-Revision-Date: 2026-12-02 12:46+0000\n"
 "X-Generator: Weblate 2026.11.2\n"
 
 #. module: edi_payload_tracking_queue_oca
@@ -24,7 +24,7 @@ msgstr "Nome visualizzato"
 #. module: edi_payload_tracking_queue_oca
 #: model:ir.model,name:edi_payload_tracking_queue_oca.model_edi_payload_output
 msgid "EDI payload output"
-msgstr "Carico EDI in uscita"
+msgstr "Contenuto EDI in uscita"
 
 #. module: edi_payload_tracking_queue_oca
 #: model:ir.model.fields,field_description:edi_payload_tracking_queue_oca.field_edi_payload_output__id
