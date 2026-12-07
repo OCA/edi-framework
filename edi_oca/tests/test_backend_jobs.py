@@ -180,6 +180,37 @@ class EDIBackendTestJobsCase(EDIBackendCommonTestCase, JobMixin):
         input_record.with_delay().action_exchange_process().on_fail(exc_vals)
         self.assertEqual(input_record.edi_exchange_state, "input_processed_error")
 
+    def test_on_fail_job_non_string_message(self):
+        # The message is the first argument of the exception, which is the
+        # errno for an OSError, or may be missing altogether.
+        record = self._make_output_record()
+        job = record.with_delay().action_exchange_generate()
+        job.on_fail(
+            {
+                "exc_info": "Dummy traceback",
+                "exc_name": "PermissionError",
+                "exc_message": 13,
+            }
+        )
+        self.assertEqual(record.edi_exchange_state, "validate_error")
+        self.assertEqual(record.exchange_error, "PermissionError: 13")
+        job.on_fail(
+            {
+                "exc_info": "Dummy traceback",
+                "exc_name": "JobFoundDead",
+                "exc_message": None,
+            }
+        )
+        self.assertEqual(record.exchange_error, "JobFoundDead")
+        job.on_fail(
+            {
+                "exc_info": "Dummy traceback",
+                "exc_name": None,
+                "exc_message": "Something went wrong",
+            }
+        )
+        self.assertEqual(record.exchange_error, "Something went wrong")
+
     def test_on_fail_job_stops_output_sync(self):
         record = self._make_output_record()
         record.type_id.exchange_file_auto_generate = True
