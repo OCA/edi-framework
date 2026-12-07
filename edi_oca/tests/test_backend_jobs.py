@@ -7,6 +7,7 @@ from unittest import mock
 from requests.exceptions import ConnectionError as ReqConnectionError
 
 from odoo.addons.queue_job.exception import RetryableJobError
+from odoo.addons.queue_job.job import Job
 from odoo.addons.queue_job.tests.common import JobMixin
 
 from .common import EDIBackendCommonTestCase
@@ -132,3 +133,69 @@ class EDIBackendTestJobsCase(EDIBackendCommonTestCase, JobMixin):
         # Check related jobs
         record.invalidate_recordset()
         self.assertEqual(created, self._get_related_jobs(record))
+
+    def _make_output_record(self):
+        vals = {
+            "model": self.partner._name,
+            "res_id": self.partner.id,
+        }
+        return self.backend.create_record("test_csv_output", vals)
+
+    def test_on_fail_job(self):
+        record = self._make_output_record()
+        self.assertEqual(record.edi_exchange_state, "new")
+        job = record.with_delay().action_exchange_generate()
+        exc_vals = {
+            "exc_info": "Dummy traceback",
+            "exc_name": "Dummy exception",
+            "exc_message": "Dummy message",
+        }
+        job.on_fail(exc_vals)
+        self.assertEqual(record.edi_exchange_state, "validate_error")
+        self.assertEqual(
+            record.exchange_error,
+            ": ".join([exc_vals["exc_name"], exc_vals["exc_message"]]),
+        )
+        self.assertEqual(record.exchange_error_traceback, exc_vals["exc_info"])
+
+    def test_on_fail_job_states(self):
+        record = self._make_output_record()
+        exc_vals = {
+            "exc_info": "Dummy traceback",
+            "exc_name": "Dummy exception",
+            "exc_message": "Dummy message",
+        }
+        record.with_delay().action_exchange_send().on_fail(exc_vals)
+        self.assertEqual(record.edi_exchange_state, "output_error_on_send")
+        input_record = self.backend.create_record(
+            "test_csv_input",
+            {
+                "model": self.partner._name,
+                "res_id": self.partner.id,
+                "edi_exchange_state": "input_pending",
+            },
+        )
+        input_record.with_delay().action_exchange_receive().on_fail(exc_vals)
+        self.assertEqual(input_record.edi_exchange_state, "input_receive_error")
+        input_record.with_delay().action_exchange_process().on_fail(exc_vals)
+        self.assertEqual(input_record.edi_exchange_state, "input_processed_error")
+
+    def test_on_fail_job_stops_output_sync(self):
+        record = self._make_output_record()
+        record.type_id.exchange_file_auto_generate = True
+        exc_vals = {"exc_info": "tb", "exc_name": "ValidationError", "exc_message": "m"}
+        job_counter = self.job_counter()
+        self.backend._check_output_exchange_sync(skip_send=True)
+        generate_job = job_counter.search_created()
+        self.assertEqual(len(generate_job), 1)
+        # A failed generate leaves the record in "new": the next sync retries it
+        generate_job.state = "failed"
+        self.backend._check_output_exchange_sync(skip_send=True)
+        generate_job = job_counter.search_created() - generate_job
+        self.assertEqual(len(generate_job), 1)
+        generate_job.state = "failed"
+        Job.load(self.env, generate_job.uuid).on_fail(exc_vals)
+        self.assertEqual(record.edi_exchange_state, "validate_error")
+        created_before = job_counter.search_created()
+        self.backend._check_output_exchange_sync(skip_send=True)
+        self.assertEqual(job_counter.search_created(), created_before)
