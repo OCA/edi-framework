@@ -2,11 +2,11 @@
 # @author: Simone Orsi <simone.orsi@camptocamp.com>
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
-import base64
 import json
 import os
 import unittest
 
+from odoo import Command
 from odoo.tests import HttpCase, RecordCapturer
 
 from .common import EDIEndpointTestMixin
@@ -17,7 +17,6 @@ class EDIEndpointHttpCase(HttpCase, EDIEndpointTestMixin):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls._setup_env()
         cls._setup_records()
         # Sync only the endpoints under test to avoid re-registering unrelated
         # demo routes that may already exist in the route registry.
@@ -25,7 +24,7 @@ class EDIEndpointHttpCase(HttpCase, EDIEndpointTestMixin):
 
     def tearDown(self):
         # Clear routing cache so each test starts clean
-        self.env.registry.clear_cache("routing")
+        self.env.transaction.invalidate_ormcache("routing")
         super().tearDown()
 
     def _make_request(self, route, headers=None, data=None):
@@ -58,4 +57,26 @@ class EDIEndpointHttpCase(HttpCase, EDIEndpointTestMixin):
         record = capture.records
         self.assertEqual(record.identifier, payload["id"])
         self.assertEqual(record.edi_exchange_state, "input_received")
-        self.assertEqual(base64.b64decode(record.exchange_file), body)
+        self.assertEqual(record.exchange_file.content, body)
+
+    def test_handle_exec_create_exchange_record_internal_user(self):
+        user = self.env["res.users"].create(
+            {
+                "name": "EDI endpoint user",
+                "login": "edi_endpoint_user",
+                "password": "edi_endpoint_user",
+                "group_ids": [Command.set([self.env.ref("base.group_user").id])],
+            }
+        )
+        self.authenticate(user.login, user.login)
+        body = b"payload"
+        with RecordCapturer(self.env["edi.exchange.record"], []) as capture:
+            response = self.url_open(
+                "/edi/demo/create",
+                headers={"Content-Type": "application/json"},
+                data=body,
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(capture.records), 1)
+        self.assertEqual(capture.records.exchange_file.content, body)
+        self.assertEqual(capture.records.edi_exchange_state, "input_received")

@@ -4,19 +4,16 @@
 
 {
     "name": "EDI endpoint",
-    "summary": """
-    Base module allowing configuration of custom endpoints for EDI framework.
-    """,
-    "version": "19.0.1.2.0",
+    "summary": "Configure custom endpoints for the EDI framework",
+    "version": "20.0.1.0.0",
     "development_status": "Beta",
     "license": "LGPL-3",
     "website": "https://github.com/OCA/edi-framework",
     "author": "Camptocamp,Odoo Community Association (OCA)",
     "depends": ["base_edi", "edi_core_oca", "endpoint"],
     "data": [
+        "security/ir.access.csv",
         "data/server_action.xml",
-        "security/ir.model.access.csv",
-        "security/ir_rule.xml",
         "views/edi_backend_views.xml",
         "views/edi_endpoint_views.xml",
         "views/edi_exchange_record_views.xml",

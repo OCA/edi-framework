@@ -1,1 +1,2 @@
 - Simone Orsi \<<simone.orsi@camptocamp.com>\>
+- Jasmin Solanki \<<jasmin.solanki@forgeflow.com>\>

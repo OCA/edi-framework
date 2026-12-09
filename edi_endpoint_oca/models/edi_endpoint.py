@@ -1,12 +1,11 @@
 # Copyright 2021 Camptocamp SA
 # @author: Simone Orsi <simone.orsi@camptocamp.com>
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
-import base64
-
 import werkzeug
 
 from odoo import api, exceptions, fields, models
 from odoo.tools import safe_eval
+from odoo.tools.binary import BinaryBytes
 
 
 class EDIEndpoint(models.Model):
@@ -16,7 +15,7 @@ class EDIEndpoint(models.Model):
     """
 
     _name = "edi.endpoint"
-    _inherit = ["endpoint.mixin"]
+    _inherit = "endpoint.mixin"
     _description = "EDI Endpoint"
 
     _endpoint_route_prefix = "/edi"
@@ -65,7 +64,7 @@ class EDIEndpoint(models.Model):
         if file_content:
             if not isinstance(file_content, bytes):
                 file_content = bytes(file_content, encoding)
-            vals["exchange_file"] = base64.b64encode(file_content)
+            vals["exchange_file"] = BinaryBytes(file_content)
             vals["edi_exchange_state"] = "input_received"
 
         rec = self.backend_id.create_record(self.exchange_type_id.code, vals)

@@ -2,9 +2,7 @@
 # @author: Simone Orsi <simone.orsi@camptocamp.com>
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
-import base64
-
-from odoo import exceptions
+from odoo import Command, exceptions
 
 from .common import EDIEndpointCommonTestCase
 
@@ -54,4 +52,38 @@ class TestEndpoint(EDIEndpointCommonTestCase):
     def test_create_exchange_record_with_file_content(self):
         content = "This is a test"
         rec = self.endpoint.create_exchange_record(file_content=content)
-        self.assertEqual(base64.b64decode(rec.exchange_file).decode("utf-8"), content)
+        self.assertEqual(rec.exchange_file.content.decode("utf-8"), content)
+
+    def test_access_and_multi_company(self):
+        company2 = self.env["res.company"].create({"name": "EDI company 2"})
+        manager = self.env["res.users"].create(
+            {
+                "name": "EDI manager",
+                "login": "edi_endpoint_manager",
+                "group_ids": [
+                    Command.set([self.env.ref("base_edi.group_edi_manager").id])
+                ],
+                "company_ids": [Command.set([company2.id])],
+                "company_id": company2.id,
+            }
+        )
+        user = self.env["res.users"].create(
+            {
+                "name": "EDI user",
+                "login": "edi_endpoint_user",
+                "group_ids": [Command.set([self.env.ref("base.group_user").id])],
+            }
+        )
+        other_company = self.endpoint.copy(
+            {"route": "/other", "company_id": self.env.company.id}
+        )
+        shared = self.endpoint.copy({"route": "/shared", "company_id": False})
+        endpoints = other_company | shared
+        with self.subTest(case="manager only sees own company and shared"):
+            visible = endpoints.with_user(manager)._filtered_access("read")
+            self.assertEqual(visible, shared)
+        with (
+            self.subTest(case="plain internal user has no access"),
+            self.assertRaises(exceptions.AccessError),
+        ):
+            shared.with_user(user).check_access("read")

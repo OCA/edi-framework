@@ -1,19 +1,10 @@
 # Copyright 2026 Camptocamp SA
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
-from odoo.tests.common import TransactionCase
+from odoo.addons.base.tests.common import BaseCommon
 
 
 class EDIEndpointTestMixin:
-    @classmethod
-    def _setup_context(cls, **kw):
-        return dict(cls.env.context, tracking_disable=True, **kw)
-
-    @classmethod
-    def _setup_env(cls, ctx=None):
-        ctx = ctx or {}
-        cls.env = cls.env(context=cls._setup_context(**ctx))
-
     @classmethod
     def _setup_records(cls):
         cls.BackendType = cls.env["edi.backend.type"]
@@ -134,9 +125,10 @@ class EDIEndpointTestMixin:
         )
 
 
-class EDIEndpointCommonTestCase(TransactionCase, EDIEndpointTestMixin):
+class EDIEndpointCommonTestCase(BaseCommon, EDIEndpointTestMixin):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls._setup_env()
         cls._setup_records()
