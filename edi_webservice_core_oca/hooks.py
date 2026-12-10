@@ -32,6 +32,17 @@ def pre_init_hook(env):
     )
 
 
+def uninstall_hook(env):
+    """Remove the Webservice User group implied by the EDI User group.
+
+    The implication is a link added to a group of another module: it would
+    stay after uninstalling this module, with the group given to the EDI users.
+    """
+    env.ref("base_edi.group_edi_user")._remove_group(
+        env.ref("webservice_core.group_webservice_user")
+    )
+
+
 def migrate_component_based_exchange_types(env, types=None, handler_model=None):
     """Convert exchange types off the `component`-based webservice send.
 

@@ -15,6 +15,7 @@
     "website": "https://github.com/OCA/edi-framework",
     "depends": ["edi_core_oca", "webservice_core"],
     "data": [
+        "security/edi_groups.xml",
         "views/edi_backend.xml",
         "views/edi_exchange_type.xml",
         "views/webservice_endpoint.xml",
@@ -22,4 +23,5 @@
     ],
     "demo": ["demo/edi_backend.xml"],
     "pre_init_hook": "pre_init_hook",
+    "uninstall_hook": "uninstall_hook",
 }
