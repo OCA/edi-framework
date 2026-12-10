@@ -15,8 +15,9 @@ Hence, assuming your webservice has a URL configured as
         work_ctx:
           webservice:
             method: post  # mandatory
-            url_params:
-              path: endpoint1/foo
+            kwargs:
+              url_params:
+                path: endpoint1/foo
 
 For each call related to this type, you'll get a POST request against
 https://my.endpoint/endpoint/foo.
