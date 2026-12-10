@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-07-07 10:46+0000\n"
+"PO-Revision-Date: 2026-12-10 18:46+0000\n"
 "Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: none\n"
 "Language: it\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: edi_queue_oca
 #: model:ir.model.fields,help:edi_queue_oca.field_edi_exchange_type__job_eta_enabled
@@ -40,6 +40,12 @@ msgid ""
 "{type_code}, {backend} (backend name), {record} (name of the related "
 "record). Leave empty to keep the default job description."
 msgstr ""
+"Descrizione dei lavori in coda relativi ai record di scambio di questo tipo, "
+"ad es. 'Elaborazione resoconto di inventario {identifier}'. Segnaposto "
+"disponibili: {identifier}, {external_identifier}, {type} (nome del tipo di "
+"scambio), {type_code}, {backend} (nome del backend), {record} (nome del "
+"record correlato). Lasciare vuoto per mantenere la descrizione predefinita "
+"del job."
 
 #. module: edi_queue_oca
 #: model:ir.model.fields,field_description:edi_queue_oca.field_edi_backend__display_name
@@ -107,6 +113,8 @@ msgid ""
 "Invalid job description pattern \"%(pattern)s\": %(error)s. Allowed "
 "placeholders: %(placeholders)s."
 msgstr ""
+"Modello di descrizione del lavoro non valido \"%(pattern)s\": %(error)s. "
+"Segnaposto consentiti: %(placeholders)s."
 
 #. module: edi_queue_oca
 #: model:ir.model.fields,field_description:edi_queue_oca.field_edi_exchange_type__job_channel_id
@@ -116,7 +124,7 @@ msgstr "Canale lavoro"
 #. module: edi_queue_oca
 #: model:ir.model.fields,field_description:edi_queue_oca.field_edi_exchange_type__job_description_pattern
 msgid "Job Description Pattern"
-msgstr ""
+msgstr "Schema descrizione lavoro"
 
 #. module: edi_queue_oca
 #: model:ir.model.fields,field_description:edi_queue_oca.field_edi_exchange_type__job_priority
