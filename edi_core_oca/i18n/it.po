@@ -968,6 +968,12 @@ msgstr "Stato scambio"
 #. module: edi_core_oca
 #. odoo-python
 #: code:addons/edi_core_oca/models/edi_exchange_record.py:0
+msgid "Exchange state checked"
+msgstr ""
+
+#. module: edi_core_oca
+#. odoo-python
+#: code:addons/edi_core_oca/models/edi_exchange_record.py:0
 msgid "Exchange state must respect direction!"
 msgstr "Lo stato dello scambio deve rispettare la direzione!"
 
@@ -1332,6 +1338,11 @@ msgid "Last Updated on"
 msgstr "Ultimo aggiornamento il"
 
 #. module: edi_core_oca
+#: model:ir.model.fields,field_description:edi_core_oca.field_edi_exchange_type__log_state_check
+msgid "Log state checks"
+msgstr ""
+
+#. module: edi_core_oca
 #: model:ir.model.fields,field_description:edi_core_oca.field_edi_exchange_record__message_has_error
 msgid "Message Delivery error"
 msgstr "Errore di consegna messaggio"
@@ -1497,6 +1508,14 @@ msgstr "Partner"
 #: model_terms:ir.ui.view,arch_db:edi_core_oca.edi_exchange_record_view_search
 msgid "Pending"
 msgstr "In attesa"
+
+#. module: edi_core_oca
+#: model:ir.model.fields,help:edi_core_oca.field_edi_exchange_type__log_state_check
+msgid ""
+"Post a note on the exchange record every time its state is checked by the "
+"Checker, even if nothing changed. Useful to keep a trace of the checks done "
+"until the record is resolved."
+msgstr ""
 
 #. module: edi_core_oca
 #: model:ir.model.fields.selection,name:edi_core_oca.selection__edi_exchange_record__edi_exchange_state__input_processed
@@ -1732,6 +1751,12 @@ msgstr "Esempio per validare lo stato e raccogliere i record da elaborare"
 #: model_terms:ir.ui.view,arch_db:edi_core_oca.edi_exchange_record_view_search
 msgid "State"
 msgstr "Stato"
+
+#. module: edi_core_oca
+#. odoo-python
+#: code:addons/edi_core_oca/models/edi_exchange_record.py:0
+msgid "State: %s"
+msgstr ""
 
 #. module: edi_core_oca
 #: model_terms:ir.ui.view,arch_db:edi_core_oca.edi_exchange_record_view_form
