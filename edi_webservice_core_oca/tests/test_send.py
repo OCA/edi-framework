@@ -5,6 +5,10 @@ from urllib.parse import urlparse
 import responses
 from requests import PreparedRequest, Session
 
+from odoo.exceptions import AccessError
+from odoo.tests.common import new_test_user
+
+from ..hooks import uninstall_hook
 from .common import TestEDIWebserviceCoreBase
 
 
@@ -75,3 +79,40 @@ class TestSend(TestEDIWebserviceCoreBase):
         self.backend.exchange_send(self.record)
         self.assertEqual(len(responses.calls), 1)
         self.assertEqual(responses.calls[0].request.body, "This is a simple file")
+
+    @responses.activate
+    def test_send_as_edi_user(self):
+        """An EDI user can send without access to the webservice credentials."""
+        user = new_test_user(
+            self.env,
+            login="edi_ws_sender",
+            groups="base.group_user,base_edi.group_edi_user",
+        )
+        url = "https://foo.test/push/here"
+        responses.add(responses.POST, url, body="{}")
+        result = self._get_handler().with_user(user).send(self.record.with_user(user))
+        self.assertEqual(result, b"{}")
+
+    def test_send_without_webservice_user_group(self):
+        """An internal user without the Webservice User group cannot send."""
+        user = new_test_user(self.env, login="no_ws_sender", groups="base.group_user")
+        with self.assertRaisesRegex(AccessError, "webservice"):
+            self._get_handler().with_user(user).send(self.record.with_user(user))
+
+    def test_edi_user_implies_webservice_user(self):
+        """The EDI User group gives the Webservice User group."""
+        group = self.env.ref("base_edi.group_edi_user")
+        ws_group = self.env.ref("webservice_core.group_webservice_user")
+        self.assertIn(ws_group, group.trans_implied_ids)
+
+    def test_uninstall_hook(self):
+        """Uninstalling the module removes the Webservice User group of EDI users."""
+        group = self.env.ref("base_edi.group_edi_user")
+        ws_group = self.env.ref("webservice_core.group_webservice_user")
+        user = new_test_user(
+            self.env, login="edi_user", groups="base_edi.group_edi_user"
+        )
+        self.assertIn(ws_group, user.groups_id)
+        uninstall_hook(self.env)
+        self.assertNotIn(ws_group, group.trans_implied_ids)
+        self.assertNotIn(ws_group, user.groups_id)
