@@ -128,7 +128,7 @@ class TestSend(TestEDIWebserviceCoreBase):
         """The EDI User group gives the Webservice User group."""
         group = self.env.ref("base_edi.group_edi_user")
         ws_group = self.env.ref("webservice_core.group_webservice_user")
-        self.assertIn(ws_group, group.trans_implied_ids)
+        self.assertIn(ws_group, group.all_implied_ids)
 
     def test_uninstall_hook(self):
         """Uninstalling the module removes the Webservice User group of EDI users."""
@@ -137,7 +137,7 @@ class TestSend(TestEDIWebserviceCoreBase):
         user = new_test_user(
             self.env, login="edi_user", groups="base_edi.group_edi_user"
         )
-        self.assertIn(ws_group, user.groups_id)
+        self.assertIn(ws_group, user.all_group_ids)
         uninstall_hook(self.env)
-        self.assertNotIn(ws_group, group.trans_implied_ids)
-        self.assertNotIn(ws_group, user.groups_id)
+        self.assertNotIn(ws_group, group.all_implied_ids)
+        self.assertNotIn(ws_group, user.all_group_ids)
