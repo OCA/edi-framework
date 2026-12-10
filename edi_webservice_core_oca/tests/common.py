@@ -9,17 +9,6 @@ class TestEDIWebserviceCoreBase(EDIBackendCommonTestCase):
     @classmethod
     def _setup_records(cls):  # pylint:disable=missing-return
         super()._setup_records()
-        cls.ws_backend = cls.env["webservice.backend"].create(
-            {
-                "name": "Demo backend",
-                "tech_name": "edi_demo_ws",
-                "protocol": "http",
-                "url": "https://foo.test/{endpoint}",
-                "content_type": "application/xml",
-                "auth_type": "none",
-            }
-        )
-        cls.backend.webservice_backend_id = cls.ws_backend
         cls.filedata = base64.b64encode(b"This is a simple file")
         vals = {
             "model": cls.partner._name,
@@ -55,4 +44,3 @@ class TestEDIWebserviceCoreBase(EDIBackendCommonTestCase):
             }
         )
         cls.record.type_id.webservice_endpoint_id = cls.endpoint
-        return result
