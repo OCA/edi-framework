@@ -17,9 +17,7 @@ class EDIWebserviceSend(Component):
     """
 
     _name = "edi.webservice.send"
-    _inherit = [
-        "edi.component.mixin",
-    ]
+    _inherit = "edi.component.mixin"
     _usage = "webservice.send"
 
     def __init__(self, work_context):

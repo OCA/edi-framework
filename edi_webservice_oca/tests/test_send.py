@@ -86,7 +86,7 @@ class TestSend(TestEDIWebserviceBase):
     def test_component_params(self):
         self.record.type_id.set_settings(self.settings2)
         component = self.backend._get_component(self.record, "send")
-        method, pargs, kwargs = component._get_call_params()
+        method, _pargs, kwargs = component._get_call_params()
         self.assertEqual(method, "post")
         self.assertEqual(len(kwargs), 2)
         self.assertEqual(kwargs["data"], "This is a simple file")
@@ -104,3 +104,14 @@ class TestSend(TestEDIWebserviceBase):
             responses.calls[0].request.headers["Content-Type"], "application/xml"
         )
         self.assertEqual(responses.calls[0].request.body, "This is a simple file")
+
+    @responses.activate
+    def test_component_send_full_response(self):
+        """A full `requests` response is reduced to its content."""
+        settings = self.settings2.replace(
+            "kwargs:", "kwargs:\n                  content_only: false"
+        )
+        self.record.type_id.set_settings(settings)
+        responses.add(responses.POST, "https://foo.test/push/here", body=b"OK")
+        component = self.backend._get_component(self.record, "send")
+        self.assertEqual(component.send(), b"OK")

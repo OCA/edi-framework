@@ -1,2 +1,4 @@
-Plug webservice module within EDI framework. Allows to configure attach
-webservices on an EDI backend and/or on an exchange type.
+Plug webservice module within EDI framework. Allows to attach a
+webservice to an EDI backend and to send the exchange records' files
+through it. The call can be tuned per exchange type via its advanced
+settings.
