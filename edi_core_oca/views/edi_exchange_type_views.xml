@@ -112,6 +112,10 @@
                                     name="check_model_id"
                                     options="{'no_create': True}"
                                 />
+                                <field
+                                    name="log_state_check"
+                                    invisible="not check_model_id"
+                                />
                             </group>
                         </page>
                         <page

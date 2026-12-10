@@ -67,7 +67,9 @@ class EDIBackendTestCronCase(EDIBackendCommonTestCase):
         Expected:
             - A note on the exchange says it was checked, and its new state.
         """
-        self.exchange_type_out.check_model_id = self.model
+        self.exchange_type_out.write(
+            {"check_model_id": self.model.id, "log_state_check": True}
+        )
         self.record1.edi_exchange_state = "output_sent"
         self.backend.with_context(
             fake_update_values={"edi_exchange_state": "output_sent_and_processed"}
@@ -78,12 +80,26 @@ class EDIBackendTestCronCase(EDIBackendCommonTestCase):
     @mute_logger(*LOGGERS)
     def test_check_state_logged_message(self):
         """The message the checker returns is logged on the exchange."""
-        self.exchange_type_out.check_model_id = self.model
+        self.exchange_type_out.write(
+            {"check_model_id": self.model.id, "log_state_check": True}
+        )
         self.record1.edi_exchange_state = "output_sent_and_error"
         self.backend.with_context(
             fake_output=EDIExchangeActionResult(message="Rejected: wrong IBAN")
         )._cron_check_output_exchange_sync()
         self.assertIn("Rejected: wrong IBAN", self.record1.message_ids[0].body)
+
+    @mute_logger(*LOGGERS)
+    def test_check_state_not_logged_by_default(self):
+        """Checks are not logged unless the exchange type asks for it."""
+        self.exchange_type_out.check_model_id = self.model
+        self.assertFalse(self.exchange_type_out.log_state_check)
+        self.record1.edi_exchange_state = "output_sent"
+        messages_before = self.record1.message_ids
+        self.backend.with_context(
+            fake_update_values={"edi_exchange_state": "output_sent_and_processed"}
+        )._cron_check_output_exchange_sync(skip_sent=False)
+        self.assertEqual(self.record1.message_ids, messages_before)
 
     @mute_logger(*LOGGERS)
     def test_exchange_generate_new_no_auto(self):
