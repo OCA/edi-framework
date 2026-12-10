@@ -557,6 +557,10 @@ class EDIExchangeRecord(models.Model):
 
         :param message: what the checker reported, if anything.
         """
+        # TODO: every check is logged on purpose (trace of all checks until
+        # the record is resolved), hence identical notes can pile up.
+        # If it becomes noisy, collapse consecutive identical notes
+        # (eg: update the last one with a counter / last check date).
         state = self._fields["edi_exchange_state"].convert_to_export(
             self.edi_exchange_state, self
         )

@@ -449,7 +449,8 @@ class EDIBackend(models.Model):
     def _exchange_output_check_state(self, exchange_record):
         """Check the state of a sent exchange, and log the check on it."""
         check_result = self._exchange_check(exchange_record)
-        exchange_record._log_state_check(check_result.message)
+        if exchange_record.type_id.log_state_check:
+            exchange_record._log_state_check(check_result.message)
         return check_result.output
 
     @EDIExchangeActionResult.wrap_result

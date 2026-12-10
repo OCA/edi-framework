@@ -312,11 +312,6 @@ msgid "Apply to this model"
 msgstr "Tillämpa på denna modell"
 
 #. module: edi_core_oca
-#: model:ir.actions.server,name:edi_core_oca.ir_cron_archive_old_edi_records_ir_actions_server
-msgid "Archive Old EDI Exchange Records"
-msgstr "Arkivera gamla EDI-utväxlingsposter"
-
-#. module: edi_core_oca
 #: model_terms:ir.ui.view,arch_db:edi_core_oca.edi_backend_view_form
 #: model_terms:ir.ui.view,arch_db:edi_core_oca.edi_backend_view_search
 #: model_terms:ir.ui.view,arch_db:edi_core_oca.edi_configuration_trigger_view_form
@@ -527,11 +522,6 @@ msgstr "Anpassad"
 #: model:ir.model.fields,field_description:edi_core_oca.field_edi_exchange_type__encoding_in_error_handler
 msgid "Decoding Error Handler"
 msgstr "Hantering av avkodningsfel"
-
-#. module: edi_core_oca
-#: model:ir.actions.server,name:edi_core_oca.ir_cron_delete_old_archived_edi_records_ir_actions_server
-msgid "Delete Old Archived EDI Exchange Records"
-msgstr "Ta bort gamla arkiverade EDI-utväxlingsposter"
 
 #. module: edi_core_oca
 #: model:ir.model.fields,help:edi_core_oca.field_edi_configuration__description
@@ -969,6 +959,12 @@ msgstr "Utväxlingsstatus"
 #. module: edi_core_oca
 #. odoo-python
 #: code:addons/edi_core_oca/models/edi_exchange_record.py:0
+msgid "Exchange state checked"
+msgstr ""
+
+#. module: edi_core_oca
+#. odoo-python
+#: code:addons/edi_core_oca/models/edi_exchange_record.py:0
 msgid "Exchange state must respect direction!"
 msgstr "Utväxlingsstatus måste respektera riktningen!"
 
@@ -1323,6 +1319,11 @@ msgid "Last Updated on"
 msgstr "Senast uppdaterad den"
 
 #. module: edi_core_oca
+#: model:ir.model.fields,field_description:edi_core_oca.field_edi_exchange_type__log_state_check
+msgid "Log state checks"
+msgstr ""
+
+#. module: edi_core_oca
 #: model:ir.model.fields,field_description:edi_core_oca.field_edi_exchange_record__message_has_error
 msgid "Message Delivery error"
 msgstr "Meddelande leveransfel"
@@ -1485,6 +1486,14 @@ msgstr "Kontakter"
 #: model_terms:ir.ui.view,arch_db:edi_core_oca.edi_exchange_record_view_search
 msgid "Pending"
 msgstr "Väntande"
+
+#. module: edi_core_oca
+#: model:ir.model.fields,help:edi_core_oca.field_edi_exchange_type__log_state_check
+msgid ""
+"Post a note on the exchange record every time its state is checked by the "
+"Checker, even if nothing changed. Useful to keep a trace of the checks done "
+"until the record is resolved."
+msgstr ""
 
 #. module: edi_core_oca
 #: model:ir.model.fields.selection,name:edi_core_oca.selection__edi_exchange_record__edi_exchange_state__input_processed
@@ -1722,6 +1731,12 @@ msgid "State"
 msgstr "Status"
 
 #. module: edi_core_oca
+#. odoo-python
+#: code:addons/edi_core_oca/models/edi_exchange_record.py:0
+msgid "State: %s"
+msgstr ""
+
+#. module: edi_core_oca
 #: model_terms:ir.ui.view,arch_db:edi_core_oca.edi_exchange_record_view_form
 msgid "Status"
 msgstr "Status"
@@ -1859,6 +1874,12 @@ msgstr "fel vid avsändning"
 #: code:addons/edi_core_oca/models/edi_configuration.py:0
 msgid "id"
 msgstr "id"
+
+#~ msgid "Archive Old EDI Exchange Records"
+#~ msgstr "Arkivera gamla EDI-utväxlingsposter"
+
+#~ msgid "Delete Old Archived EDI Exchange Records"
+#~ msgstr "Ta bort gamla arkiverade EDI-utväxlingsposter"
 
 #~ msgid ""
 #~ "For output exchange types this should be a formatting string with the "
