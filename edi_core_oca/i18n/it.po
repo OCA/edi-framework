@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 17.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-11-27 13:46+0000\n"
+"PO-Revision-Date: 2026-12-10 18:46+0000\n"
 "Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: none\n"
 "Language: it\n"
@@ -969,7 +969,7 @@ msgstr "Stato scambio"
 #. odoo-python
 #: code:addons/edi_core_oca/models/edi_exchange_record.py:0
 msgid "Exchange state checked"
-msgstr ""
+msgstr "Stato scambio controllato"
 
 #. module: edi_core_oca
 #. odoo-python
@@ -1340,7 +1340,7 @@ msgstr "Ultimo aggiornamento il"
 #. module: edi_core_oca
 #: model:ir.model.fields,field_description:edi_core_oca.field_edi_exchange_type__log_state_check
 msgid "Log state checks"
-msgstr ""
+msgstr "Registro controlli stato"
 
 #. module: edi_core_oca
 #: model:ir.model.fields,field_description:edi_core_oca.field_edi_exchange_record__message_has_error
@@ -1516,6 +1516,9 @@ msgid ""
 "Checker, even if nothing changed. Useful to keep a trace of the checks done "
 "until the record is resolved."
 msgstr ""
+"Aggiungi una nota al record di scambio ogni volta che il suo stato viene "
+"verificato dal controllore, anche se non è cambiato nulla. È utile per "
+"tenere traccia dei controlli effettuati fino alla risoluzione del record."
 
 #. module: edi_core_oca
 #: model:ir.model.fields.selection,name:edi_core_oca.selection__edi_exchange_record__edi_exchange_state__input_processed
@@ -1756,7 +1759,7 @@ msgstr "Stato"
 #. odoo-python
 #: code:addons/edi_core_oca/models/edi_exchange_record.py:0
 msgid "State: %s"
-msgstr ""
+msgstr "Stato: %s"
 
 #. module: edi_core_oca
 #: model_terms:ir.ui.view,arch_db:edi_core_oca.edi_exchange_record_view_form
