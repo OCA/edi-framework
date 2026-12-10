@@ -259,11 +259,6 @@ msgid "Apply to this model"
 msgstr ""
 
 #. module: edi_core_oca
-#: model:ir.actions.server,name:edi_core_oca.ir_cron_archive_old_edi_records_ir_actions_server
-msgid "Archive Old EDI Exchange Records"
-msgstr ""
-
-#. module: edi_core_oca
 #: model_terms:ir.ui.view,arch_db:edi_core_oca.edi_backend_view_form
 #: model_terms:ir.ui.view,arch_db:edi_core_oca.edi_backend_view_search
 #: model_terms:ir.ui.view,arch_db:edi_core_oca.edi_configuration_trigger_view_form
@@ -470,11 +465,6 @@ msgstr ""
 #. module: edi_core_oca
 #: model:ir.model.fields,field_description:edi_core_oca.field_edi_exchange_type__encoding_in_error_handler
 msgid "Decoding Error Handler"
-msgstr ""
-
-#. module: edi_core_oca
-#: model:ir.actions.server,name:edi_core_oca.ir_cron_delete_old_archived_edi_records_ir_actions_server
-msgid "Delete Old Archived EDI Exchange Records"
 msgstr ""
 
 #. module: edi_core_oca
