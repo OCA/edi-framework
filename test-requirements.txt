@@ -1,1 +1,3 @@
 responses
+
+odoo-addon-webservice_core @ git+https://github.com/OCA/web-api@refs/pull/218/head#subdirectory=webservice_core
