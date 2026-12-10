@@ -23,6 +23,16 @@ msgid ""
 msgstr ""
 
 #. module: edi_queue_oca
+#: model:ir.model.fields,help:edi_queue_oca.field_edi_exchange_type__job_description_pattern
+msgid ""
+"Description of the queue jobs of the exchange records of this type, e.g. "
+"'Process inventory report {identifier}'. Available placeholders: "
+"{identifier}, {external_identifier}, {type} (exchange type name), "
+"{type_code}, {backend} (backend name), {record} (name of the related "
+"record). Leave empty to keep the default job description."
+msgstr ""
+
+#. module: edi_queue_oca
 #: model:ir.model.fields,field_description:edi_queue_oca.field_edi_backend__display_name
 #: model:ir.model.fields,field_description:edi_queue_oca.field_edi_exchange_record__display_name
 #: model:ir.model.fields,field_description:edi_queue_oca.field_edi_exchange_type__display_name
@@ -82,8 +92,21 @@ msgid "ID"
 msgstr ""
 
 #. module: edi_queue_oca
+#. odoo-python
+#: code:addons/edi_queue_oca/models/edi_exchange_type.py:0
+msgid ""
+"Invalid job description pattern \"%(pattern)s\": %(error)s. Allowed "
+"placeholders: %(placeholders)s."
+msgstr ""
+
+#. module: edi_queue_oca
 #: model:ir.model.fields,field_description:edi_queue_oca.field_edi_exchange_type__job_channel_id
 msgid "Job Channel"
+msgstr ""
+
+#. module: edi_queue_oca
+#: model:ir.model.fields,field_description:edi_queue_oca.field_edi_exchange_type__job_description_pattern
+msgid "Job Description Pattern"
 msgstr ""
 
 #. module: edi_queue_oca
