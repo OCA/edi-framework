@@ -29,12 +29,14 @@ class TestSend(TestEDIWebserviceCoreBase):
         return self.env["edi.webservice.send"]
 
     def test_call_params(self):
+        """Call params are read from the exchange type settings."""
         handler = self._get_handler()
         ws_settings = handler._get_ws_settings(self.record)
         kwargs = handler._get_call_params(self.record, ws_settings)
         self.assertEqual(kwargs["data"], "This is a simple file")
 
     def test_call_params_extra_kwargs_from_settings(self):
+        """Extra kwargs from the type settings are passed to the call."""
         settings = """
         execution_model:
           send:
@@ -51,6 +53,7 @@ class TestSend(TestEDIWebserviceCoreBase):
 
     @responses.activate
     def test_send(self):
+        """Sending hits the endpoint URL with the exchange file as body."""
         url = "https://foo.test/push/here"
         responses.add(responses.POST, url, body="{}")
         result = self._get_handler().send(self.record)
@@ -61,6 +64,7 @@ class TestSend(TestEDIWebserviceCoreBase):
         self.assertEqual(responses.calls[0].request.body, "This is a simple file")
 
     def test_send_as_bytes(self):
+        """`webservice_send_as_bytes` makes the handler pass bytes."""
         self.record.type_id.webservice_send_as_bytes = True
         handler = self._get_handler()
         ws_settings = handler._get_ws_settings(self.record)
@@ -69,6 +73,7 @@ class TestSend(TestEDIWebserviceCoreBase):
 
     @responses.activate
     def test_exchange_send_dispatch(self):
+        """The regular EDI send dispatch reaches the webservice handler."""
         # `send_model_id` + `webservice_endpoint_id` on the exchange type
         # are enough for the regular EDI framework dispatch
         # (`backend.exchange_send`) to reach our handler - not just direct
