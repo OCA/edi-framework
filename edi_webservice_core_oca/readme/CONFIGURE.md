@@ -37,3 +37,8 @@ like:
           webservice:
             send_as_bytes: true
     [...]
+
+The *EDI User* group implies the *Webservice User* group (see
+`webservice_core` README), so EDI users and queue jobs can send files
+through a webservice without having access to the webservice credentials.
+Other users sending exchanges need to be given the *Webservice User* group.

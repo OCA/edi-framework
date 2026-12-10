@@ -18,3 +18,14 @@ def pre_init_hook(env):
             for xmlid in MOVED_XMLIDS
         ],
     )
+
+
+def uninstall_hook(env):
+    """Remove the Webservice User group implied by the EDI User group.
+
+    The implication is a link added to a group of another module: it would
+    stay after uninstalling this module, with the group given to the EDI users.
+    """
+    env.ref("base_edi.group_edi_user")._remove_group(
+        env.ref("webservice_core.group_webservice_user")
+    )
