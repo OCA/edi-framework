@@ -26,14 +26,14 @@ class TestEDIDeduplicateQueue(EDIBackendCommonTestCase, JobMixin):
             },
         )
 
-    def test_obsolete_cancels_jobs(self):
-        """The jobs of an obsolete record are cancelled, chained ones included.
+    def test_cancelled_cancels_jobs(self):
+        """The jobs of a cancelled record are cancelled, chained ones included.
 
         Scenario:
             1. Create a record and chain its generate and send jobs.
             2. Create a newer record for the same partner, with its own job.
         Expected:
-            - The first record is obsolete and both its jobs are cancelled.
+            - The first record is cancelled and both its jobs are cancelled.
             - The job of the newer record is still pending.
         """
         record1 = self._create_record()
@@ -46,29 +46,29 @@ class TestEDIDeduplicateQueue(EDIBackendCommonTestCase, JobMixin):
         )
         record2 = self._create_record()
         job2 = record2.with_delay().action_exchange_generate().db_record()
-        self.assertEqual(record1.edi_exchange_state, "obsolete")
+        self.assertEqual(record1.edi_exchange_state, "cancelled")
         self.assertEqual(jobs1.mapped("state"), ["cancelled", "cancelled"])
-        self.assertEqual(jobs1[0].result, "Exchange record is obsolete.")
+        self.assertEqual(jobs1[0].result, "Exchange record is cancelled.")
         self.assertEqual(job2.state, "pending")
 
-    def test_obsolete_keeps_started_jobs(self):
+    def test_cancelled_keeps_started_jobs(self):
         """A job that already started is left alone."""
         record1 = self._create_record()
         job1 = record1.with_delay().action_exchange_generate().db_record()
         job1.state = "started"
         self._create_record()
-        self.assertEqual(record1.edi_exchange_state, "obsolete")
+        self.assertEqual(record1.edi_exchange_state, "cancelled")
         self.assertEqual(job1.state, "started")
 
     def test_other_records_jobs_untouched(self):
-        """Only the jobs of the obsolete record are cancelled."""
+        """Only the jobs of the cancelled record are cancelled."""
         other_partner = self.env["res.partner"].create({"name": "EDI EXC OTHER"})
         other_record = self._create_record(other_partner)
         other_job = other_record.with_delay().action_exchange_generate().db_record()
         record1 = self._create_record()
         job1 = record1.with_delay().action_exchange_generate().db_record()
         self._create_record()
-        self.assertEqual(record1.edi_exchange_state, "obsolete")
+        self.assertEqual(record1.edi_exchange_state, "cancelled")
         self.assertEqual(job1.state, "cancelled")
         self.assertEqual(other_record.edi_exchange_state, "new")
         self.assertEqual(other_job.state, "pending")
