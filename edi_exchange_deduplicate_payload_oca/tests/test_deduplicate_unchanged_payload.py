@@ -88,7 +88,8 @@ class TestDeduplicateUnchangedPayload(EDIBackendCommonTestCase):
         self.assertFalse(self.backend._output_check_send(exchange))
         result = self.backend.exchange_send(exchange)
         self.assertEqual(result, UNCHANGED_MSG)
-        self.assertEqual(exchange.edi_exchange_state, "obsolete")
+        self.assertEqual(exchange.edi_exchange_state, "cancelled")
+        self.assertTrue(exchange.deduplicated)
         self.assertFalse(self.execution.check_called_for(exchange, "send"))
 
     def test_deleted_record_is_obsolete(self):
@@ -97,7 +98,7 @@ class TestDeduplicateUnchangedPayload(EDIBackendCommonTestCase):
         exchange = self._pending_exchange({"name": "Gone"}, record=other)
         other.unlink()
         self.assertEqual(self.backend.exchange_send(exchange), UNCHANGED_MSG)
-        self.assertEqual(exchange.edi_exchange_state, "obsolete")
+        self.assertEqual(exchange.edi_exchange_state, "cancelled")
 
     def test_flag_off_sends_unchanged(self):
         """Without the flag, an unchanged payload is sent as usual."""
@@ -122,7 +123,7 @@ class TestDeduplicateUnchangedPayload(EDIBackendCommonTestCase):
         self.record.edi_payload_set_output({"name": "Rec", "qty": 1})
         second = self._pending_exchange({"qty": 1})
         self.backend.exchange_send(second)
-        self.assertEqual(second.edi_exchange_state, "obsolete")
+        self.assertEqual(second.edi_exchange_state, "cancelled")
 
     def test_model_without_tracking_is_sent(self):
         """A record whose model does not track its payload is sent as usual."""
@@ -145,4 +146,4 @@ class TestDeduplicateUnchangedPayload(EDIBackendCommonTestCase):
         ) as has_changes:
             self.backend.exchange_send(exchange)
         has_changes.assert_called_once_with({"qty": 2})
-        self.assertEqual(exchange.edi_exchange_state, "obsolete")
+        self.assertEqual(exchange.edi_exchange_state, "cancelled")

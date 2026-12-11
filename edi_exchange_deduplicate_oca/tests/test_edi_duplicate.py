@@ -1,4 +1,7 @@
-# Copyright 2024 Camptocamp
+# Copyright 2024 Camptocamp SA
+# @author Silvio Gregorini <silvio.gregorini@camptocamp.com>
+# @author Ricardo Almeida Soares <ricardo.almeidasoares@camptocamp.com>
+# @author Simone Orsi <simahawk@gmail.com>
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
 import base64
@@ -49,6 +52,7 @@ class EDIDeduplicateTestCase(EDIBackendCommonTestCase):
 
     @mute_logger(*LOGGERS)
     def test_deduplicate_on_send(self):
+        """Older duplicates are cancelled and flagged as deduplicated."""
         self.exchange_type_out.write(
             {
                 "deduplicate_on_exchange": True,
@@ -79,11 +83,14 @@ class EDIDeduplicateTestCase(EDIBackendCommonTestCase):
         self.backend._check_output_exchange_sync()
         # Because we just sent the last record, so the others should be "obsolete"
         for record in records:
-            self.assertEqual(record.edi_exchange_state, "obsolete")
+            self.assertEqual(record.edi_exchange_state, "cancelled")
+            self.assertTrue(record.deduplicated)
         self.assertEqual(record3.edi_exchange_state, "output_sent")
+        self.assertFalse(record3.deduplicated)
 
     @mute_logger(*LOGGERS)
     def test_no_deduplicate_on_send(self):
+        """Without the type flag nothing is cancelled nor flagged."""
         self.exchange_type_out.write(
             {
                 "deduplicate_on_exchange": False,
@@ -115,9 +122,11 @@ class EDIDeduplicateTestCase(EDIBackendCommonTestCase):
         # All the records should be "output_sent"
         for record in records:
             self.assertEqual(record.edi_exchange_state, "output_sent")
+            self.assertFalse(record.deduplicated)
 
     @mute_logger(*LOGGERS)
     def test_block_obsolescence(self):
+        """Records blocking obsolescence are neither cancelled nor flagged."""
         self.exchange_type_out.write(
             {
                 "deduplicate_on_exchange": True,
@@ -149,8 +158,9 @@ class EDIDeduplicateTestCase(EDIBackendCommonTestCase):
         self.backend._check_output_exchange_sync()
         # Normally, record2 has been "obsolete"
         # But with block_obsolescence = True, it will be "output_sent" too
-        self.assertEqual(record1.edi_exchange_state, "obsolete")
+        self.assertEqual(record1.edi_exchange_state, "cancelled")
         self.assertEqual(record2.edi_exchange_state, "output_sent")
+        self.assertFalse(record2.deduplicated)
         self.assertEqual(record3.edi_exchange_state, "output_sent")
 
     @mute_logger(*LOGGERS)
@@ -195,13 +205,13 @@ class EDIDeduplicateTestCase(EDIBackendCommonTestCase):
             },
         )
         # No related record: the newest one supersedes all the pending ones
-        self.assertEqual(record1.edi_exchange_state, "obsolete")
-        self.assertEqual(record2.edi_exchange_state, "obsolete")
+        self.assertEqual(record1.edi_exchange_state, "cancelled")
+        self.assertEqual(record2.edi_exchange_state, "cancelled")
         self.assertEqual(record3.edi_exchange_state, "input_received")
         self.backend._check_input_exchange_sync()
         # The obsolete records are skipped, only the last one is processed
-        self.assertEqual(record1.edi_exchange_state, "obsolete")
-        self.assertEqual(record2.edi_exchange_state, "obsolete")
+        self.assertEqual(record1.edi_exchange_state, "cancelled")
+        self.assertEqual(record2.edi_exchange_state, "cancelled")
         self.assertEqual(record3.edi_exchange_state, "input_processed")
 
     @mute_logger(*LOGGERS)
@@ -250,7 +260,7 @@ class EDIDeduplicateTestCase(EDIBackendCommonTestCase):
                 "res_id": self.partner.id,
             },
         )
-        self.assertEqual(record1.edi_exchange_state, "obsolete")
+        self.assertEqual(record1.edi_exchange_state, "cancelled")
         self.assertEqual(record2.edi_exchange_state, "input_received")
         self.assertEqual(record3.edi_exchange_state, "input_received")
 
@@ -349,3 +359,15 @@ class EDIDeduplicateTestCase(EDIBackendCommonTestCase):
         )
         self.exchange_type_out.deduplicate_on_exchange = False
         self.assertFalse(self.exchange_type_out.deduplicate_on_send)
+
+    def test_flag_reset_when_leaving_cancelled(self):
+        """The deduplicated flag is dropped if the record is not cancelled anymore."""
+        record = self.backend.create_record(
+            "test_csv_output", {"model": self.partner._name, "res_id": self.partner.id}
+        )
+        record._mark_as_deduplicated()
+        self.assertTrue(record.deduplicated)
+        record.edi_exchange_state = "output_pending"
+        self.assertFalse(record.deduplicated)
+        record.edi_exchange_state = "cancelled"
+        self.assertFalse(record.deduplicated)

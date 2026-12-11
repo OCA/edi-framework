@@ -13,16 +13,16 @@ class EdiExchangeRecord(models.Model):
 
     def write(self, vals):
         res = super().write(vals)
-        if vals.get("edi_exchange_state") == "obsolete":
-            self._cancel_obsolete_jobs()
+        if vals.get("edi_exchange_state") == "cancelled":
+            self._cancel_pending_jobs()
         return res
 
-    def _cancel_obsolete_jobs(self):
+    def _cancel_pending_jobs(self):
         """Cancel the jobs of these records that have not started yet."""
         domain = self._get_related_queue_job_domain() & Domain(
             "state", "in", (WAIT_DEPENDENCIES, PENDING, ENQUEUED)
         )
         jobs = self.env["queue.job"].sudo().search(domain)
         jobs._change_job_state(
-            CANCELLED, result=self.env._("Exchange record is obsolete.")
+            CANCELLED, result=self.env._("Exchange record is cancelled.")
         )

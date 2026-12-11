@@ -4,7 +4,7 @@
 {
     "name": "EDI Exchange Deduplicate Payload",
     "summary": "Do not send payloads already exported, mark them as obsolete",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "EDI",
     "author": "Camptocamp, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/edi-framework",
