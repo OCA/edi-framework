@@ -55,3 +55,22 @@ class EDIBackendTestCronDeduplicationCase(EDIBackendTestCronCase):
         with self.enter_registry_test_mode():
             self.env.ref("base.autovacuum_job").method_direct_trigger()
         self.assertTrue(self.record1.exists())
+
+    def test_delete_keeps_manually_cancelled(self):
+        """Cancelled records not flagged as deduplicated are never deleted."""
+        self.exchange_type_out.delete_obsolete_records = True
+        records = self.env["edi.exchange.record"]
+        for deduplicated in (True, False):
+            record = self.backend.create_record(
+                "test_csv_output",
+                {"model": self.partner._name, "res_id": self.partner.id},
+            )
+            record.write(
+                {"edi_exchange_state": "cancelled", "deduplicated": deduplicated}
+            )
+            records |= record
+        dedup, manual = records
+        with self.enter_registry_test_mode():
+            self.env.ref("base.autovacuum_job").method_direct_trigger()
+        self.assertFalse(dedup.exists())
+        self.assertTrue(manual.exists())
