@@ -38,10 +38,15 @@ class EDIExchangeRecord(models.Model):
             if check_obsoleted_record:
                 obsoleted_records = rec._edi_get_duplicates()
                 if obsoleted_records:
-                    obsoleted_records.write(
-                        {"edi_exchange_state": "cancelled", "deduplicated": True}
-                    )
+                    obsoleted_records._mark_as_deduplicated()
         return records
+
+    def _mark_as_deduplicated(self):
+        """Cancel the records and flag them as deduplicated.
+
+        Only records flagged this way are deleted by the cleanup.
+        """
+        self.write({"edi_exchange_state": "cancelled", "deduplicated": True})
 
     def _edi_get_duplicates(self, count=False):
         self.ensure_one()
