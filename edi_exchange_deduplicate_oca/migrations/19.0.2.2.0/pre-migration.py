@@ -1,5 +1,5 @@
 # Copyright 2026 Camptocamp SA (https://camptocamp.com/)
-# License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+# License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
 from openupgradelib import openupgrade
 
@@ -10,7 +10,21 @@ def migrate(env, version):
 
     Migrate ``edi_exchange_state`` values and drop 'obsolete' from the states
     checked by the deduplication of the exchange types.
+    The former obsolete records are flagged as deduplicated (the field may not
+    exist yet at this point): they are the ones the cleanup must keep deleting.
     """
+    openupgrade.logged_query(
+        env.cr,
+        "ALTER TABLE edi_exchange_record ADD COLUMN IF NOT EXISTS deduplicated boolean",
+    )
+    openupgrade.logged_query(
+        env.cr,
+        """
+        UPDATE edi_exchange_record
+        SET deduplicated = TRUE
+        WHERE edi_exchange_state = 'obsolete'
+        """,
+    )
     openupgrade.logged_query(
         env.cr,
         """
