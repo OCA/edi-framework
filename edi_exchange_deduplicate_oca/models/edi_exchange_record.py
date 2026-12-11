@@ -54,6 +54,15 @@ class EDIExchangeRecord(models.Model):
             & Domain("type_id.delete_obsolete_records", "=", True)
         )
 
+    def write(self, vals):
+        # The flag is meaningful only on cancelled records.
+        if (
+            vals.get("edi_exchange_state", "cancelled") != "cancelled"
+            and "deduplicated" not in vals
+        ):
+            vals = dict(vals, deduplicated=False)
+        return super().write(vals)
+
     @api.model_create_multi
     def create(self, vals_list):
         records = super().create(vals_list)
