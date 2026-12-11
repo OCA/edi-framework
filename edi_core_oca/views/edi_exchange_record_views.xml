@@ -189,7 +189,7 @@
                                     <button
                                         name="action_open_related_record"
                                         type="object"
-                                        icon="fa-arrow-right"
+                                        icon="arrow_forward"
                                         string="Open Record"
                                     />
                                 </list>

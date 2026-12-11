@@ -2,15 +2,13 @@
 # @author: Simone Orsi <simahawk@gmail.com>
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
-import base64
-
 from freezegun import freeze_time
 from psycopg2 import IntegrityError
 
 from odoo import fields
 from odoo.exceptions import UserError
 from odoo.orm.model_classes import add_to_registry
-from odoo.tools import mute_logger
+from odoo.tools import BinaryBytes, mute_logger
 
 from .common import EDIBackendCommonTestCase
 
@@ -22,7 +20,7 @@ class EDIBackendTestProcessCase(EDIBackendCommonTestCase):
         vals = {
             "model": cls.partner._name,
             "res_id": cls.partner.id,
-            "exchange_file": base64.b64encode(b"1234"),
+            "exchange_file": BinaryBytes(b"1234"),
         }
         cls.record = cls.backend.create_record("test_csv_input", vals)
 

@@ -2,9 +2,8 @@
 # @author: Simone Orsi <simahawk@gmail.com>
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
-import base64
-
 from odoo.orm.model_classes import add_to_registry
+from odoo.tools import BinaryBytes
 
 from ..exceptions import EDIValidationError
 from .common import EDIBackendCommonTestCase
@@ -17,7 +16,7 @@ class EDIBackendTestValidateCase(EDIBackendCommonTestCase):
         vals = {
             "model": cls.partner._name,
             "res_id": cls.partner.id,
-            "exchange_file": base64.b64encode(b"1234"),
+            "exchange_file": BinaryBytes(b"1234"),
         }
         cls.record_in = cls.backend.create_record("test_csv_input", vals)
         vals.pop("exchange_file")

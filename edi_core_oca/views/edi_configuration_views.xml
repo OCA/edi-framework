@@ -48,10 +48,9 @@
                             name="action_view_partners"
                             class="oe_stat_button"
                             string="Partners"
-                            icon="fa-eye"
+                            icon="visibility"
                         />
                     </div>
-                    <field name="active" invisible="1" />
                     <widget
                         name="web_ribbon"
                         title="Archived"

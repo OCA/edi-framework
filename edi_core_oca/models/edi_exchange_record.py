@@ -3,7 +3,6 @@
 # @author Simone Orsi <simahawk@gmail.com>
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
-import base64
 import logging
 from collections import defaultdict
 
@@ -12,7 +11,9 @@ from markupsafe import Markup
 from odoo import Command, api, exceptions, fields, models
 from odoo.exceptions import AccessError
 from odoo.fields import Domain
-from odoo.tools import Query, split_every
+from odoo.orm.query import Query
+from odoo.tools import split_every
+from odoo.tools.binary import BinaryBytes
 
 from ..utils import get_checksum
 
@@ -151,7 +152,7 @@ class EDIExchangeRecord(models.Model):
         compute="_compute_external_state_checkable",
         help="The state of the sent exchange can be checked manually.",
     )
-    company_id = fields.Many2one("res.company", string="Company")
+    company_id = fields.Many2one("res.company")
     active = fields.Boolean(default=True)
 
     _identifier_uniq = models.Constraint(
@@ -179,9 +180,9 @@ class EDIExchangeRecord(models.Model):
     @api.depends("exchange_file")
     def _compute_exchange_filechecksum(self):
         for rec in self:
-            content = rec.exchange_file or ""
-            if not isinstance(content, bytes):
-                content = content.encode()
+            # Keep hashing the base64 representation, as in previous versions,
+            # so checksums of existing records stay valid.
+            content = rec.exchange_file.to_base64().encode()
             rec.exchange_filechecksum = get_checksum(content)
 
     @api.depends("edi_exchange_state")
@@ -345,7 +346,7 @@ class EDIExchangeRecord(models.Model):
         self.ensure_one()
         if not isinstance(output_string, bytes):
             output_string = bytes(output_string, encoding)
-        self[field_name] = base64.b64encode(output_string)
+        self[field_name] = BinaryBytes(output_string)
 
     def _get_file_content(
         self, field_name="exchange_file", binary=True, as_bytes=False
@@ -357,13 +358,13 @@ class EDIExchangeRecord(models.Model):
         if not self[field_name]:
             return ""
         if binary:
-            res = base64.b64decode(self[field_name])
+            res = self[field_name].content
             return (
                 res.decode(encoding, errors=decoding_error_handler)
                 if not as_bytes
                 else res
             )
-        return self[field_name]
+        return self[field_name].to_base64()
 
     @api.depends("identifier", "res_id", "model", "type_id")
     def _compute_display_name(self):
@@ -517,7 +518,7 @@ class EDIExchangeRecord(models.Model):
         self.ensure_one()
         if not self.related_record_exists:
             return {}
-        return self.record.get_formview_action()
+        return self.record._get_records_action()
 
     def _set_related_record(self, odoo_record):
         commands = []
@@ -703,7 +704,7 @@ class EDIExchangeRecord(models.Model):
         for sub_ids in split_every(self.env.cr.IN_MAX, orig_ids):
             self.env.cr.execute(
                 sub_query % {"table": self._table},
-                dict(ids=list(sub_ids)),
+                {"ids": list(sub_ids)},
             )
             for eid, res_id, model in self.env.cr.fetchall():
                 if not model:

@@ -19,7 +19,6 @@
         <field name="arch" type="xml">
             <form string="EDI Exchange Type">
                 <sheet>
-                    <field name="active" invisible="1" />
                     <widget
                         name="web_ribbon"
                         title="Archived"
@@ -31,7 +30,7 @@
                             class="oe_stat_button"
                             type="object"
                             name="action_view_exchange_records"
-                            icon="fa-exchange"
+                            icon="swap_horiz"
                         >
                             <field
                                 name="exchange_record_count"

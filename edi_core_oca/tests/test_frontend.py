@@ -9,9 +9,8 @@ from odoo.addons.web.tests.test_js import WebSuite
 class TestEdiCoreOCAFrontend(WebSuite):
     """Test EDI Core OCA Frontend"""
 
-    def get_hoot_filters(self):
-        self._test_params = [("+", "@edi_core_oca")]
-        return super().get_hoot_filters()
+    def _get_hoot_filters(self, addons_from_asset_bundle, available_modules):
+        return super()._get_hoot_filters(addons_from_asset_bundle, ["edi_core_oca"])
 
-    def test_edi_core_oca(self):
-        self.test_unit_desktop()
+    def test_edi_core_oca(self, modules):
+        self.test_unit_desktop(modules)

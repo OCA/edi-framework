@@ -60,7 +60,7 @@ test("EDI OCA Test widget", async () => {
                     style="margin-bottom:0px;"
                 >
                     <div>
-                        <span class="pe-4"><i class="fa fa-retweet" /> EDI actions</span>
+                        <span class="pe-4"><i class="oi" data-icon="repeat" /> EDI actions</span>
                         <field name="edi_config" widget="edi_configuration" />
                     </div>
                 </div>
