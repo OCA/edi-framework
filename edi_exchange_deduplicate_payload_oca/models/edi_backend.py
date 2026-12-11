@@ -24,7 +24,9 @@ class EDIBackend(models.Model):
         if super()._output_check_send(
             exchange_record
         ) and self._deduplicate_payload_unchanged(exchange_record):
-            exchange_record.edi_exchange_state = "cancelled"
+            exchange_record.write(
+                {"edi_exchange_state": "cancelled", "deduplicated": True}
+            )
             return self._deduplicate_payload_unchanged_msg()
         return super().exchange_send(exchange_record)
 

@@ -89,6 +89,7 @@ class TestDeduplicateUnchangedPayload(EDIBackendCommonTestCase):
         result = self.backend.exchange_send(exchange)
         self.assertEqual(result, UNCHANGED_MSG)
         self.assertEqual(exchange.edi_exchange_state, "cancelled")
+        self.assertTrue(exchange.deduplicated)
         self.assertFalse(self.execution.check_called_for(exchange, "send"))
 
     def test_deleted_record_is_obsolete(self):
