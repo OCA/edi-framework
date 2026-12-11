@@ -152,3 +152,15 @@ class EDIDeduplicateTestCase(EDIBackendCommonTestCase):
         self.assertEqual(record2.edi_exchange_state, "output_sent")
         self.assertFalse(record2.deduplicated)
         self.assertEqual(record3.edi_exchange_state, "output_sent")
+
+    def test_flag_reset_when_leaving_cancelled(self):
+        """The deduplicated flag is dropped if the record is not cancelled anymore."""
+        record = self.backend.create_record(
+            "test_csv_output", {"model": self.partner._name, "res_id": self.partner.id}
+        )
+        record._mark_as_deduplicated()
+        self.assertTrue(record.deduplicated)
+        record.edi_exchange_state = "output_pending"
+        self.assertFalse(record.deduplicated)
+        record.edi_exchange_state = "cancelled"
+        self.assertFalse(record.deduplicated)
