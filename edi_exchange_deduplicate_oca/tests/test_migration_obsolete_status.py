@@ -2,12 +2,11 @@
 # @author Simone Orsi <simahawk@gmail.com>
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
-import importlib.util
-from pathlib import Path
+from odoo.modules.migration import load_script
 
 from odoo.addons.edi_core_oca.tests.common import EDIBackendCommonTestCase
 
-MIGRATION = Path(__file__).parent.parent / "migrations" / "19.0.2.2.0" / "pre-migration.py"
+MIGRATION = "edi_exchange_deduplicate_oca/migrations/19.0.2.2.0/pre-migration.py"
 
 
 class EDIDeduplicateObsoleteStatusMigrationTestCase(EDIBackendCommonTestCase):
@@ -27,10 +26,10 @@ class EDIDeduplicateObsoleteStatusMigrationTestCase(EDIBackendCommonTestCase):
             "'obsolete' WHERE id = %s",
             (other.id,),
         )
-        spec = importlib.util.spec_from_file_location("pre_mig", MIGRATION)
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        module.migrate(self.env.cr, "19.0.2.1.0")
+        # Call the undecorated function: the openupgrade decorator logs an error
+        # when not called by Odoo's migration machinery, and the CI fails on it.
+        module = load_script(MIGRATION, "pre_mig")
+        module.migrate.__wrapped__(self.env, "19.0.2.1.0")
         self.env.invalidate_all()
         self.assertEqual(
             type_.sudo().deduplicate_on_exchange_record_status, "new,output_pending"
