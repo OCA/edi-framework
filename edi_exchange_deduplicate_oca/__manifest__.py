@@ -13,6 +13,7 @@
     "depends": ["edi_core_oca"],
     "data": [
         "views/edi_exchange_type_views.xml",
+        "views/edi_exchange_record_views.xml",
     ],
     "demo": [],
 }
