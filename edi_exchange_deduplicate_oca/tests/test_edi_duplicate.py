@@ -195,13 +195,13 @@ class EDIDeduplicateTestCase(EDIBackendCommonTestCase):
             },
         )
         # No related record: the newest one supersedes all the pending ones
-        self.assertEqual(record1.edi_exchange_state, "obsolete")
-        self.assertEqual(record2.edi_exchange_state, "obsolete")
+        self.assertEqual(record1.edi_exchange_state, "cancelled")
+        self.assertEqual(record2.edi_exchange_state, "cancelled")
         self.assertEqual(record3.edi_exchange_state, "input_received")
         self.backend._check_input_exchange_sync()
         # The obsolete records are skipped, only the last one is processed
-        self.assertEqual(record1.edi_exchange_state, "obsolete")
-        self.assertEqual(record2.edi_exchange_state, "obsolete")
+        self.assertEqual(record1.edi_exchange_state, "cancelled")
+        self.assertEqual(record2.edi_exchange_state, "cancelled")
         self.assertEqual(record3.edi_exchange_state, "input_processed")
 
     @mute_logger(*LOGGERS)
@@ -250,7 +250,7 @@ class EDIDeduplicateTestCase(EDIBackendCommonTestCase):
                 "res_id": self.partner.id,
             },
         )
-        self.assertEqual(record1.edi_exchange_state, "obsolete")
+        self.assertEqual(record1.edi_exchange_state, "cancelled")
         self.assertEqual(record2.edi_exchange_state, "input_received")
         self.assertEqual(record3.edi_exchange_state, "input_received")
 

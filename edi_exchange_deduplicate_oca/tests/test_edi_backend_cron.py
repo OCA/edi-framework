@@ -51,7 +51,7 @@ class EDIBackendTestCronDeduplicationCase(EDIBackendTestCronCase):
         self.backend.create_record(
             "test_csv_output", {"model": self.partner._name, "res_id": self.partner.id}
         )
-        self.assertEqual(self.record1.edi_exchange_state, "obsolete")
+        self.assertEqual(self.record1.edi_exchange_state, "cancelled")
         with self.enter_registry_test_mode():
             self.env.ref("base.autovacuum_job").method_direct_trigger()
         self.assertTrue(self.record1.exists())

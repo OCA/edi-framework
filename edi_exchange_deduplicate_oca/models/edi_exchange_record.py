@@ -38,7 +38,7 @@ class EDIExchangeRecord(models.Model):
     @api.model
     def _obsolete_records_domain(self):
         """Domain of the obsolete records the autovacuum deletes."""
-        return Domain("edi_exchange_state", "=", "obsolete") & Domain(
+        return Domain("edi_exchange_state", "=", "cancelled") & Domain(
             "type_id.delete_obsolete_records", "=", True
         )
 

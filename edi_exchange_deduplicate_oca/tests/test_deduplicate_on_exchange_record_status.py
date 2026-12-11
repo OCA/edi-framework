@@ -22,17 +22,17 @@ class TestDeduplicateOnExchangeRecordStatus(EDIDeduplicateTestCase):
             )
 
     def test_configured_statuses_accept_valid_values(self):
-        # "obsolete" comes from this addon via selection_add on edi_exchange_state.
+        # "cancelled" comes from edi_core_oca on edi_exchange_state.
         self.exchange_type_out.write(
             {
                 "deduplicate_on_exchange_record_status": (
-                    "new, output_pending, obsolete"
+                    "new, output_pending, cancelled"
                 ),
             }
         )
         self.assertEqual(
             self.exchange_type_out.deduplicate_on_exchange_record_status,
-            "new, output_pending, obsolete",
+            "new, output_pending, cancelled",
         )
 
     @mute_logger(*LOGGERS)
@@ -57,7 +57,7 @@ class TestDeduplicateOnExchangeRecordStatus(EDIDeduplicateTestCase):
             },
         )
 
-        self.assertEqual(record1.edi_exchange_state, "obsolete")
+        self.assertEqual(record1.edi_exchange_state, "cancelled")
 
     @mute_logger(*LOGGERS)
     def test_custom_status_filter_is_used_for_deduplication(self):
@@ -94,5 +94,5 @@ class TestDeduplicateOnExchangeRecordStatus(EDIDeduplicateTestCase):
             },
         )
 
-        self.assertEqual(record1.edi_exchange_state, "obsolete")
+        self.assertEqual(record1.edi_exchange_state, "cancelled")
         self.assertEqual(record2.edi_exchange_state, "new")

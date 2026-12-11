@@ -5,7 +5,7 @@
     "name": "Edi Exchange Deduplicate OCA",
     "summary": """
         Mark superseded exchange records as obsolete""",
-    "version": "19.0.2.1.0",
+    "version": "19.0.2.2.0",
     "license": "LGPL-3",
     "author": "Camptocamp,Odoo Community Association (OCA)",
     "maintainers": ["simahawk", "etobella"],
