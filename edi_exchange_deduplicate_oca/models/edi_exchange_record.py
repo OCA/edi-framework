@@ -1,4 +1,7 @@
-# Copyright 2024 Camptocamp
+# Copyright 2024 Camptocamp SA
+# @author Silvio Gregorini <silvio.gregorini@camptocamp.com>
+# @author Ricardo Almeida Soares <ricardo.almeidasoares@camptocamp.com>
+# @author Simone Orsi <simahawk@gmail.com>
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
 from odoo import api, fields, models
@@ -11,6 +14,13 @@ class EDIExchangeRecord(models.Model):
     block_obsolescence = fields.Boolean(
         default=False,
         help="Flag record that can never be marked as obsolete",
+    )
+    deduplicated = fields.Boolean(
+        readonly=True,
+        copy=False,
+        help="Technical flag: the record has been cancelled by the deduplication "
+        "mechanism because a fresher one exists. "
+        "Only these records are subject to the automatic cleanup.",
     )
 
     @api.constrains("edi_exchange_state")
@@ -49,7 +59,9 @@ class EDIExchangeRecord(models.Model):
             if rec.type_id.deduplicate_on_exchange:
                 obsoleted_records = rec._edi_get_duplicates()
                 if obsoleted_records:
-                    obsoleted_records.edi_exchange_state = "cancelled"
+                    obsoleted_records.write(
+                        {"edi_exchange_state": "cancelled", "deduplicated": True}
+                    )
         return records
 
     def _edi_get_duplicates(self, count=False):
