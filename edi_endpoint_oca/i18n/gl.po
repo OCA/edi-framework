@@ -6,284 +6,342 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 21:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: edi_endpoint_oca
 #: model_terms:ir.ui.view,arch_db:edi_endpoint_oca.edi_endpoint_form_view
+#, fuzzy
 msgid "<span class=\"o_stat_text\">Exchanges</span>"
-msgstr ""
+msgstr "<span class=\"o_stat_text\">Intercambios</span>"
 
 #. module: edi_endpoint_oca
 #: model:ir.model,name:edi_endpoint_oca.model_edi_exchange_consumer_mixin
+#, fuzzy
 msgid "Abstract record where exchange records can be assigned"
-msgstr ""
+msgstr "Rexistro abstracto ao que se poden asignar rexistros de envío"
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,field_description:edi_endpoint_oca.field_edi_endpoint__active
+#, fuzzy
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,field_description:edi_endpoint_oca.field_edi_endpoint__auth_type
+#, fuzzy
 msgid "Auth Type"
-msgstr ""
+msgstr "Tipo de autenticación"
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,field_description:edi_endpoint_oca.field_edi_endpoint__backend_id
 #: model_terms:ir.ui.view,arch_db:edi_endpoint_oca.edi_endpoint_search_view
+#, fuzzy
 msgid "Backend"
-msgstr ""
+msgstr "Backend"
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,field_description:edi_endpoint_oca.field_edi_endpoint__backend_type_id
+#, fuzzy
 msgid "Backend Type"
-msgstr ""
+msgstr "Tipo de servidor"
 
 #. module: edi_endpoint_oca
 #. odoo-python
 #: code:addons/edi_endpoint_oca/models/edi_endpoint.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Backend and exchange type are mandatory"
-msgstr ""
+msgstr "O backend e o tipo de intercambio son obrigatorios"
 
 #. module: edi_endpoint_oca
 #: model_terms:ir.ui.view,arch_db:edi_endpoint_oca.edi_endpoint_search_view
+#, fuzzy
 msgid "Backend type"
-msgstr ""
+msgstr "Tipo de backend"
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,field_description:edi_endpoint_oca.field_edi_endpoint__code_snippet
+#, fuzzy
 msgid "Code Snippet"
-msgstr ""
+msgstr "Fragmento de código"
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,field_description:edi_endpoint_oca.field_edi_endpoint__code_snippet_docs
+#, fuzzy
 msgid "Code Snippet Docs"
-msgstr ""
+msgstr "Documentación do fragmento de código"
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,field_description:edi_endpoint_oca.field_edi_endpoint__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,field_description:edi_endpoint_oca.field_edi_endpoint__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,field_description:edi_endpoint_oca.field_edi_endpoint__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,field_description:edi_endpoint_oca.field_edi_endpoint__csrf
+#, fuzzy
 msgid "Csrf"
-msgstr ""
+msgstr "CSRF"
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,field_description:edi_endpoint_oca.field_edi_endpoint__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: edi_endpoint_oca
 #: model_terms:ir.ui.view,arch_db:edi_endpoint_oca.edi_endpoint_form_view
+#, fuzzy
 msgid "EDI"
-msgstr ""
+msgstr "EDI"
 
 #. module: edi_endpoint_oca
 #: model:ir.model,name:edi_endpoint_oca.model_edi_backend
+#, fuzzy
 msgid "EDI Backend"
-msgstr ""
+msgstr "Backend EDI"
 
 #. module: edi_endpoint_oca
 #: model:ir.model,name:edi_endpoint_oca.model_edi_backend_type
+#, fuzzy
 msgid "EDI Backend Type"
-msgstr ""
+msgstr "Tipo de backend EDI"
 
 #. module: edi_endpoint_oca
 #: model:ir.model,name:edi_endpoint_oca.model_edi_endpoint
+#, fuzzy
 msgid "EDI Endpoint"
-msgstr ""
+msgstr "Punto final EDI"
 
 #. module: edi_endpoint_oca
 #: model:ir.actions.act_window,name:edi_endpoint_oca.edi_endpoint_act_window
 #: model:ir.ui.menu,name:edi_endpoint_oca.edi_endpoint_menu
+#, fuzzy
 msgid "EDI Endpoints"
-msgstr ""
+msgstr "Puntos finais EDI"
 
 #. module: edi_endpoint_oca
 #: model:ir.model,name:edi_endpoint_oca.model_edi_exchange_record
+#, fuzzy
 msgid "EDI exchange Record"
-msgstr ""
+msgstr "Rexistro de intercambio EDI"
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,field_description:edi_endpoint_oca.field_edi_exchange_consumer_mixin__origin_edi_endpoint_id
+#, fuzzy
 msgid "EDI origin endpoint"
-msgstr ""
+msgstr "Punto final de orixe EDI"
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,field_description:edi_endpoint_oca.field_edi_exchange_record__edi_endpoint_id
 #: model_terms:ir.ui.view,arch_db:edi_endpoint_oca.edi_exchange_record_view_search
 #: model_terms:ir.ui.view,arch_db:edi_endpoint_oca.edi_exchange_record_view_tree
+#, fuzzy
 msgid "Endpoint"
-msgstr ""
+msgstr "Punto final"
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,field_description:edi_endpoint_oca.field_edi_endpoint__endpoint_hash
+#, fuzzy
 msgid "Endpoint Hash"
-msgstr ""
+msgstr "Hash do punto final"
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,field_description:edi_endpoint_oca.field_edi_backend__endpoint_ids
 #: model:ir.model.fields,field_description:edi_endpoint_oca.field_edi_backend_type__endpoint_ids
 #: model_terms:ir.ui.view,arch_db:edi_endpoint_oca.edi_backend_view_form
+#, fuzzy
 msgid "Endpoints"
-msgstr ""
+msgstr "Puntos finais"
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,field_description:edi_endpoint_oca.field_edi_backend__endpoints_count
+#, fuzzy
 msgid "Endpoints Count"
-msgstr ""
+msgstr "Número de puntos finais"
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,field_description:edi_endpoint_oca.field_edi_endpoint__exchange_type_id
+#, fuzzy
 msgid "Exchange Type"
-msgstr ""
+msgstr "Tipo de envío"
 
 #. module: edi_endpoint_oca
 #: model_terms:ir.ui.view,arch_db:edi_endpoint_oca.edi_endpoint_search_view
+#, fuzzy
 msgid "Exchange type"
-msgstr ""
+msgstr "Tipo de envío"
 
 #. module: edi_endpoint_oca
 #. odoo-python
 #: code:addons/edi_endpoint_oca/models/edi_endpoint.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Exchange type not compatible with selected backend type."
-msgstr ""
+msgstr "O tipo de intercambio non é compatible co tipo de backend seleccionado."
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,field_description:edi_endpoint_oca.field_edi_endpoint__exec_as_user_id
+#, fuzzy
 msgid "Exec As User"
-msgstr ""
+msgstr "Executar como usuario"
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,field_description:edi_endpoint_oca.field_edi_endpoint__exec_mode
+#, fuzzy
 msgid "Exec Mode"
-msgstr ""
+msgstr "Modo de execución"
 
 #. module: edi_endpoint_oca
 #: model_terms:ir.ui.view,arch_db:edi_endpoint_oca.edi_endpoint_search_view
+#, fuzzy
 msgid "Group By"
-msgstr ""
+msgstr "Agrupar por"
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,field_description:edi_endpoint_oca.field_edi_endpoint__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,help:edi_endpoint_oca.field_edi_endpoint__endpoint_hash
+#, fuzzy
 msgid "Identify the route with its main params"
-msgstr ""
+msgstr "Identificar a ruta cos seus parámetros principais"
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,field_description:edi_endpoint_oca.field_edi_endpoint____last_update
+#, fuzzy
 msgid "Last Modified on"
-msgstr ""
+msgstr "Última modificación o"
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,field_description:edi_endpoint_oca.field_edi_endpoint__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,field_description:edi_endpoint_oca.field_edi_endpoint__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: edi_endpoint_oca
 #: model_terms:ir.ui.view,arch_db:edi_endpoint_oca.edi_backend_view_form
+#, fuzzy
 msgid "Manage endpoints"
-msgstr ""
+msgstr "Xestionar os endpoints"
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,field_description:edi_endpoint_oca.field_edi_endpoint__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,help:edi_endpoint_oca.field_edi_endpoint__registry_sync
+#, fuzzy
 msgid ""
 "ON: the record has been modified and registry was not notified.\n"
 "No change will be active until this flag is set to false via proper action.\n"
 "\n"
 "OFF: record in line with the registry, nothing to do."
 msgstr ""
+"ACTIVADO: o rexistro foi modificado e non se notificou ao rexistro central.\n"
+"Ningún cambio estará activo ata que este indicador se estableza en falso "
+"mediante a acción axeitada.\n"
+"\n"
+"DESACTIVADO: rexistro en liña co rexistro central, nada que facer."
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,help:edi_endpoint_oca.field_edi_exchange_record__edi_endpoint_id
+#, fuzzy
 msgid "Record generated via this endpoint"
-msgstr ""
+msgstr "Rexistro xerado a través deste punto final"
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,field_description:edi_endpoint_oca.field_edi_endpoint__registry_sync
+#, fuzzy
 msgid "Registry Sync"
-msgstr ""
+msgstr "Sincronización do rexistro"
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,field_description:edi_endpoint_oca.field_edi_endpoint__request_content_type
+#, fuzzy
 msgid "Request Content Type"
-msgstr ""
+msgstr "Tipo de contido da solicitude"
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,field_description:edi_endpoint_oca.field_edi_endpoint__request_method
+#, fuzzy
 msgid "Request Method"
-msgstr ""
+msgstr "Método da solicitude"
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,field_description:edi_endpoint_oca.field_edi_endpoint__route
+#, fuzzy
 msgid "Route"
-msgstr ""
+msgstr "Ruta"
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,field_description:edi_endpoint_oca.field_edi_endpoint__route_group
+#, fuzzy
 msgid "Route Group"
-msgstr ""
+msgstr "Grupo de rutas"
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,field_description:edi_endpoint_oca.field_edi_endpoint__route_type
+#, fuzzy
 msgid "Route Type"
-msgstr ""
+msgstr "Tipo de ruta"
 
 #. module: edi_endpoint_oca
 #: model:ir.actions.server,name:edi_endpoint_oca.server_action_registry_sync
+#, fuzzy
 msgid "Sync registry"
-msgstr ""
+msgstr "Sincronizar o rexistro"
 
 #. module: edi_endpoint_oca
 #. odoo-python
 #: code:addons/edi_endpoint_oca/models/edi_backend.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "The following backend(s) have endpoints attached. Please archive them before:\n"
 "\n"
 "%s"
 msgstr ""
+"Os seguintes backends teñen endpoints asociados. Arquíveos antes:\n"
+"\n"
+"%s"
 
 #. module: edi_endpoint_oca
 #: model:ir.model.fields,help:edi_endpoint_oca.field_edi_endpoint__route_group
+#, fuzzy
 msgid "Use this to classify routes together"
-msgstr ""
+msgstr "Use isto para clasificar rutas conxuntamente"
 
 #. module: edi_endpoint_oca
 #: model_terms:ir.ui.view,arch_db:edi_endpoint_oca.edi_backend_view_form
+#, fuzzy
 msgid "endpoints configured"
-msgstr ""
+msgstr "endpoints configurados"
