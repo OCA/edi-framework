@@ -49,8 +49,7 @@ msgstr "Annulla"
 #. module: edi_exchange_record_file_manager
 #: model_terms:ir.ui.view,arch_db:edi_exchange_record_file_manager.edi_exchange_record_file_manager_view_form
 msgid ""
-"Clicking on \"Proceed\" will automatically update the Exchange Record's "
-"file."
+"Clicking on \"Proceed\" will automatically update the Exchange Record's file."
 msgstr ""
 "Facendo clic su \"Procedi\" verrà automaticamente aggiornato il file del "
 "record di scambio."
@@ -66,6 +65,16 @@ msgid "Close this dialog and click on \"Retry\" to reschedule the exchange."
 msgstr ""
 "Chiudere questa finestra di dialogo e fare clic su \"Riprova\" per "
 "ripianificare lo scambio."
+
+#. module: edi_exchange_record_file_manager
+#: model:ir.model.fields,field_description:edi_exchange_record_file_manager.field_edi_exchange_record_file_manager__create_new_version
+msgid "Create New Version"
+msgstr ""
+
+#. module: edi_exchange_record_file_manager
+#: model:ir.model.fields,field_description:edi_exchange_record_file_manager.field_edi_exchange_record_file_manager__create_new_version_info_msg
+msgid "Create New Version Info Msg"
+msgstr ""
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields,field_description:edi_exchange_record_file_manager.field_edi_exchange_record_file_manager__create_uid
@@ -153,6 +162,14 @@ msgstr "Ecco il file attuale:"
 #: model:ir.model.fields,field_description:edi_exchange_record_file_manager.field_edi_exchange_record_file_manager__id
 msgid "ID"
 msgstr "ID"
+
+#. module: edi_exchange_record_file_manager
+#. odoo-python
+#: code:addons/edi_exchange_record_file_manager/wizards/edi_exchange_record_file_manager.py:0
+msgid ""
+"If field '%(field_descr)s' is flagged, a new Exchange Record will be created "
+"with the provided file content, and the current one will be cancelled."
+msgstr ""
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields.selection,name:edi_exchange_record_file_manager.selection__edi_exchange_record_file_manager__ace_mode__javascript
@@ -266,8 +283,8 @@ msgstr "Stato"
 #. odoo-python
 #: code:addons/edi_exchange_record_file_manager/wizards/edi_exchange_record_file_manager.py:0
 msgid ""
-"The content cannot be encoded with the exchange type encoding "
-"(%(encoding)s): %(error)s"
+"The content cannot be encoded with the exchange type encoding (%"
+"(encoding)s): %(error)s"
 msgstr ""
 "Il contenuto non può essere codificato con la codifica del tipo di scambio (%"
 "(encoding)s): %(error)s"
