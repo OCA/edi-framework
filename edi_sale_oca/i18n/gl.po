@@ -6,183 +6,213 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 21:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: edi_sale_oca
 #: model_terms:ir.ui.view,arch_db:edi_sale_oca.view_order_form
+#, fuzzy
 msgid "<span class=\"o_stat_text\">EDI</span>"
-msgstr ""
+msgstr "<span class=\"o_stat_text\">EDI</span>"
 
 #. module: edi_sale_oca
 #: model_terms:ir.ui.view,arch_db:edi_sale_oca.message_already_imported
+#, fuzzy
 msgid "<strong>Message:</strong>"
-msgstr ""
+msgstr "<strong>Mensaxe:</strong>"
 
 #. module: edi_sale_oca
 #: model_terms:ir.ui.view,arch_db:edi_sale_oca.message_already_imported
+#, fuzzy
 msgid "<strong>Order:</strong>"
-msgstr ""
+msgstr "<strong>Pedido:</strong>"
 
 #. module: edi_sale_oca
 #: model_terms:ir.ui.view,arch_db:edi_sale_oca.message_already_imported
+#, fuzzy
 msgid "<strong>Previous record:</strong>"
-msgstr ""
+msgstr "<strong>Rexistro anterior:</strong>"
 
 #. module: edi_sale_oca
 #: model:ir.model.fields,field_description:edi_sale_oca.field_sale_order__edi_disable_auto
 #: model:ir.model.fields,field_description:edi_sale_oca.field_sale_order_line__edi_disable_auto
+#, fuzzy
 msgid "Disable auto"
-msgstr ""
+msgstr "Desactivar automático"
 
 #. module: edi_sale_oca
 #: model_terms:ir.ui.view,arch_db:edi_sale_oca.view_order_form
+#, fuzzy
 msgid "Disable automated actions"
-msgstr ""
+msgstr "Desactivar accións automatizadas"
 
 #. module: edi_sale_oca
 #: model:ir.ui.menu,name:edi_sale_oca.menu_sale_edi_root
 #: model_terms:ir.ui.view,arch_db:edi_sale_oca.view_order_form
+#, fuzzy
 msgid "EDI"
-msgstr ""
+msgstr "EDI"
 
 #. module: edi_sale_oca
 #: model:ir.model.fields,field_description:edi_sale_oca.field_sale_order_line__edi_id
+#, fuzzy
 msgid "EDI ID"
-msgstr ""
+msgstr "ID EDI"
 
 #. module: edi_sale_oca
 #: model_terms:ir.ui.view,arch_db:edi_sale_oca.view_sales_order_filter
+#, fuzzy
 msgid "EDI exchange"
-msgstr ""
+msgstr "Intercambio EDI"
 
 #. module: edi_sale_oca
 #: model_terms:ir.ui.view,arch_db:edi_sale_oca.view_sales_order_filter
+#, fuzzy
 msgid "EDI exchange type"
-msgstr ""
+msgstr "Tipo de intercambio EDI"
 
 #. module: edi_sale_oca
 #: model:ir.model.fields,field_description:edi_sale_oca.field_sale_order__origin_edi_endpoint_id
 #: model:ir.model.fields,field_description:edi_sale_oca.field_sale_order_line__origin_edi_endpoint_id
+#, fuzzy
 msgid "EDI origin endpoint"
-msgstr ""
+msgstr "Punto final de orixe EDI"
 
 #. module: edi_sale_oca
 #: model:ir.model.fields,field_description:edi_sale_oca.field_sale_order__origin_exchange_type_id
 #: model:ir.model.fields,field_description:edi_sale_oca.field_sale_order_line__origin_exchange_type_id
+#, fuzzy
 msgid "EDI origin exchange type"
-msgstr ""
+msgstr "Tipo de intercambio de orixe EDI"
 
 #. module: edi_sale_oca
 #: model:ir.model.fields,field_description:edi_sale_oca.field_sale_order__origin_exchange_record_id
 #: model:ir.model.fields,field_description:edi_sale_oca.field_sale_order_line__origin_exchange_record_id
+#, fuzzy
 msgid "EDI origin record"
-msgstr ""
+msgstr "Rexistro de orixe EDI"
 
 #. module: edi_sale_oca
 #: model:ir.model.fields,help:edi_sale_oca.field_sale_order__origin_exchange_record_id
 #: model:ir.model.fields,help:edi_sale_oca.field_sale_order_line__origin_exchange_record_id
+#, fuzzy
 msgid "EDI record that originated this document."
-msgstr ""
+msgstr "Rexistro EDI que originou este documento."
 
 #. module: edi_sale_oca
 #: model:ir.model.fields,field_description:edi_sale_oca.field_sale_order__edi_config
 #: model:ir.model.fields,field_description:edi_sale_oca.field_sale_order_line__edi_config
+#, fuzzy
 msgid "Edi Config"
-msgstr ""
+msgstr "Configuración EDI"
 
 #. module: edi_sale_oca
 #: model:ir.model.fields,field_description:edi_sale_oca.field_sale_order_line__edi_exchange_ready
+#, fuzzy
 msgid "Edi Exchange Ready"
-msgstr ""
+msgstr "Intercambio EDI listo"
 
 #. module: edi_sale_oca
 #: model:ir.model.fields,field_description:edi_sale_oca.field_sale_order__edi_has_form_config
 #: model:ir.model.fields,field_description:edi_sale_oca.field_sale_order_line__edi_has_form_config
+#, fuzzy
 msgid "Edi Has Form Config"
-msgstr ""
+msgstr "EDI ten formulario de configuración"
 
 #. module: edi_sale_oca
 #: model:ir.model.fields,field_description:edi_sale_oca.field_sale_order__exchange_record_ids
 #: model:ir.model.fields,field_description:edi_sale_oca.field_sale_order_line__exchange_record_ids
+#, fuzzy
 msgid "Exchange Record"
-msgstr ""
+msgstr "Rexistro de intercambio"
 
 #. module: edi_sale_oca
 #: model:ir.model.fields,field_description:edi_sale_oca.field_sale_order__exchange_record_count
 #: model:ir.model.fields,field_description:edi_sale_oca.field_sale_order_line__exchange_record_count
+#, fuzzy
 msgid "Exchange Record Count"
-msgstr ""
+msgstr "Reconto de rexistros de intercambio"
 
 #. module: edi_sale_oca
 #: model:ir.model.fields,field_description:edi_sale_oca.field_sale_order__exchange_related_record_ids
 #: model:ir.model.fields,field_description:edi_sale_oca.field_sale_order_line__exchange_related_record_ids
+#, fuzzy
 msgid "Exchange Related Record"
-msgstr ""
+msgstr "Rexistro relacionado co envío"
 
 #. module: edi_sale_oca
 #: model:ir.ui.menu,name:edi_sale_oca.menu_sale_edi_records
+#, fuzzy
 msgid "Exchanges"
-msgstr ""
+msgstr "Envíos"
 
 #. module: edi_sale_oca
 #: model:ir.model.fields,help:edi_sale_oca.field_sale_order_line__edi_id
+#, fuzzy
 msgid "Internal or external identifier for records."
-msgstr ""
+msgstr "Identificador interno ou externo para o ficheiro."
 
 #. module: edi_sale_oca
 #: model:ir.actions.act_window,name:edi_sale_oca.act_open_edi_exchange_record_sale_order_view
+#, fuzzy
 msgid "Sale Order Exchange Records"
-msgstr ""
+msgstr "Rexistros de intercambio de pedidos de venda"
 
 #. module: edi_sale_oca
 #: model:ir.model,name:edi_sale_oca.model_sale_order_import
+#, fuzzy
 msgid "Sale Order Import from Files"
-msgstr ""
+msgstr "Importación de pedidos de venda desde ficheiros"
 
 #. module: edi_sale_oca
 #: model:ir.model,name:edi_sale_oca.model_sale_order
+#, fuzzy
 msgid "Sales Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: edi_sale_oca
 #: model:ir.model,name:edi_sale_oca.model_sale_order_line
+#, fuzzy
 msgid "Sales Order Line"
-msgstr ""
+msgstr "Liña de pedido de venda"
 
 #. module: edi_sale_oca
 #. odoo-python
 #: code:addons/edi_sale_oca/components/process.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Sales order %s created"
-msgstr ""
+msgstr "Pedido de venda %s creado"
 
 #. module: edi_sale_oca
 #. odoo-python
 #: code:addons/edi_sale_oca/components/process.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Sales order has already been imported before"
-msgstr ""
+msgstr "O pedido de venda xa se importou anteriormente"
 
 #. module: edi_sale_oca
 #. odoo-python
 #: code:addons/edi_sale_oca/components/process.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Something went wrong with the importing wizard."
-msgstr ""
+msgstr "Algo saíu mal co asistente de importación."
 
 #. module: edi_sale_oca
 #: model_terms:ir.ui.view,arch_db:edi_sale_oca.view_sales_order_filter
+#, fuzzy
 msgid "Source: EDI"
-msgstr ""
+msgstr "Orixe: EDI"
 
 #. module: edi_sale_oca
 #: model:ir.model.fields,help:edi_sale_oca.field_sale_order__edi_disable_auto
 #: model:ir.model.fields,help:edi_sale_oca.field_sale_order_line__edi_disable_auto
+#, fuzzy
 msgid "When marked, EDI automatic processing will be avoided"
-msgstr ""
+msgstr "Se se marca, evitarase o procesamento automático EDI"
