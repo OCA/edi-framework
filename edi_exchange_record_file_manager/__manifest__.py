@@ -4,7 +4,7 @@
 {
     "name": "EDI Exchange Record File Manager",
     "summary": "Adds a wizard to manage the file of an EDI exchange record",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.1.0",
     "website": "https://github.com/OCA/edi-framework",
     "development_status": "Beta",
     "license": "LGPL-3",
