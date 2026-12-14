@@ -1,0 +1,5 @@
+odoo-addon-base_edi @ git+https://github.com/OCA/edi@refs/pull/1434/head#subdirectory=base_edi
+odoo-addon-edi_core_oca @ git+https://github.com/OCA/edi-framework@refs/pull/377/head#subdirectory=edi_core_oca
+odoo-addon-endpoint @ git+https://github.com/OCA/web-api@refs/pull/213/head#subdirectory=endpoint
+odoo-addon-endpoint_route_handler @ git+https://github.com/OCA/web-api@refs/pull/177/head#subdirectory=endpoint_route_handler
+odoo-addon-rpc_helper @ git+https://github.com/OCA/server-tools@refs/pull/3874/head#subdirectory=rpc_helper
