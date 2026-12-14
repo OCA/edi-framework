@@ -6,73 +6,90 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 21:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: edi_exchange_deduplicate_oca
 #: model:ir.model.fields,help:edi_exchange_deduplicate_oca.field_edi_exchange_type__deduplicate_on_send
+#, fuzzy
 msgid ""
 "Before sending an exchange record, check if a fresher one does not exist for"
 " same record; if so, mark oldest one as obsolete."
 msgstr ""
+"Antes de enviar un rexistro de intercambio, comprobe se non existe un máis "
+"recente para o mesmo rexistro; de ser así, marque o máis antigo como "
+"obsoleto."
 
 #. module: edi_exchange_deduplicate_oca
 #: model:ir.model.fields,field_description:edi_exchange_deduplicate_oca.field_edi_exchange_record__block_obsolescence
+#, fuzzy
 msgid "Block Obsolescence"
-msgstr ""
+msgstr "Bloquear a obsolescencia"
 
 #. module: edi_exchange_deduplicate_oca
 #: model:ir.model.fields,field_description:edi_exchange_deduplicate_oca.field_edi_exchange_type__deduplicate_on_send
+#, fuzzy
 msgid "Deduplicate on Send"
-msgstr ""
+msgstr "Eliminar duplicados ao enviar"
 
 #. module: edi_exchange_deduplicate_oca
 #: model:ir.model.fields,field_description:edi_exchange_deduplicate_oca.field_edi_exchange_type__delete_obsolete_records
+#, fuzzy
 msgid "Delete obsolete records"
-msgstr ""
+msgstr "Eliminar os rexistros obsoletos"
 
 #. module: edi_exchange_deduplicate_oca
 #: model:ir.model.fields,help:edi_exchange_deduplicate_oca.field_edi_exchange_type__delete_obsolete_records
+#, fuzzy
 msgid "Delete records marked as obsolete."
-msgstr ""
+msgstr "Eliminar os rexistros marcados como obsoletos."
 
 #. module: edi_exchange_deduplicate_oca
 #: model:ir.model,name:edi_exchange_deduplicate_oca.model_edi_backend
+#, fuzzy
 msgid "EDI Backend"
-msgstr ""
+msgstr "Backend EDI"
 
 #. module: edi_exchange_deduplicate_oca
 #: model:ir.model,name:edi_exchange_deduplicate_oca.model_edi_exchange_type
+#, fuzzy
 msgid "EDI Exchange Type"
-msgstr ""
+msgstr "Tipo de envío EDI"
 
 #. module: edi_exchange_deduplicate_oca
 #: model:ir.model,name:edi_exchange_deduplicate_oca.model_edi_exchange_record
+#, fuzzy
 msgid "EDI exchange Record"
-msgstr ""
+msgstr "Rexistro de intercambio EDI"
 
 #. module: edi_exchange_deduplicate_oca
 #: model:ir.actions.server,name:edi_exchange_deduplicate_oca.cron_edi_backend_delete_obsolete_records_ir_actions_server
 #: model:ir.cron,cron_name:edi_exchange_deduplicate_oca.cron_edi_backend_delete_obsolete_records
+#, fuzzy
 msgid "EDI exchange delete obsolete records"
-msgstr ""
+msgstr "Eliminar rexistros obsoletos de intercambio EDI"
 
 #. module: edi_exchange_deduplicate_oca
 #: model:ir.model.fields,field_description:edi_exchange_deduplicate_oca.field_edi_exchange_record__edi_exchange_state
+#, fuzzy
 msgid "Exchange state"
-msgstr ""
+msgstr "Estado do envío"
 
 #. module: edi_exchange_deduplicate_oca
 #: model:ir.model.fields,help:edi_exchange_deduplicate_oca.field_edi_exchange_record__block_obsolescence
+#, fuzzy
 msgid "Flag record that can never be marked as obsolete"
-msgstr ""
+msgstr "Indicar o rexistro que nunca se pode marcar como obsoleto"
 
 #. module: edi_exchange_deduplicate_oca
 #: model:ir.model.fields.selection,name:edi_exchange_deduplicate_oca.selection__edi_exchange_record__edi_exchange_state__obsolete
+#, fuzzy
 msgid "Obsolete"
-msgstr ""
+msgstr "Obsoleto"
