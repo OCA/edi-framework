@@ -16,33 +16,20 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.15.2\n"
 
-#. module: edi_webservice_oca
-#: model:ir.model.fields,field_description:edi_webservice_oca.field_edi_backend__display_name
-msgid "Display Name"
-msgstr "Vis navn"
+#~ msgid "Display Name"
+#~ msgstr "Vis navn"
 
-#. module: edi_webservice_oca
-#: model:ir.model,name:edi_webservice_oca.model_edi_backend
-msgid "EDI Backend"
-msgstr "EDI-backend"
+#~ msgid "EDI Backend"
+#~ msgstr "EDI-backend"
 
-#. module: edi_webservice_oca
-#: model:ir.model.fields,field_description:edi_webservice_oca.field_edi_backend__id
-msgid "ID"
-msgstr "ID"
+#~ msgid "ID"
+#~ msgstr "ID"
 
-#. module: edi_webservice_oca
-#: model_terms:ir.ui.view,arch_db:edi_webservice_oca.edi_backend_view_form
-msgid "Webservice"
-msgstr "Webservice"
+#~ msgid "Webservice"
+#~ msgstr "Webservice"
 
-#. module: edi_webservice_oca
-#: model:ir.model.fields,field_description:edi_webservice_oca.field_edi_backend__webservice_backend_id
-msgid "Webservice Backend"
-msgstr "Webservice-backend"
+#~ msgid "Webservice Backend"
+#~ msgstr "Webservice-backend"
 
-#. module: edi_webservice_oca
-#. odoo-python
-#: code:addons/edi_webservice_oca/components/send.py:0
-msgid "`method` is required in `webservice` type settings."
-msgstr "`method` er påkrævet i indstillinger af typen `webservice`."
+#~ msgid "`method` is required in `webservice` type settings."
+#~ msgstr "`method` er påkrævet i indstillinger af typen `webservice`."
