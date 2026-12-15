@@ -6,42 +6,53 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 18:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: edi_party_helper_oca
 #: model:ir.model.fields,help:edi_party_helper_oca.field_edi_exchange_type__id_category_ids
+#, fuzzy
 msgid "Allowed ID categories to be used to generate parties information."
 msgstr ""
+"Categorías de identificación permitidas para xerar a información das partes."
 
 #. module: edi_party_helper_oca
 #: model:ir.model,name:edi_party_helper_oca.model_edi_exchange_type
+#, fuzzy
 msgid "EDI Exchange Type"
-msgstr ""
+msgstr "Tipo de envío EDI"
 
 #. module: edi_party_helper_oca
 #: model:ir.model,name:edi_party_helper_oca.model_edi_party_helper
+#, fuzzy
 msgid "EDI Party Helper"
-msgstr ""
+msgstr "Asistente de partes EDI"
 
 #. module: edi_party_helper_oca
 #: model:ir.model.fields,field_description:edi_party_helper_oca.field_edi_exchange_type__endpoint_partner_category_id
+#, fuzzy
 msgid "Endpoint ID category"
-msgstr ""
+msgstr "Categoría de ID de endpoint"
 
 #. module: edi_party_helper_oca
 #: model:ir.model.fields,field_description:edi_party_helper_oca.field_edi_exchange_type__id_category_ids
+#, fuzzy
 msgid "ID categories"
-msgstr ""
+msgstr "Categorías de ID"
 
 #. module: edi_party_helper_oca
 #: model:ir.model.fields,help:edi_party_helper_oca.field_edi_exchange_type__endpoint_partner_category_id
+#, fuzzy
 msgid ""
 "ID category whose id_number is used as the party's `EndpointID` (only "
 "meaningful for output exchanges)."
 msgstr ""
+"Categoría de ID cuxo id_number se usa como `EndpointID` da parte (só ten "
+"sentido para intercambios de saída)."
