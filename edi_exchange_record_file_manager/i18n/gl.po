@@ -6,60 +6,74 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 18:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields,field_description:edi_exchange_record_file_manager.field_edi_exchange_record_file_manager__ace_mode
+#, fuzzy
 msgid "Ace Mode"
-msgstr ""
+msgstr "Modo Ace"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields,field_description:edi_exchange_record_file_manager.field_edi_exchange_record_file_manager__button_cancel_invisible
+#, fuzzy
 msgid "Button Cancel Invisible"
-msgstr ""
+msgstr "Botón Cancelar invisible"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields,field_description:edi_exchange_record_file_manager.field_edi_exchange_record_file_manager__button_close_invisible
+#, fuzzy
 msgid "Button Close Invisible"
-msgstr ""
+msgstr "Botón Pechar invisible"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields,field_description:edi_exchange_record_file_manager.field_edi_exchange_record__button_open_file_manager_invisible
+#, fuzzy
 msgid "Button Open File Manager Invisible"
-msgstr ""
+msgstr "Botón Abrir o xestor de ficheiros invisible"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields,field_description:edi_exchange_record_file_manager.field_edi_exchange_record_file_manager__button_proceed_invisible
+#, fuzzy
 msgid "Button Proceed Invisible"
-msgstr ""
+msgstr "Botón Continuar invisible"
 
 #. module: edi_exchange_record_file_manager
 #: model_terms:ir.ui.view,arch_db:edi_exchange_record_file_manager.edi_exchange_record_file_manager_view_form
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: edi_exchange_record_file_manager
 #: model_terms:ir.ui.view,arch_db:edi_exchange_record_file_manager.edi_exchange_record_file_manager_view_form
+#, fuzzy
 msgid ""
 "Clicking on \"Proceed\" will automatically update the Exchange Record's "
 "file."
 msgstr ""
+"Ao premer en «Continuar» actualizarase automaticamente o ficheiro do "
+"rexistro de intercambio."
 
 #. module: edi_exchange_record_file_manager
 #: model_terms:ir.ui.view,arch_db:edi_exchange_record_file_manager.edi_exchange_record_file_manager_view_form
+#, fuzzy
 msgid "Close"
-msgstr ""
+msgstr "Pechar"
 
 #. module: edi_exchange_record_file_manager
 #: model_terms:ir.ui.view,arch_db:edi_exchange_record_file_manager.edi_exchange_record_file_manager_view_form
+#, fuzzy
 msgid "Close this dialog and click on \"Retry\" to reschedule the exchange."
 msgstr ""
+"Pechar este diálogo e premer en «Reintentar» para reprogramar o intercambio."
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields,field_description:edi_exchange_record_file_manager.field_edi_exchange_record_file_manager__create_new_version
@@ -73,90 +87,107 @@ msgstr ""
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields,field_description:edi_exchange_record_file_manager.field_edi_exchange_record_file_manager__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields,field_description:edi_exchange_record_file_manager.field_edi_exchange_record_file_manager__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields,field_description:edi_exchange_record_file_manager.field_edi_exchange_record_file_manager__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields.selection,name:edi_exchange_record_file_manager.selection__edi_exchange_record_file_manager__state__done
+#, fuzzy
 msgid "Done"
-msgstr ""
+msgstr "Feito"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model,name:edi_exchange_record_file_manager.model_edi_exchange_record_file_manager
+#, fuzzy
 msgid "EDI Exchange Record File Manager"
-msgstr ""
+msgstr "Xestor de ficheiros do rexistro de intercambio EDI"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model,name:edi_exchange_record_file_manager.model_edi_exchange_record
+#, fuzzy
 msgid "EDI exchange Record"
-msgstr ""
+msgstr "Rexistro de intercambio EDI"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields.selection,name:edi_exchange_record_file_manager.selection__edi_exchange_record_file_manager__state__edit
+#, fuzzy
 msgid "Edit"
-msgstr ""
+msgstr "Editar"
 
 #. module: edi_exchange_record_file_manager
 #: model_terms:ir.ui.view,arch_db:edi_exchange_record_file_manager.edi_exchange_record_file_manager_view_form
+#, fuzzy
 msgid "Edit File"
-msgstr ""
+msgstr "Editar o ficheiro"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields.selection,name:edi_exchange_record_file_manager.selection__edi_exchange_record_file_manager__mode__edit_in_place
+#, fuzzy
 msgid "Edit file"
-msgstr ""
+msgstr "Editar ficheiro"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields,field_description:edi_exchange_record_file_manager.field_edi_exchange_record_file_manager__exchange_record_file
+#, fuzzy
 msgid "Exchange File"
-msgstr ""
+msgstr "Ficheiro de envío"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields,field_description:edi_exchange_record_file_manager.field_edi_exchange_record_file_manager__exchange_record_filename
+#, fuzzy
 msgid "Exchange Filename"
-msgstr ""
+msgstr "Nome do ficheiro de envío"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields,field_description:edi_exchange_record_file_manager.field_edi_exchange_record_file_manager__exchange_record_id
+#, fuzzy
 msgid "Exchange Record"
-msgstr ""
+msgstr "Rexistro de intercambio"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields,field_description:edi_exchange_record_file_manager.field_edi_exchange_record_file_manager__file_content
+#, fuzzy
 msgid "File Content"
-msgstr ""
+msgstr "Contido do ficheiro"
 
 #. module: edi_exchange_record_file_manager
 #. odoo-python
 #: code:addons/edi_exchange_record_file_manager/wizards/edi_exchange_record_file_manager.py:0
+#, fuzzy
 msgid "File edited through file manager."
-msgstr ""
+msgstr "Ficheiro editado mediante o xestor de ficheiros."
 
 #. module: edi_exchange_record_file_manager
 #. odoo-python
 #: code:addons/edi_exchange_record_file_manager/wizards/edi_exchange_record_file_manager.py:0
+#, fuzzy
 msgid "File replaced through file manager."
-msgstr ""
+msgstr "Ficheiro substituído mediante o xestor de ficheiros."
 
 #. module: edi_exchange_record_file_manager
 #: model_terms:ir.ui.view,arch_db:edi_exchange_record_file_manager.edi_exchange_record_file_manager_view_form
+#, fuzzy
 msgid "Here is the current file:"
-msgstr ""
+msgstr "Aquí está o ficheiro actual:"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields,field_description:edi_exchange_record_file_manager.field_edi_exchange_record_file_manager__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: edi_exchange_record_file_manager
 #. odoo-python
@@ -168,151 +199,183 @@ msgstr ""
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields.selection,name:edi_exchange_record_file_manager.selection__edi_exchange_record_file_manager__ace_mode__javascript
+#, fuzzy
 msgid "JavaScript/JSON"
-msgstr ""
+msgstr "JavaScript/JSON"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields,field_description:edi_exchange_record_file_manager.field_edi_exchange_record_file_manager__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields,field_description:edi_exchange_record_file_manager.field_edi_exchange_record_file_manager__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: edi_exchange_record_file_manager
 #: model_terms:ir.ui.view,arch_db:edi_exchange_record_file_manager.edi_exchange_record_view_form_inherit
+#, fuzzy
 msgid "Manage File"
-msgstr ""
+msgstr "Xestionar o ficheiro"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields,field_description:edi_exchange_record_file_manager.field_edi_exchange_record_file_manager__mode
+#, fuzzy
 msgid "Mode"
-msgstr ""
+msgstr "Modo"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields,field_description:edi_exchange_record_file_manager.field_edi_exchange_record_file_manager__new_file
+#, fuzzy
 msgid "New File"
-msgstr ""
+msgstr "Ficheiro novo"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields,field_description:edi_exchange_record_file_manager.field_edi_exchange_record_file_manager__new_filename
+#, fuzzy
 msgid "New Filename"
-msgstr ""
+msgstr "Nome do ficheiro novo"
 
 #. module: edi_exchange_record_file_manager
 #. odoo-python
 #: code:addons/edi_exchange_record_file_manager/wizards/edi_exchange_record_file_manager.py:0
+#, fuzzy
 msgid "Nothing left to do, please close the dialog"
-msgstr ""
+msgstr "Non queda nada por facer, peche o diálogo"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields.selection,name:edi_exchange_record_file_manager.selection__edi_exchange_record_file_manager__ace_mode__txt
+#, fuzzy
 msgid "Plain text"
-msgstr ""
+msgstr "Texto sen formato"
 
 #. module: edi_exchange_record_file_manager
 #. odoo-python
 #: code:addons/edi_exchange_record_file_manager/wizards/edi_exchange_record_file_manager.py:0
+#, fuzzy
 msgid "Please select a 'Mode' option to proceed"
-msgstr ""
+msgstr "Seleccione unha opción de «Modo» para continuar"
 
 #. module: edi_exchange_record_file_manager
 #. odoo-python
 #: code:addons/edi_exchange_record_file_manager/wizards/edi_exchange_record_file_manager.py:0
+#, fuzzy
 msgid "Please upload a new file"
-msgstr ""
+msgstr "Suba un novo ficheiro"
 
 #. module: edi_exchange_record_file_manager
 #: model_terms:ir.ui.view,arch_db:edi_exchange_record_file_manager.edi_exchange_record_file_manager_view_form
+#, fuzzy
 msgid "Please upload your new file:"
-msgstr ""
+msgstr "Suba o seu novo ficheiro:"
 
 #. module: edi_exchange_record_file_manager
 #: model_terms:ir.ui.view,arch_db:edi_exchange_record_file_manager.edi_exchange_record_file_manager_view_form
+#, fuzzy
 msgid "Proceed"
-msgstr ""
+msgstr "Continuar"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields.selection,name:edi_exchange_record_file_manager.selection__edi_exchange_record_file_manager__ace_mode__python
+#, fuzzy
 msgid "Python"
-msgstr ""
+msgstr "Python"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields.selection,name:edi_exchange_record_file_manager.selection__edi_exchange_record_file_manager__ace_mode__qweb
+#, fuzzy
 msgid "QWeb"
-msgstr ""
+msgstr "QWeb"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields.selection,name:edi_exchange_record_file_manager.selection__edi_exchange_record_file_manager__state__replace
+#, fuzzy
 msgid "Replace"
-msgstr ""
+msgstr "Substituír"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields.selection,name:edi_exchange_record_file_manager.selection__edi_exchange_record_file_manager__mode__download_and_replace
+#, fuzzy
 msgid "Replace file"
-msgstr ""
+msgstr "Substituír ficheiro"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields,field_description:edi_exchange_record_file_manager.field_edi_exchange_record_file_manager__exchange_record_retryable
+#, fuzzy
 msgid "Retryable"
-msgstr ""
+msgstr "Reintentable"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields.selection,name:edi_exchange_record_file_manager.selection__edi_exchange_record_file_manager__ace_mode__scss
+#, fuzzy
 msgid "SCSS"
-msgstr ""
+msgstr "SCSS"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields.selection,name:edi_exchange_record_file_manager.selection__edi_exchange_record_file_manager__state__setup
+#, fuzzy
 msgid "Setup"
-msgstr ""
+msgstr "Configurar"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields,field_description:edi_exchange_record_file_manager.field_edi_exchange_record_file_manager__state
+#, fuzzy
 msgid "State"
-msgstr ""
+msgstr "Estado"
 
 #. module: edi_exchange_record_file_manager
 #. odoo-python
 #: code:addons/edi_exchange_record_file_manager/wizards/edi_exchange_record_file_manager.py:0
+#, fuzzy
 msgid ""
 "The content cannot be encoded with the exchange type encoding "
 "(%(encoding)s): %(error)s"
 msgstr ""
+"O contido non se pode codificar coa codificación do tipo de intercambio (%"
+"(encoding)s): %(error)s"
 
 #. module: edi_exchange_record_file_manager
 #. odoo-python
 #: code:addons/edi_exchange_record_file_manager/wizards/edi_exchange_record_file_manager.py:0
+#, fuzzy
 msgid "The file cannot be read"
-msgstr ""
+msgstr "Non se pode ler o ficheiro"
 
 #. module: edi_exchange_record_file_manager
 #: model_terms:ir.ui.view,arch_db:edi_exchange_record_file_manager.edi_exchange_record_file_manager_view_form
+#, fuzzy
 msgid "The file has been updated."
-msgstr ""
+msgstr "O ficheiro actualizouse."
 
 #. module: edi_exchange_record_file_manager
 #. odoo-python
 #: code:addons/edi_exchange_record_file_manager/wizards/edi_exchange_record_file_manager.py:0
+#, fuzzy
 msgid ""
 "The file is not consistent with the exchange type encoding %(encoding)s and "
 "error handler %(handler)s: %(error)s"
 msgstr ""
+"O ficheiro non é coherente coa codificación do tipo de intercambio %"
+"(encoding)s e co xestor de erros %(handler)s: %(error)s"
 
 #. module: edi_exchange_record_file_manager
 #. odoo-python
 #: code:addons/edi_exchange_record_file_manager/models/edi_exchange_record.py:0
+#, fuzzy
 msgid "The file manager cannot be used now"
-msgstr ""
+msgstr "O xestor de ficheiros non se pode usar agora"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields,help:edi_exchange_record_file_manager.field_edi_exchange_record_file_manager__exchange_record_retryable
+#, fuzzy
 msgid "The record state can be rolled back manually in case of failure."
-msgstr ""
+msgstr "O estado do rexistro pódese reverter manualmente en caso de fallo."
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields.selection,name:edi_exchange_record_file_manager.selection__edi_exchange_record_file_manager__ace_mode__xml
+#, fuzzy
 msgid "XML/HTML"
-msgstr ""
+msgstr "XML/HTML"
