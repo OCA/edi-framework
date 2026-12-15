@@ -26,7 +26,7 @@ msgstr ""
 #. module: edi_exchange_deduplicate_queue_oca
 #. odoo-python
 #: code:addons/edi_exchange_deduplicate_queue_oca/models/edi_exchange_record.py:0
-msgid "Exchange record is obsolete."
+msgid "Exchange record is cancelled."
 msgstr ""
 
 #. module: edi_exchange_deduplicate_queue_oca
