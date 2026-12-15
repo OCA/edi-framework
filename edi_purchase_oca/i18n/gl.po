@@ -6,149 +6,176 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 18:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: edi_purchase_oca
 #: model_terms:ir.ui.view,arch_db:edi_purchase_oca.purchase_order_form
+#, fuzzy
 msgid "<span class=\"o_stat_text\">EDI</span>"
-msgstr ""
+msgstr "<span class=\"o_stat_text\">EDI</span>"
 
 #. module: edi_purchase_oca
 #: model:ir.model,name:edi_purchase_oca.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: edi_purchase_oca
 #: model:ir.model.fields,field_description:edi_purchase_oca.field_purchase_order__edi_disable_auto
 #: model:ir.model.fields,field_description:edi_purchase_oca.field_purchase_order_line__edi_disable_auto
+#, fuzzy
 msgid "Disable auto"
-msgstr ""
+msgstr "Desactivar automático"
 
 #. module: edi_purchase_oca
 #: model_terms:ir.ui.view,arch_db:edi_purchase_oca.purchase_order_form
+#, fuzzy
 msgid "Disable automated actions"
-msgstr ""
+msgstr "Desactivar accións automatizadas"
 
 #. module: edi_purchase_oca
 #: model:ir.ui.menu,name:edi_purchase_oca.menu_purchase_edi_root
 #: model_terms:ir.ui.view,arch_db:edi_purchase_oca.purchase_order_form
+#, fuzzy
 msgid "EDI"
-msgstr ""
+msgstr "EDI"
 
 #. module: edi_purchase_oca
 #: model:ir.model.fields,field_description:edi_purchase_oca.field_purchase_order_line__edi_id
+#, fuzzy
 msgid "EDI ID"
-msgstr ""
+msgstr "ID EDI"
 
 #. module: edi_purchase_oca
 #: model:ir.model.fields,field_description:edi_purchase_oca.field_purchase_order__origin_edi_endpoint_id
 #: model:ir.model.fields,field_description:edi_purchase_oca.field_purchase_order_line__origin_edi_endpoint_id
+#, fuzzy
 msgid "EDI origin endpoint"
-msgstr ""
+msgstr "Punto final de orixe EDI"
 
 #. module: edi_purchase_oca
 #: model:ir.model.fields,field_description:edi_purchase_oca.field_purchase_order__origin_exchange_type_id
 #: model:ir.model.fields,field_description:edi_purchase_oca.field_purchase_order_line__origin_exchange_type_id
+#, fuzzy
 msgid "EDI origin exchange type"
-msgstr ""
+msgstr "Tipo de intercambio de orixe EDI"
 
 #. module: edi_purchase_oca
 #: model:ir.model.fields,field_description:edi_purchase_oca.field_purchase_order__origin_exchange_record_id
 #: model:ir.model.fields,field_description:edi_purchase_oca.field_purchase_order_line__origin_exchange_record_id
+#, fuzzy
 msgid "EDI origin record"
-msgstr ""
+msgstr "Rexistro de orixe EDI"
 
 #. module: edi_purchase_oca
 #: model:ir.model.fields,field_description:edi_purchase_oca.field_res_partner__edi_purchase_conf_ids
 #: model:ir.model.fields,field_description:edi_purchase_oca.field_res_users__edi_purchase_conf_ids
+#, fuzzy
 msgid "EDI purchase configuration"
-msgstr ""
+msgstr "Configuración de compras EDI"
 
 #. module: edi_purchase_oca
 #: model:ir.model.fields,help:edi_purchase_oca.field_purchase_order__origin_exchange_record_id
 #: model:ir.model.fields,help:edi_purchase_oca.field_purchase_order_line__origin_exchange_record_id
+#, fuzzy
 msgid "EDI record that originated this document."
-msgstr ""
+msgstr "Rexistro EDI que originou este documento."
 
 #. module: edi_purchase_oca
 #: model:ir.model.fields,field_description:edi_purchase_oca.field_purchase_order__edi_config
 #: model:ir.model.fields,field_description:edi_purchase_oca.field_purchase_order_line__edi_config
+#, fuzzy
 msgid "Edi Config"
-msgstr ""
+msgstr "Configuración EDI"
 
 #. module: edi_purchase_oca
 #: model:ir.model.fields,field_description:edi_purchase_oca.field_purchase_order_line__edi_exchange_ready
+#, fuzzy
 msgid "Edi Exchange Ready"
-msgstr ""
+msgstr "Intercambio EDI listo"
 
 #. module: edi_purchase_oca
 #: model:ir.model.fields,field_description:edi_purchase_oca.field_purchase_order__edi_has_form_config
 #: model:ir.model.fields,field_description:edi_purchase_oca.field_purchase_order_line__edi_has_form_config
+#, fuzzy
 msgid "Edi Has Form Config"
-msgstr ""
+msgstr "EDI ten formulario de configuración"
 
 #. module: edi_purchase_oca
 #: model:ir.model.fields,field_description:edi_purchase_oca.field_purchase_order__exchange_record_ids
 #: model:ir.model.fields,field_description:edi_purchase_oca.field_purchase_order_line__exchange_record_ids
+#, fuzzy
 msgid "Exchange Record"
-msgstr ""
+msgstr "Rexistro de intercambio"
 
 #. module: edi_purchase_oca
 #: model:ir.model.fields,field_description:edi_purchase_oca.field_purchase_order__exchange_record_count
 #: model:ir.model.fields,field_description:edi_purchase_oca.field_purchase_order_line__exchange_record_count
+#, fuzzy
 msgid "Exchange Record Count"
-msgstr ""
+msgstr "Reconto de rexistros de intercambio"
 
 #. module: edi_purchase_oca
 #: model:ir.model.fields,field_description:edi_purchase_oca.field_purchase_order__exchange_related_record_ids
 #: model:ir.model.fields,field_description:edi_purchase_oca.field_purchase_order_line__exchange_related_record_ids
+#, fuzzy
 msgid "Exchange Related Record"
-msgstr ""
+msgstr "Rexistro relacionado co envío"
 
 #. module: edi_purchase_oca
 #: model:ir.ui.menu,name:edi_purchase_oca.menu_purchase_edi_exchange_record
+#, fuzzy
 msgid "Exchanges"
-msgstr ""
+msgstr "Envíos"
 
 #. module: edi_purchase_oca
 #: model:ir.model.fields,help:edi_purchase_oca.field_purchase_order_line__edi_id
+#, fuzzy
 msgid "Internal or external identifier for records."
-msgstr ""
+msgstr "Identificador interno ou externo para o ficheiro."
 
 #. module: edi_purchase_oca
 #: model_terms:ir.ui.view,arch_db:edi_purchase_oca.view_partner_form
+#, fuzzy
 msgid "Purchase"
-msgstr ""
+msgstr "Compra"
 
 #. module: edi_purchase_oca
 #: model:ir.model,name:edi_purchase_oca.model_purchase_order
+#, fuzzy
 msgid "Purchase Order"
-msgstr ""
+msgstr "Pedido de compra"
 
 #. module: edi_purchase_oca
 #: model:ir.actions.act_window,name:edi_purchase_oca.act_open_edi_exchange_record_purchase_order_view
+#, fuzzy
 msgid "Purchase Order Exchange Records"
-msgstr ""
+msgstr "Rexistros de intercambio de pedidos de compra"
 
 #. module: edi_purchase_oca
 #: model:ir.model,name:edi_purchase_oca.model_purchase_order_line
+#, fuzzy
 msgid "Purchase Order Line"
-msgstr ""
+msgstr "Liña de pedido de compra"
 
 #. module: edi_purchase_oca
 #: model:ir.model.fields,help:edi_purchase_oca.field_purchase_order__origin_edi_endpoint_id
 #: model:ir.model.fields,help:edi_purchase_oca.field_purchase_order_line__origin_edi_endpoint_id
+#, fuzzy
 msgid "Record generated via this endpoint"
-msgstr ""
+msgstr "Rexistro xerado a través deste punto final"
 
 #. module: edi_purchase_oca
 #: model:ir.model.fields,help:edi_purchase_oca.field_purchase_order__edi_disable_auto
 #: model:ir.model.fields,help:edi_purchase_oca.field_purchase_order_line__edi_disable_auto
+#, fuzzy
 msgid "When marked, EDI automatic processing will be avoided"
-msgstr ""
+msgstr "Se se marca, evitarase o procesamento automático EDI"
