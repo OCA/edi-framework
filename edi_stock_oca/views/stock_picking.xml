@@ -9,7 +9,7 @@
         <field name="arch" type="xml">
             <page name="extra" position="after">
                 <page name="edi" string="EDI">
-                    <group name="edi_stock_group" string="Electronic Data Interchange">
+                    <group name="edi_stock_group">
                         <field name="edi_disable_auto" />
                     </group>
                 </page>
