@@ -6,110 +6,132 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 18:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: edi_account_core_oca
 #: model_terms:ir.ui.view,arch_db:edi_account_core_oca.account_move_form_view
+#, fuzzy
 msgid "<span class=\"o_stat_text\">EDI</span>"
-msgstr ""
+msgstr "<span class=\"o_stat_text\">EDI</span>"
 
 #. module: edi_account_core_oca
 #: model_terms:ir.ui.view,arch_db:edi_account_core_oca.view_partner_form
+#, fuzzy
 msgid "Account"
-msgstr ""
+msgstr "Conta"
 
 #. module: edi_account_core_oca
 #: model:ir.actions.act_window,name:edi_account_core_oca.act_open_edi_exchange_record_account_move_view
+#, fuzzy
 msgid "Account Moves Exchange Record"
-msgstr ""
+msgstr "Rexistro de intercambio de asentos contables"
 
 #. module: edi_account_core_oca
 #: model:ir.model.fields,field_description:edi_account_core_oca.field_account_move__edi_disable_auto
+#, fuzzy
 msgid "Disable auto"
-msgstr ""
+msgstr "Desactivar automático"
 
 #. module: edi_account_core_oca
 #: model_terms:ir.ui.view,arch_db:edi_account_core_oca.view_account_journal_form
+#, fuzzy
 msgid "EDI Configuration"
-msgstr ""
+msgstr "Configuración EDI"
 
 #. module: edi_account_core_oca
 #: model:ir.model.fields,field_description:edi_account_core_oca.field_account_move__origin_edi_endpoint_id
+#, fuzzy
 msgid "EDI origin endpoint"
-msgstr ""
+msgstr "Punto final de orixe EDI"
 
 #. module: edi_account_core_oca
 #: model:ir.model.fields,field_description:edi_account_core_oca.field_account_move__origin_exchange_type_id
+#, fuzzy
 msgid "EDI origin exchange type"
-msgstr ""
+msgstr "Tipo de intercambio de orixe EDI"
 
 #. module: edi_account_core_oca
 #: model:ir.model.fields,field_description:edi_account_core_oca.field_account_move__origin_exchange_record_id
+#, fuzzy
 msgid "EDI origin record"
-msgstr ""
+msgstr "Rexistro de orixe EDI"
 
 #. module: edi_account_core_oca
 #: model:ir.model.fields,help:edi_account_core_oca.field_account_move__origin_exchange_record_id
+#, fuzzy
 msgid "EDI record that originated this document."
-msgstr ""
+msgstr "Rexistro EDI que originou este documento."
 
 #. module: edi_account_core_oca
 #: model:ir.model.fields,field_description:edi_account_core_oca.field_account_move__edi_config
+#, fuzzy
 msgid "Edi Config"
-msgstr ""
+msgstr "Configuración EDI"
 
 #. module: edi_account_core_oca
 #: model:ir.model.fields,field_description:edi_account_core_oca.field_account_move__edi_has_form_config
+#, fuzzy
 msgid "Edi Has Form Config"
-msgstr ""
+msgstr "EDI ten formulario de configuración"
 
 #. module: edi_account_core_oca
 #: model_terms:ir.ui.view,arch_db:edi_account_core_oca.account_move_form_view
+#, fuzzy
 msgid "Electronic Data Interchange"
-msgstr ""
+msgstr "Intercambio electrónico de datos"
 
 #. module: edi_account_core_oca
 #: model:ir.model.fields,field_description:edi_account_core_oca.field_account_move__exchange_record_ids
+#, fuzzy
 msgid "Exchange Record"
-msgstr ""
+msgstr "Rexistro de intercambio"
 
 #. module: edi_account_core_oca
 #: model:ir.model.fields,field_description:edi_account_core_oca.field_account_move__exchange_record_count
+#, fuzzy
 msgid "Exchange Record Count"
-msgstr ""
+msgstr "Reconto de rexistros de intercambio"
 
 #. module: edi_account_core_oca
 #: model:ir.model.fields,field_description:edi_account_core_oca.field_account_move__exchange_related_record_ids
+#, fuzzy
 msgid "Exchange Related Record"
-msgstr ""
+msgstr "Rexistro relacionado co envío"
 
 #. module: edi_account_core_oca
 #: model:ir.ui.menu,name:edi_account_core_oca.menu_account_edi_root
+#, fuzzy
 msgid "Exchange records"
-msgstr ""
+msgstr "Rexistros de intercambio"
 
 #. module: edi_account_core_oca
 #: model:ir.model,name:edi_account_core_oca.model_account_move
+#, fuzzy
 msgid "Journal Entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: edi_account_core_oca
 #: model:ir.ui.menu,name:edi_account_core_oca.menu_account_edi_exchange_record
+#, fuzzy
 msgid "Moves"
-msgstr ""
+msgstr "Movementos"
 
 #. module: edi_account_core_oca
 #: model:ir.model.fields,help:edi_account_core_oca.field_account_move__origin_edi_endpoint_id
+#, fuzzy
 msgid "Record generated via this endpoint"
-msgstr ""
+msgstr "Rexistro xerado a través deste punto final"
 
 #. module: edi_account_core_oca
 #: model:ir.model.fields,help:edi_account_core_oca.field_account_move__edi_disable_auto
+#, fuzzy
 msgid "When marked, EDI automatic processing will be avoided"
-msgstr ""
+msgstr "Se se marca, evitarase o procesamento automático EDI"
