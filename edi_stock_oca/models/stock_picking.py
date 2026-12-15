@@ -11,6 +11,9 @@ class StockPicking(models.Model):
     _name = "stock.picking"
     _inherit = ["stock.picking", "edi.exchange.consumer.mixin"]
 
+    def _edi_config_field_relation(self):
+        return self.partner_id.edi_stock_picking_conf_ids
+
     # Override all methods to trigger EDI exchange after picking state changes.
     # ``stock.picking.state`` is computed so we cannot rely
     # on the write as done by the consumer mixin.`
@@ -32,11 +35,7 @@ class StockPicking(models.Model):
     @contextmanager
     def _edi_exchange_event_trigger(self):
         for picking in self:
-            picking._event("on_edi_stock_picking_before_state_change").notify(
-                picking, state=picking.state
-            )
+            picking._execute_edi_config("on_edi_stock_picking_before_state_change")
         yield
         for picking in self:
-            picking._event("on_edi_stock_picking_state_change").notify(
-                picking, state=picking.state
-            )
+            picking._execute_edi_config("on_edi_stock_picking_state_change")

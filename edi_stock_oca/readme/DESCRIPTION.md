@@ -1,15 +1,16 @@
-This module intends to create a base to be extended by local edi rules
-for stock.
+This module is a base to plug the transfers (stock pickings) into the EDI
+framework.
 
-In order to add a new integration for an stock picking, you need to
-create a listener:
+It adds the EDI configurations of the transfers to the partners (*EDI > Transfers*
+tab of the partner form). A configuration runs its snippet when one of these
+triggers fires for a transfer of the partner:
 
-``` python
-class MyEventListener(Component):
-    _name = "stock.picking.event.listener.demo"
-    _inherit = "base.event.listener"
-    _apply_on = ["stock.picking"]
+- *On Transfer state change*: after the transfer is confirmed, done or
+  cancelled (the state of a transfer is computed, so the module hooks the
+  actions);
+- the generic triggers of the EDI framework, when a transfer is created or
+  written.
 
-    def on_validate(self, picking):
-        """Add your code here about creation of record"""
-```
+No component is needed: the configurations are plain data of the
+`edi_core_oca` framework. To handle a transfer in your own way, add an EDI
+configuration, or override the methods of the transfer in your module.
