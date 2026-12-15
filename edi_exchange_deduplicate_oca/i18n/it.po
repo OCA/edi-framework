@@ -36,14 +36,21 @@ msgid "Deduplicate on Send"
 msgstr "Duplica alla spedizione"
 
 #. module: edi_exchange_deduplicate_oca
+#: model:ir.model.fields,field_description:edi_exchange_deduplicate_oca.field_edi_exchange_record__deduplicated
+msgid "Deduplicated"
+msgstr ""
+
+#. module: edi_exchange_deduplicate_oca
 #: model:ir.model.fields,field_description:edi_exchange_deduplicate_oca.field_edi_exchange_type__delete_obsolete_records
 msgid "Delete obsolete records"
 msgstr "Cancella record obsoleti"
 
 #. module: edi_exchange_deduplicate_oca
 #: model:ir.model.fields,help:edi_exchange_deduplicate_oca.field_edi_exchange_type__delete_obsolete_records
-msgid "Delete records marked as obsolete."
-msgstr "Cancella record marcati come obsoleti."
+msgid ""
+"Delete records cancelled by the deduplication mechanism (manually cancelled "
+"records are never deleted)."
+msgstr ""
 
 #. module: edi_exchange_deduplicate_oca
 #: model:ir.model,name:edi_exchange_deduplicate_oca.model_edi_backend
@@ -69,6 +76,17 @@ msgstr "Scambio EDI cancella record obsoleti"
 #: model:ir.model.fields,help:edi_exchange_deduplicate_oca.field_edi_exchange_record__block_obsolescence
 msgid "Flag record that can never be marked as obsolete"
 msgstr "Segna record che non devono mai essere marcati obsoleti"
+
+#. module: edi_exchange_deduplicate_oca
+#: model:ir.model.fields,help:edi_exchange_deduplicate_oca.field_edi_exchange_record__deduplicated
+msgid ""
+"Technical flag: the record has been cancelled by the deduplication mechanism "
+"because a fresher one exists. Only these records are subject to the "
+"automatic cleanup."
+msgstr ""
+
+#~ msgid "Delete records marked as obsolete."
+#~ msgstr "Cancella record marcati come obsoleti."
 
 #~ msgid "Exchange state"
 #~ msgstr "Stato scambio"
