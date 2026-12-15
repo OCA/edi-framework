@@ -434,6 +434,11 @@ msgid "Cancel"
 msgstr "Annulla"
 
 #. module: edi_core_oca
+#: model:ir.model.fields.selection,name:edi_core_oca.selection__edi_exchange_record__edi_exchange_state__cancelled
+msgid "Cancelled"
+msgstr ""
+
+#. module: edi_core_oca
 #: model_terms:ir.ui.view,arch_db:edi_core_oca.edi_exchange_record_view_form
 msgid "Check state"
 msgstr "Controlla stato"
