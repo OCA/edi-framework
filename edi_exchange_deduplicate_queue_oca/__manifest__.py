@@ -3,8 +3,8 @@
 
 {
     "name": "Edi Exchange Deduplicate Queue OCA",
-    "summary": "Cancel the jobs of obsolete exchange records",
-    "version": "19.0.1.0.0",
+    "summary": "Cancel the jobs of cancelled exchange records",
+    "version": "19.0.1.0.1",
     "license": "LGPL-3",
     "author": "Camptocamp,Odoo Community Association (OCA)",
     "maintainers": ["ivantodorovich"],
