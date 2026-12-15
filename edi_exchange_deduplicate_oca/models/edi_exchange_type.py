@@ -1,4 +1,6 @@
-# Copyright 2024 Camptocamp
+# Copyright 2024 Camptocamp SA
+# @author Ricardo Almeida Soares <ricardo.almeidasoares@camptocamp.com>
+# @author Simone Orsi <simahawk@gmail.com>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo import fields, models
@@ -16,5 +18,6 @@ class EDIExchangeType(models.Model):
     delete_obsolete_records = fields.Boolean(
         string="Delete obsolete records",
         default=True,
-        help="Delete records marked as obsolete.",
+        help="Delete records cancelled by the deduplication mechanism "
+        "(manually cancelled records are never deleted).",
     )
