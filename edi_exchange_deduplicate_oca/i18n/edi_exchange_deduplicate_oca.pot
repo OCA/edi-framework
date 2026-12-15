@@ -31,13 +31,20 @@ msgid "Deduplicate on Send"
 msgstr ""
 
 #. module: edi_exchange_deduplicate_oca
+#: model:ir.model.fields,field_description:edi_exchange_deduplicate_oca.field_edi_exchange_record__deduplicated
+msgid "Deduplicated"
+msgstr ""
+
+#. module: edi_exchange_deduplicate_oca
 #: model:ir.model.fields,field_description:edi_exchange_deduplicate_oca.field_edi_exchange_type__delete_obsolete_records
 msgid "Delete obsolete records"
 msgstr ""
 
 #. module: edi_exchange_deduplicate_oca
 #: model:ir.model.fields,help:edi_exchange_deduplicate_oca.field_edi_exchange_type__delete_obsolete_records
-msgid "Delete records marked as obsolete."
+msgid ""
+"Delete records cancelled by the deduplication mechanism (manually cancelled "
+"records are never deleted)."
 msgstr ""
 
 #. module: edi_exchange_deduplicate_oca
@@ -63,4 +70,12 @@ msgstr ""
 #. module: edi_exchange_deduplicate_oca
 #: model:ir.model.fields,help:edi_exchange_deduplicate_oca.field_edi_exchange_record__block_obsolescence
 msgid "Flag record that can never be marked as obsolete"
+msgstr ""
+
+#. module: edi_exchange_deduplicate_oca
+#: model:ir.model.fields,help:edi_exchange_deduplicate_oca.field_edi_exchange_record__deduplicated
+msgid ""
+"Technical flag: the record has been cancelled by the deduplication mechanism"
+" because a fresher one exists. Only these records are subject to the "
+"automatic cleanup."
 msgstr ""
