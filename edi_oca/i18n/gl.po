@@ -6,16 +6,19 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 18:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_exchange_type__advanced_settings_edit
+#, fuzzy
 msgid ""
 "\n"
 "            Advanced technical settings as YAML format.\n"
@@ -52,17 +55,61 @@ msgid ""
 "            to provide your own configuration for whatever need you might have.\n"
 "        "
 msgstr ""
+"\n"
+"            Axustes técnicos avanzados en formato YAML.\n"
+"            A estrutura YAML debe reproducir un dicionario.\n"
+"            O backend pode usar estes axustes para operacións "
+"automatizadas.\n"
+"\n"
+"            Configuración admitida actualmente:\n"
+"\n"
+"              components:\n"
+"                generate:\n"
+"                  usage: $comp_usage\n"
+"                  # establecer un valor para o contexto de traballo do "
+"compoñente\n"
+"                  work_ctx:\n"
+"                     opt1: True\n"
+"                validate:\n"
+"                  usage: $comp_usage\n"
+"                  env_ctx:\n"
+"                    # establecer un valor para todo o contorno de "
+"procesamento\n"
+"                    opt2: False\n"
+"                check:\n"
+"                  usage: $comp_usage\n"
+"                send:\n"
+"                  usage: $comp_usage\n"
+"                receive:\n"
+"                  usage: $comp_usage\n"
+"                process:\n"
+"                  usage: $comp_usage\n"
+"\n"
+"              filename_pattern:\n"
+"                force_tz: Europe/Rome\n"
+"                date_pattern: %Y-%m-%d-%H-%M-%S\n"
+"\n"
+"            En calquera caso, pode usar estes axustes\n"
+"            para fornecer a súa propia configuración para calquera "
+"necesidade que teña.\n"
+"        "
 
 #. module: edi_oca
 #: model:ir.model,name:edi_oca.model_edi_configuration_trigger
+#, fuzzy
 msgid ""
 "\n"
 "        Describe what triggers a specific action for a configuration.\n"
 "    "
 msgstr ""
+"\n"
+"        Describe que desencadea unha acción específica para unha "
+"configuración.\n"
+"    "
 
 #. module: edi_oca
 #: model:ir.model,name:edi_oca.model_edi_configuration
+#, fuzzy
 msgid ""
 "\n"
 "        This model is used to configure EDI (Electronic Data Interchange) flows.\n"
@@ -70,18 +117,32 @@ msgid ""
 "        to meet the specific needs of their business processes.\n"
 "    "
 msgstr ""
+"\n"
+"        Este modelo emprégase para configurar os fluxos de EDI (Electronic "
+"Data Interchange).\n"
+"        Permite aos usuarios crear as súas propias configuracións, que se "
+"poden adaptar\n"
+"        ás necesidades específicas dos seus procesos de negocio.\n"
+"    "
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_backend__output_sent_processed_auto
+#, fuzzy
 msgid ""
 "\n"
 "    Automatically set the record as processed after sending.\n"
 "    Usecase: the web service you send the file to processes it on the fly.\n"
 "    "
 msgstr ""
+"\n"
+"    Establecer automaticamente o rexistro como procesado despois do envío.\n"
+"    Caso de uso: o servizo web ao que envía o ficheiro procésao sobre a "
+"marcha.\n"
+"    "
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_exchange_type_rule__kind
+#, fuzzy
 msgid ""
 "\n"
 "* Form button: show a button on the related model form\n"
@@ -89,86 +150,108 @@ msgid ""
 "\n"
 "* Custom: let devs handle a custom behavior with specific developments\n"
 msgstr ""
+"\n"
+"* Botón de formulario: amosa un botón no formulario do modelo relacionado\n"
+"  cando se cumpren as condicións do dominio e do fragmento\n"
+"\n"
+"* Personalizado: permite aos desenvolvedores xestionar un comportamento "
+"personalizado con desenvolvementos específicos\n"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__exchange_record_count
+#, fuzzy
 msgid "# Exchange Records"
-msgstr ""
+msgstr "# Rexistros de intercambio"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_consumer_mixin_buttons
+#, fuzzy
 msgid "<span class=\"pe-4\"><i class=\"fa fa-retweet\"/> EDI actions</span>"
-msgstr ""
+msgstr "<span class=\"pe-4\"><i class=\"fa fa-retweet\"/> Accións EDI</span>"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.message_edi_exchange_link
+#, fuzzy
 msgid "<strong>EDI exchange:</strong>"
-msgstr ""
+msgstr "<strong>Intercambio EDI:</strong>"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.message_edi_exchange_link
+#, fuzzy
 msgid "<strong>Message:</strong>"
-msgstr ""
+msgstr "<strong>Mensaxe:</strong>"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.message_edi_exchange_link
+#, fuzzy
 msgid "<strong>State:</strong>"
-msgstr ""
+msgstr "<strong>Estado:</strong>"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.message_edi_exchange_link
+#, fuzzy
 msgid "<strong>Type:</strong>"
-msgstr ""
+msgstr "<strong>Tipo:</strong>"
 
 #. module: edi_oca
 #: model:ir.model.constraint,message:edi_oca.constraint_edi_exchange_related_record_related_record_unique
+#, fuzzy
 msgid "A record can only be related once to a specific exchange record."
-msgstr ""
+msgstr "Un rexistro só pode estar relacionado cun único rexistro de envío."
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_view_form
+#, fuzzy
 msgid "ACK"
-msgstr ""
+msgstr "ACK"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__ack_exchange_id
+#, fuzzy
 msgid "ACK exchange"
-msgstr ""
+msgstr "Intercambio de acuse de recibo"
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_exchange_record__ack_exchange_id
+#, fuzzy
 msgid "ACK generated for current exchange."
-msgstr ""
+msgstr "Acuse de recibo xerado para o envío actual."
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__ack_received_on
+#, fuzzy
 msgid "ACK received on"
-msgstr ""
+msgstr "Acuse recibido o"
 
 #. module: edi_oca
 #: model:ir.model,name:edi_oca.model_edi_exchange_consumer_mixin
+#, fuzzy
 msgid "Abstract record where exchange records can be assigned"
-msgstr ""
+msgstr "Rexistro abstracto ao que se poden asignar rexistros de envío"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__ack_expected
+#, fuzzy
 msgid "Ack Expected"
-msgstr ""
+msgstr "Acuse de recibo esperado"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__ack_type_id
+#, fuzzy
 msgid "Ack exchange type"
-msgstr ""
+msgstr "Tipo de envío de acuse de recibo"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__ack_for_type_ids
+#, fuzzy
 msgid "Ack for exchange type"
-msgstr ""
+msgstr "Acuse para tipo de envío"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__message_needaction
+#, fuzzy
 msgid "Action Needed"
-msgstr ""
+msgstr "Acción necesaria"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_backend__active
@@ -182,46 +265,54 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_view_search
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_type_rule_view_search
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_type_view_search
+#, fuzzy
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__advanced_settings
+#, fuzzy
 msgid "Advanced Settings"
-msgstr ""
+msgstr "Axustes avanzados"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__advanced_settings_edit
+#, fuzzy
 msgid "Advanced YAML settings"
-msgstr ""
+msgstr "Configuración YAML avanzada"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_type_view_form
+#, fuzzy
 msgid "Advanced settings"
-msgstr ""
+msgstr "Configuración avanzada"
 
 #. module: edi_oca
 #: model:ir.ui.menu,name:edi_oca.menu_edi_exchange_record_all
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_backend_view_search
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_type_rule_view_search
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_type_view_search
+#, fuzzy
 msgid "All"
-msgstr ""
+msgstr "Todos"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__allow_empty_files_on_receive
+#, fuzzy
 msgid "Allow Empty Files"
-msgstr ""
+msgstr "Permitir ficheiros baleiros"
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_exchange_type_rule__model_id
+#, fuzzy
 msgid "Apply to this model"
-msgstr ""
+msgstr "Aplicar a este modelo"
 
 #. module: edi_oca
 #: model:ir.actions.server,name:edi_oca.ir_cron_archive_old_edi_records_ir_actions_server
+#, fuzzy
 msgid "Archive Old EDI Exchange Records"
-msgstr ""
+msgstr "Arquivar rexistros de envío EDI antigos"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_backend_view_form
@@ -233,44 +324,58 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_type_rule_view_search
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_type_view_form
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_type_view_search
+#, fuzzy
 msgid "Archived"
-msgstr ""
+msgstr "Arquivado"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__message_attachment_count
+#, fuzzy
 msgid "Attachment Count"
-msgstr ""
+msgstr "Número de ficheiros adxuntos"
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_exchange_type__exchange_file_auto_generate
+#, fuzzy
 msgid ""
 "Auto generate output for records missing their payload. If active, a cron "
 "will take care of generating the output when not set yet. "
 msgstr ""
+"Xerar automaticamente a saída para rexistros sen contido. Se a opción está "
+"activada, unha acción planificada encargarase de xerar a saída cando aínda "
+"non se definiu. "
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_backend__auto_archive_records_after_days
+#, fuzzy
 msgid "Auto-archive records after (days)"
-msgstr ""
+msgstr "Arquivar automaticamente os rexistros despois de (días)"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_backend__auto_delete_records_after_days
+#, fuzzy
 msgid "Auto-delete archived records after (days)"
-msgstr ""
+msgstr "Eliminar automaticamente os rexistros arquivados despois de (días)"
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_backend__auto_archive_records_after_days
+#, fuzzy
 msgid ""
 "Automatically archive EDI exchange records after X days. Set to <= 0 to "
 "disable auto-archiving."
 msgstr ""
+"Arquivar automaticamente os rexistros de envío EDI despois de X días. "
+"Estableza <= 0 para desactivar o arquivado automático."
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_backend__auto_delete_records_after_days
+#, fuzzy
 msgid ""
 "Automatically delete archived EDI exchange records after X days. Set to <= 0"
 " to disable auto-deletion."
 msgstr ""
+"Eliminar automaticamente os rexistros de envío EDI arquivados despois de X "
+"días. Estableza <= 0 para desactivar a eliminación automática."
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_configuration__backend_id
@@ -279,49 +384,58 @@ msgstr ""
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__backend_id
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_view_search
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_type_view_search
+#, fuzzy
 msgid "Backend"
-msgstr ""
+msgstr "Backend"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_backend_view_search
+#, fuzzy
 msgid "Backend Type"
-msgstr ""
+msgstr "Tipo de servidor"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record_create_wiz__backend_type_id
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__backend_type_id
+#, fuzzy
 msgid "Backend type"
-msgstr ""
+msgstr "Tipo de backend"
 
 #. module: edi_oca
 #: model:ir.model.constraint,message:edi_oca.constraint_edi_backend_type_uniq_code
+#, fuzzy
 msgid "Backend type code must be unique!"
-msgstr ""
+msgstr "O código do tipo de backend debe ser único!"
 
 #. module: edi_oca
 #: model:ir.ui.menu,name:edi_oca.menu_edi_backend_type
+#, fuzzy
 msgid "Backend types"
-msgstr ""
+msgstr "Tipos de backend"
 
 #. module: edi_oca
 #: model:ir.ui.menu,name:edi_oca.menu_edi_backend
+#, fuzzy
 msgid "Backends"
-msgstr ""
+msgstr "Backends"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_create_form_view
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: edi_oca
 #: model:ir.model.fields.selection,name:edi_oca.selection__edi_exchange_record__edi_exchange_state__cancelled
+#, fuzzy
 msgid "Cancelled"
-msgstr ""
+msgstr "Cancelado"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__check_model_id
+#, fuzzy
 msgid "Checker"
-msgstr ""
+msgstr "Comprobador"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_backend__backend_type_code
@@ -329,39 +443,46 @@ msgstr ""
 #: model:ir.model.fields,field_description:edi_oca.field_edi_configuration__trigger
 #: model:ir.model.fields,field_description:edi_oca.field_edi_configuration_trigger__code
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__code
+#, fuzzy
 msgid "Code"
-msgstr ""
+msgstr "Código"
 
 #. module: edi_oca
 #: model:ir.model.constraint,message:edi_oca.constraint_edi_configuration_trigger_code_uniq
+#, fuzzy
 msgid "Code must be unique"
-msgstr ""
+msgstr "O código debe ser único"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_backend__company_id
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: edi_oca
 #: model:ir.ui.menu,name:edi_oca.menu_edi_config
+#, fuzzy
 msgid "Config"
-msgstr ""
+msgstr "Configuración"
 
 #. module: edi_oca
 #: model:ir.ui.menu,name:edi_oca.menu_edi_configuration
+#, fuzzy
 msgid "Configurations"
-msgstr ""
+msgstr "Configuracións"
 
 #. module: edi_oca
 #: model:ir.model,name:edi_oca.model_edi_exchange_record_create_wiz
+#, fuzzy
 msgid "Create an Exchange Record"
-msgstr ""
+msgstr "Crear un rexistro de envío"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_view_search
+#, fuzzy
 msgid "Create date"
-msgstr ""
+msgstr "Data de creación"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_backend__create_uid
@@ -373,13 +494,15 @@ msgstr ""
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_related_record__create_uid
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__create_uid
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type_rule__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_view_search
+#, fuzzy
 msgid "Created last 7 days"
-msgstr ""
+msgstr "Creado nos últimos 7 días"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_backend__create_date
@@ -391,51 +514,60 @@ msgstr ""
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_related_record__create_date
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__create_date
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type_rule__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_view_search
+#, fuzzy
 msgid "Created today"
-msgstr ""
+msgstr "Creado hoxe"
 
 #. module: edi_oca
 #: model:ir.model.fields.selection,name:edi_oca.selection__edi_exchange_type_rule__kind__custom
+#, fuzzy
 msgid "Custom"
-msgstr ""
+msgstr "Personalizado"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__encoding_in_error_handler
+#, fuzzy
 msgid "Decoding Error Handler"
-msgstr ""
+msgstr "Xestor de erros de descodificación"
 
 #. module: edi_oca
 #: model:ir.actions.server,name:edi_oca.ir_cron_delete_old_archived_edi_records_ir_actions_server
+#, fuzzy
 msgid "Delete Old Archived EDI Exchange Records"
-msgstr ""
+msgstr "Eliminar rexistros de envío EDI arquivados antigos"
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_configuration__description
 #: model:ir.model.fields,help:edi_oca.field_edi_configuration_trigger__description
+#, fuzzy
 msgid "Describe what the conf is for"
-msgstr ""
+msgstr "Describa para que serve a configuración"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_configuration__description
 #: model:ir.model.fields,field_description:edi_oca.field_edi_configuration_trigger__description
+#, fuzzy
 msgid "Description"
-msgstr ""
+msgstr "Descrición"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__direction
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__direction
+#, fuzzy
 msgid "Direction"
-msgstr ""
+msgstr "Dirección"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_consumer_mixin__edi_disable_auto
+#, fuzzy
 msgid "Disable auto"
-msgstr ""
+msgstr "Desactivar automático"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_backend__display_name
@@ -447,487 +579,592 @@ msgstr ""
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_related_record__display_name
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__display_name
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type_rule__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_type_rule_view_form
+#, fuzzy
 msgid "Domain"
-msgstr ""
+msgstr "Dominio"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.view_partner_form
+#, fuzzy
 msgid "EDI"
-msgstr ""
+msgstr "EDI"
 
 #. module: edi_oca
 #: model:res.groups,name:edi_oca.group_edi_advanced_settings_manager
+#, fuzzy
 msgid "EDI Advanced Settings Manager"
-msgstr ""
+msgstr "Xestor de axustes avanzados EDI"
 
 #. module: edi_oca
 #: model:ir.actions.act_window,name:edi_oca.act_open_edi_backend_view
 #: model:ir.model,name:edi_oca.model_edi_backend
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_backend_view_search
+#, fuzzy
 msgid "EDI Backend"
-msgstr ""
+msgstr "Backend EDI"
 
 #. module: edi_oca
 #: model:ir.actions.act_window,name:edi_oca.act_open_edi_backend_type_view
 #: model:ir.model,name:edi_oca.model_edi_backend_type
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_backend_type_view_form
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_backend_type_view_search
+#, fuzzy
 msgid "EDI Backend Type"
-msgstr ""
+msgstr "Tipo de backend EDI"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_backend__backend_type_id
+#, fuzzy
 msgid "EDI Backend type"
-msgstr ""
+msgstr "Tipo de backend EDI"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_configuration_view_form
+#, fuzzy
 msgid "EDI Config Before Do"
-msgstr ""
+msgstr "Configuración EDI antes de executar"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_configuration_view_form
+#, fuzzy
 msgid "EDI Config Do"
-msgstr ""
+msgstr "Configuración EDI de execución"
 
 #. module: edi_oca
 #: model:ir.actions.act_window,name:edi_oca.act_open_edi_configuration_view
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_configuration_view_form
+#, fuzzy
 msgid "EDI Configuration"
-msgstr ""
+msgstr "Configuración EDI"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_view_form
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_view_search
+#, fuzzy
 msgid "EDI Exchange Record"
-msgstr ""
+msgstr "Rexistro de envío EDI"
 
 #. module: edi_oca
 #: model:ir.actions.act_window,name:edi_oca.act_open_edi_exchange_type_view
 #: model:ir.model,name:edi_oca.model_edi_exchange_type
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_type_view_form
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_type_view_search
+#, fuzzy
 msgid "EDI Exchange Type"
-msgstr ""
+msgstr "Tipo de envío EDI"
 
 #. module: edi_oca
 #: model:ir.actions.act_window,name:edi_oca.act_open_edi_exchange_type_rule_view
+#, fuzzy
 msgid "EDI Exchange Type Rule"
-msgstr ""
+msgstr "Regra do tipo de envío EDI"
 
 #. module: edi_oca
 #: model:ir.model,name:edi_oca.model_edi_exchange_type_rule
+#, fuzzy
 msgid "EDI Exchange type rule"
-msgstr ""
+msgstr "Regra do tipo de envío EDI"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_id_mixin__edi_id
+#, fuzzy
 msgid "EDI ID"
-msgstr ""
+msgstr "ID EDI"
 
 #. module: edi_oca
 #: model:ir.model,name:edi_oca.model_edi_id_mixin
+#, fuzzy
 msgid "EDI ID mixin"
-msgstr ""
+msgstr "Mixin de ID EDI"
 
 #. module: edi_oca
 #: model:ir.model,name:edi_oca.model_edi_oca_handler_check
+#, fuzzy
 msgid "EDI OCA Handler Check"
-msgstr ""
+msgstr "EDI OCA Handler Check"
 
 #. module: edi_oca
 #: model:ir.model,name:edi_oca.model_edi_oca_handler_generate
+#, fuzzy
 msgid "EDI OCA Handler Generate"
-msgstr ""
+msgstr "EDI OCA Handler Generate"
 
 #. module: edi_oca
 #: model:ir.model,name:edi_oca.model_edi_oca_handler_input_validate
+#, fuzzy
 msgid "EDI OCA Handler Input Validate"
-msgstr ""
+msgstr "Validación da entrada do manipulador EDI OCA"
 
 #. module: edi_oca
 #: model:ir.model,name:edi_oca.model_edi_oca_handler_output_validate
+#, fuzzy
 msgid "EDI OCA Handler Output Validate"
-msgstr ""
+msgstr "Validación da saída do manipulador EDI OCA"
 
 #. module: edi_oca
 #: model:ir.model,name:edi_oca.model_edi_oca_handler_process
+#, fuzzy
 msgid "EDI OCA Handler Process"
-msgstr ""
+msgstr "EDI OCA Handler Process"
 
 #. module: edi_oca
 #: model:ir.model,name:edi_oca.model_edi_oca_handler_receive
+#, fuzzy
 msgid "EDI OCA Handler Receive"
-msgstr ""
+msgstr "EDI OCA Handler Receive"
 
 #. module: edi_oca
 #: model:ir.model,name:edi_oca.model_edi_oca_handler_send
+#, fuzzy
 msgid "EDI OCA Handler Send"
-msgstr ""
+msgstr "EDI OCA Handler Send"
 
 #. module: edi_oca
 #: model:res.groups,name:edi_oca.group_edi_override_exchange_file_content
+#, fuzzy
 msgid "EDI Override Exchange File Content"
-msgstr ""
+msgstr "Substituír o contido do ficheiro de intercambio EDI"
 
 #. module: edi_oca
 #: model:ir.model,name:edi_oca.model_edi_exchange_record
+#, fuzzy
 msgid "EDI exchange Record"
-msgstr ""
+msgstr "Rexistro de intercambio EDI"
 
 #. module: edi_oca
 #: model:ir.model,name:edi_oca.model_edi_exchange_related_record
+#, fuzzy
 msgid "EDI exchange Related Record"
-msgstr ""
+msgstr "Rexistro relacionado co envío EDI"
 
 #. module: edi_oca
 #: model:ir.actions.server,name:edi_oca.cron_edi_backend_check_input_exchange_ir_actions_server
+#, fuzzy
 msgid "EDI exchange check input sync"
-msgstr ""
+msgstr "Comprobar a sincronización de entrada do envío EDI"
 
 #. module: edi_oca
 #: model:ir.actions.server,name:edi_oca.cron_edi_backend_check_output_exchange_ir_actions_server
+#, fuzzy
 msgid "EDI exchange check output sync"
-msgstr ""
+msgstr "Comprobar a sincronización de saída do envío EDI"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_consumer_mixin__origin_exchange_type_id
+#, fuzzy
 msgid "EDI origin exchange type"
-msgstr ""
+msgstr "Tipo de intercambio de orixe EDI"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_consumer_mixin__origin_exchange_record_id
+#, fuzzy
 msgid "EDI origin record"
-msgstr ""
+msgstr "Rexistro de orixe EDI"
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_exchange_consumer_mixin__origin_exchange_record_id
+#, fuzzy
 msgid "EDI record that originated this document."
-msgstr ""
+msgstr "Rexistro EDI que originou este documento."
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_consumer_mixin__edi_config
+#, fuzzy
 msgid "Edi Config"
-msgstr ""
+msgstr "Configuración EDI"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_configuration_view_search
+#, fuzzy
 msgid "Edi Configuration"
-msgstr ""
+msgstr "Configuración EDI"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_consumer_mixin__edi_has_form_config
+#, fuzzy
 msgid "Edi Has Form Config"
-msgstr ""
+msgstr "EDI ten formulario de configuración"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type_rule__enable_domain
+#, fuzzy
 msgid "Enable on domain"
-msgstr ""
+msgstr "Activar segundo o dominio"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type_rule__enable_snippet
+#, fuzzy
 msgid "Enable on snippet"
-msgstr ""
+msgstr "Activar segundo o fragmento"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__partner_ids
+#, fuzzy
 msgid "Enabled for partners"
-msgstr ""
+msgstr "Activado para contactos"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__encoding
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_type_view_form
+#, fuzzy
 msgid "Encoding"
-msgstr ""
+msgstr "Codificación"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__encoding_out_error_handler
+#, fuzzy
 msgid "Encoding Error Handler"
-msgstr ""
+msgstr "Xestor de erros de codificación"
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_exchange_type__encoding
+#, fuzzy
 msgid ""
 "Encoding to be applied to generate/process the exchanged file.\n"
 "Example: UTF-8, Windows-1252, ASCII...(default is always 'UTF-8')"
 msgstr ""
+"Codificación que se aplicará para xerar/procesar o ficheiro intercambiado.\n"
+"Exemplo: UTF-8, Windows-1252, ASCII...(o predeterminado é sempre 'UTF-8')"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_view_form
+#, fuzzy
 msgid "Error"
-msgstr ""
+msgstr "Erro"
 
 #. module: edi_oca
 #: model:ir.model.fields.selection,name:edi_oca.selection__edi_exchange_record__edi_exchange_state__input_processed_error
+#, fuzzy
 msgid "Error on process"
-msgstr ""
+msgstr "Erro ao procesar"
 
 #. module: edi_oca
 #: model:ir.model.fields.selection,name:edi_oca.selection__edi_exchange_record__edi_exchange_state__input_receive_error
+#, fuzzy
 msgid "Error on reception"
-msgstr ""
+msgstr "Erro na recepción"
 
 #. module: edi_oca
 #: model:ir.model.fields.selection,name:edi_oca.selection__edi_exchange_record__edi_exchange_state__validate_error
+#, fuzzy
 msgid "Error on validation"
-msgstr ""
+msgstr "Erro de validación"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__exchange_file
+#, fuzzy
 msgid "Exchange File"
-msgstr ""
+msgstr "Ficheiro de envío"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__exchange_file_auto_generate
+#, fuzzy
 msgid "Exchange File Auto Generate"
-msgstr ""
+msgstr "Xerar automaticamente o ficheiro de envío"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__exchange_file_ext
+#, fuzzy
 msgid "Exchange File Ext"
-msgstr ""
+msgstr "Extensión do ficheiro de envío"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__exchange_file_frozen
+#, fuzzy
 msgid "Exchange File Frozen"
-msgstr ""
+msgstr "Ficheiro de envío conxelado"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__exchange_filechecksum
+#, fuzzy
 msgid "Exchange Filechecksum"
-msgstr ""
+msgstr "Suma de verificación do ficheiro de envío"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__exchange_filename
+#, fuzzy
 msgid "Exchange Filename"
-msgstr ""
+msgstr "Nome do ficheiro de envío"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__exchange_filename_pattern
+#, fuzzy
 msgid "Exchange Filename Pattern"
-msgstr ""
+msgstr "Patrón do nome do ficheiro de envío"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__exchange_filename_sequence_id
+#, fuzzy
 msgid "Exchange Filename Sequence"
-msgstr ""
+msgstr "Secuencia do nome do ficheiro de envío"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_consumer_mixin__exchange_record_ids
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_related_record__exchange_record_id
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__exchange_record_ids
+#, fuzzy
 msgid "Exchange Record"
-msgstr ""
+msgstr "Rexistro de intercambio"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_consumer_mixin__exchange_record_count
+#, fuzzy
 msgid "Exchange Record Count"
-msgstr ""
+msgstr "Reconto de rexistros de intercambio"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_consumer_mixin__exchange_related_record_ids
+#, fuzzy
 msgid "Exchange Related Record"
-msgstr ""
+msgstr "Rexistro relacionado co envío"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_configuration__type_id
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record_create_wiz__exchange_type_id
+#, fuzzy
 msgid "Exchange Type"
-msgstr ""
+msgstr "Tipo de envío"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_view_search
+#, fuzzy
 msgid "Exchange date"
-msgstr ""
+msgstr "Data de envío"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__exchange_error
+#, fuzzy
 msgid "Exchange error"
-msgstr ""
+msgstr "Erro no envío"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__exchange_error_traceback
+#, fuzzy
 msgid "Exchange error traceback"
-msgstr ""
+msgstr "Rastreo do erro de envío"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__edi_exchange_state
+#, fuzzy
 msgid "Exchange state"
-msgstr ""
+msgstr "Estado do envío"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__type_id
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_type_rule_view_search
+#, fuzzy
 msgid "Exchange type"
-msgstr ""
+msgstr "Tipo de envío"
 
 #. module: edi_oca
 #: model:ir.ui.menu,name:edi_oca.menu_edi_exchange_type_rule
+#, fuzzy
 msgid "Exchange type rules"
-msgstr ""
+msgstr "Regras de tipo de envío"
 
 #. module: edi_oca
 #: model:ir.ui.menu,name:edi_oca.menu_edi_exchange_type
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_backend_view_form
+#, fuzzy
 msgid "Exchange types"
-msgstr ""
+msgstr "Tipos de envío"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__exchanged_on
+#, fuzzy
 msgid "Exchanged On"
-msgstr ""
+msgstr "Enviado o"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_view_search
+#, fuzzy
 msgid "Exchanged last 7 days"
-msgstr ""
+msgstr "Enviado nos últimos 7 días"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_view_search
+#, fuzzy
 msgid "Exchanged today"
-msgstr ""
+msgstr "Enviado hoxe"
 
 #. module: edi_oca
 #: model:ir.actions.act_window,name:edi_oca.act_open_edi_exchange_record_view
 #: model:ir.ui.menu,name:edi_oca.menu_edi_exchange_record_root
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_backend_view_form
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_type_view_form
+#, fuzzy
 msgid "Exchanges"
-msgstr ""
+msgstr "Envíos"
 
 #. module: edi_oca
 #: model:ir.actions.act_window,name:edi_oca.act_open_edi_exchange_record_view_failed
+#, fuzzy
 msgid "Exchanges - failed"
-msgstr ""
+msgstr "Envíos - fallidos"
 
 #. module: edi_oca
 #: model:ir.actions.act_window,name:edi_oca.act_open_edi_exchange_record_view_inbound
+#, fuzzy
 msgid "Exchanges - inbound"
-msgstr ""
+msgstr "Envíos - entrada"
 
 #. module: edi_oca
 #: model:ir.actions.act_window,name:edi_oca.act_open_edi_exchange_record_view_outbound
+#, fuzzy
 msgid "Exchanges - outbound"
-msgstr ""
+msgstr "Envíos - saída"
 
 #. module: edi_oca
 #: model:ir.actions.act_window,name:edi_oca.act_open_edi_exchange_record_view_pending
+#, fuzzy
 msgid "Exchanges - pending"
-msgstr ""
+msgstr "Envíos - pendentes"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_type_view_form
+#, fuzzy
 msgid "Execution handlers"
-msgstr ""
+msgstr "Manipuladores de execución"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__external_identifier
+#, fuzzy
 msgid "External Identifier"
-msgstr ""
+msgstr "Identificador externo"
 
 #. module: edi_oca
 #: model:ir.ui.menu,name:edi_oca.menu_edi_exchange_record_pending
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_view_search
+#, fuzzy
 msgid "Failed"
-msgstr ""
+msgstr "Fallido"
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_exchange_type_rule__enable_domain
+#, fuzzy
 msgid "Filter domain to be checked on Models"
-msgstr ""
+msgstr "Dominio de filtro que se comprobará nos modelos"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__message_follower_ids
+#, fuzzy
 msgid "Followers"
-msgstr ""
+msgstr "Seguidores"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__message_partner_ids
+#, fuzzy
 msgid "Followers (Partners)"
-msgstr ""
+msgstr "Seguidores (Contactos)"
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_exchange_type__exchange_filename_pattern
+#, fuzzy
 msgid ""
 "For output exchange types this should be a formatting string with the following variables available (to be used between brackets, `{}`): `exchange_record`, `record_name`, `type` and `dt`. For instance, a valid string would be {record_name}-{type.code}-{dt}\n"
 "For input exchange types related to storage backends it should be a regex expression to filter the files to be fetched from the pending directory in the related storage. E.g: `.*my-type-[0-9]*.\\.csv`"
 msgstr ""
+"Para os tipos de envío de saída isto debería ser unha cadea de formato coas "
+"seguintes variables dispoñibles (para usar entre chaves, `{}`): "
+"`exchange_record`, `record_name`, `type` e `dt`. Por exemplo, unha cadea "
+"válida sería {record_name}-{type.code}-{dt}\n"
+"Para os tipos de envío de entrada relacionados con backends de almacenamento "
+"debería ser unha expresión regular para filtrar os ficheiros que se van "
+"obter do directorio pendente no almacenamento relacionado. Ex.: `.*my-type-"
+"[0-9]*.\\.csv`"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_type_rule_view_form
+#, fuzzy
 msgid "Form"
-msgstr ""
+msgstr "Formulario"
 
 #. module: edi_oca
 #: model:ir.model.fields.selection,name:edi_oca.selection__edi_exchange_type_rule__kind__form_btn
+#, fuzzy
 msgid "Form button"
-msgstr ""
+msgstr "Botón de formulario"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type_rule__form_btn_label
+#, fuzzy
 msgid "Form button label"
-msgstr ""
+msgstr "Etiqueta de botón de formulario"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type_rule__form_btn_tooltip
+#, fuzzy
 msgid "Form button tooltip"
-msgstr ""
+msgstr "Texto emerxente do botón de formulario"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_create_form_view
+#, fuzzy
 msgid "Generate"
-msgstr ""
+msgstr "Xerar"
 
 #. module: edi_oca
 #: model:ir.actions.act_window,name:edi_oca.edi_exchange_record_create_act_window
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_create_form_view
+#, fuzzy
 msgid "Generate Exchange Record"
-msgstr ""
+msgstr "Xerar rexistro de envío"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__generate_model_id
+#, fuzzy
 msgid "Generator"
-msgstr ""
+msgstr "Xerador"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_configuration__is_global
+#, fuzzy
 msgid "Global Configuration"
-msgstr ""
+msgstr "Configuración global"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_view_search
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_type_rule_view_search
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_type_view_search
+#, fuzzy
 msgid "Group By"
-msgstr ""
+msgstr "Agrupar por"
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_exchange_type__encoding_in_error_handler
+#, fuzzy
 msgid ""
 "Handling of decoding errors on process (default is always 'Raise Error')."
 msgstr ""
+"Xestión dos erros de decodificación ao procesar (de forma predeterminada "
+"sempre é 'Lanzar erro')."
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_exchange_type__encoding_out_error_handler
+#, fuzzy
 msgid ""
 "Handling of encoding errors on generate (default is always 'Raise Error')."
 msgstr ""
+"Xestión dos erros de codificación ao xerar (de forma predeterminada sempre é "
+"'Lanzar erro')."
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__has_message
+#, fuzzy
 msgid "Has Message"
-msgstr ""
+msgstr "Ten unha mensaxe"
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_exchange_type_rule__form_btn_tooltip
+#, fuzzy
 msgid "Help message visible as tooltip on button h-over"
-msgstr ""
+msgstr "Mensaxe de axuda visible como tooltip ao pasar o rato polo botón"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_backend__id
@@ -939,123 +1176,151 @@ msgstr ""
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_related_record__id
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__id
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type_rule__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__identifier
+#, fuzzy
 msgid "Identifier"
-msgstr ""
+msgstr "Identificador"
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_exchange_type__ack_type_id
+#, fuzzy
 msgid ""
 "Identify the type of the ack. If this field is valued it means an hack is "
 "expected."
 msgstr ""
+"Identifica o tipo de ack. Se este campo ten valor, significa que se espera "
+"un ack."
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_exchange_record__message_needaction
+#, fuzzy
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Se está marcada, hai novas mensaxes que requiren a súa atención."
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_exchange_record__message_has_error
+#, fuzzy
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Se está marcada, algunhas mensaxes teñen erro de envío."
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_configuration__is_global
+#, fuzzy
 msgid ""
 "If checked, this configuration will be executed for all records, regardless "
 "of the partner relation."
 msgstr ""
+"Se está marcado, esta configuración executarase para todos os rexistros, "
+"independentemente da relación co contacto."
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_exchange_type__exchange_filename_sequence_id
+#, fuzzy
 msgid ""
 "If the `Exchange Filename Pattern` has `{seq}`, you should define a sequence"
 " in this field to show the sequence in your filename"
 msgstr ""
+"Se o `Exchange Filename Pattern` ten `{seq}`, debe definir unha secuencia "
+"neste campo para mostrar a secuencia no nome do ficheiro"
 
 #. module: edi_oca
 #: model:ir.model.fields.selection,name:edi_oca.selection__edi_exchange_type__encoding_in_error_handler__ignore
 #: model:ir.model.fields.selection,name:edi_oca.selection__edi_exchange_type__encoding_out_error_handler__ignore
+#, fuzzy
 msgid "Ignore"
-msgstr ""
+msgstr "Ignorar"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_configuration_view_search
+#, fuzzy
 msgid "Inactive"
-msgstr ""
+msgstr "Inactivo"
 
 #. module: edi_oca
 #: model:ir.ui.menu,name:edi_oca.menu_edi_exchange_record_inbound
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_view_search
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_type_view_search
+#, fuzzy
 msgid "Inbound"
-msgstr ""
+msgstr "Entrante"
 
 #. module: edi_oca
 #: model:ir.model.fields.selection,name:edi_oca.selection__edi_exchange_type__direction__input
+#, fuzzy
 msgid "Input"
-msgstr ""
+msgstr "Entrada"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__input_validate_model_id
+#, fuzzy
 msgid "Input Validator"
-msgstr ""
+msgstr "Validador de entrada"
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_id_mixin__edi_id
+#, fuzzy
 msgid "Internal or external identifier for records."
-msgstr ""
+msgstr "Identificador interno ou externo para o ficheiro."
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_ir_model__is_edi_checker
+#, fuzzy
 msgid "Is Edi Checker"
-msgstr ""
+msgstr "É comprobador EDI"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_ir_model__is_edi_generator
+#, fuzzy
 msgid "Is Edi Generator"
-msgstr ""
+msgstr "É xerador EDI"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_ir_model__is_edi_input_validator
+#, fuzzy
 msgid "Is Edi Input Validator"
-msgstr ""
+msgstr "É validador de entrada EDI"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_ir_model__is_edi_output_validator
+#, fuzzy
 msgid "Is Edi Output Validator"
-msgstr ""
+msgstr "É validador de saída EDI"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_ir_model__is_edi_processor
+#, fuzzy
 msgid "Is Edi Processor"
-msgstr ""
+msgstr "É procesador EDI"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_ir_model__is_edi_receiver
+#, fuzzy
 msgid "Is Edi Receiver"
-msgstr ""
+msgstr "É receptor EDI"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_ir_model__is_edi_sender
+#, fuzzy
 msgid "Is Edi Sender"
-msgstr ""
+msgstr "É emisor EDI"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__message_is_follower
+#, fuzzy
 msgid "Is Follower"
-msgstr ""
+msgstr "É seguidor"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type_rule__kind
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_type_rule_view_search
+#, fuzzy
 msgid "Kind"
-msgstr ""
+msgstr "Tipo"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_backend__write_uid
@@ -1067,8 +1332,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_related_record__write_uid
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__write_uid
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type_rule__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_backend__write_date
@@ -1080,18 +1346,21 @@ msgstr ""
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_related_record__write_date
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__write_date
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type_rule__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__message_has_error
+#, fuzzy
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Erro de envío de mensaxe"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__message_ids
+#, fuzzy
 msgid "Messages"
-msgstr ""
+msgstr "Mensaxes"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_configuration__model_id
@@ -1102,34 +1371,42 @@ msgstr ""
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type_rule__model_id
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_view_search
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_type_rule_view_search
+#, fuzzy
 msgid "Model"
-msgstr ""
+msgstr "Modelo"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type_rule__model
+#, fuzzy
 msgid "Model code"
-msgstr ""
+msgstr "Código do modelo"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_type_view_form
+#, fuzzy
 msgid "Model rules"
-msgstr ""
+msgstr "Regras do modelo"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_configuration__model_name
+#, fuzzy
 msgid "Model tech name"
-msgstr ""
+msgstr "Nome técnico do modelo"
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_configuration__model_id
 #: model:ir.model.fields,help:edi_oca.field_edi_configuration_trigger__model_id
+#, fuzzy
 msgid "Model the conf applies to. Leave blank to apply for all models"
 msgstr ""
+"Modelo ao que se aplica a configuración. Déixeo en branco para aplicala a "
+"todos os modelos"
 
 #. module: edi_oca
 #: model:ir.model,name:edi_oca.model_ir_model
+#, fuzzy
 msgid "Models"
-msgstr ""
+msgstr "Modelos"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_backend__name
@@ -1138,405 +1415,498 @@ msgstr ""
 #: model:ir.model.fields,field_description:edi_oca.field_edi_configuration_trigger__name
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__name
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type_rule__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: edi_oca
 #: model:ir.model.fields.selection,name:edi_oca.selection__edi_exchange_record__edi_exchange_state__new
+#, fuzzy
 msgid "New"
-msgstr ""
+msgstr "Novo"
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_exchange_record__exchange_file_frozen
+#, fuzzy
 msgid "Not allowed to change the file anymore."
-msgstr ""
+msgstr "Xa non se permite cambiar o ficheiro."
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__message_needaction_counter
+#, fuzzy
 msgid "Number of Actions"
-msgstr ""
+msgstr "Número de accións"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__message_has_error_counter
+#, fuzzy
 msgid "Number of errors"
-msgstr ""
+msgstr "Número de erros"
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_exchange_record__message_needaction_counter
+#, fuzzy
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "Número de mensaxes que requiren unha acción"
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_exchange_record__message_has_error_counter
+#, fuzzy
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Número de mensaxes con erro de envío"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_view_form
+#, fuzzy
 msgid "Open Record"
-msgstr ""
+msgstr "Rexistro aberto"
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_exchange_record__parent_id
+#, fuzzy
 msgid "Original exchange which originated this record"
-msgstr ""
+msgstr "Envío orixinal que deu orixe a este rexistro"
 
 #. module: edi_oca
 #: model:ir.ui.menu,name:edi_oca.menu_edi_exchange_record_outbound
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_view_search
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_type_view_search
+#, fuzzy
 msgid "Outbound"
-msgstr ""
+msgstr "Saínte"
 
 #. module: edi_oca
 #: model:ir.model.fields.selection,name:edi_oca.selection__edi_exchange_type__direction__output
+#, fuzzy
 msgid "Output"
-msgstr ""
+msgstr "Saída"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_backend__output_sent_processed_auto
+#, fuzzy
 msgid "Output Sent Processed Auto"
-msgstr ""
+msgstr "Saída enviada procesada automaticamente"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__output_validate_model_id
+#, fuzzy
 msgid "Output Validator"
-msgstr ""
+msgstr "Validador de saída"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__parent_id
+#, fuzzy
 msgid "Parent"
-msgstr ""
+msgstr "Pai"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_view_search
+#, fuzzy
 msgid "Parent exchange"
-msgstr ""
+msgstr "Envío pai"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_configuration_view_form
+#, fuzzy
 msgid "Partners"
-msgstr ""
+msgstr "Contactos"
 
 #. module: edi_oca
 #: model:ir.ui.menu,name:edi_oca.menu_edi_exchange_record_failed
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_view_search
+#, fuzzy
 msgid "Pending"
-msgstr ""
+msgstr "Pendente"
 
 #. module: edi_oca
 #: model:ir.model.fields.selection,name:edi_oca.selection__edi_exchange_record__edi_exchange_state__input_processed
+#, fuzzy
 msgid "Processed"
-msgstr ""
+msgstr "Procesado"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__process_model_id
+#, fuzzy
 msgid "Processor"
-msgstr ""
+msgstr "Procesador"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__quick_exec
+#, fuzzy
 msgid "Quick execution"
-msgstr ""
+msgstr "Execución rápida"
 
 #. module: edi_oca
 #: model:ir.model.fields.selection,name:edi_oca.selection__edi_exchange_type__encoding_in_error_handler__strict
 #: model:ir.model.fields.selection,name:edi_oca.selection__edi_exchange_type__encoding_out_error_handler__strict
+#, fuzzy
 msgid "Raise Error"
-msgstr ""
+msgstr "Lanzar erro"
 
 #. module: edi_oca
 #: model:ir.model.fields.selection,name:edi_oca.selection__edi_exchange_record__edi_exchange_state__input_received
+#, fuzzy
 msgid "Received"
-msgstr ""
+msgstr "Recibido"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__receive_model_id
+#, fuzzy
 msgid "Receiver"
-msgstr ""
+msgstr "Receptor"
 
 #. module: edi_oca
 #: model:ir.ui.menu,name:edi_oca.menu_edi_exchange_record_recent
+#, fuzzy
 msgid "Recent"
-msgstr ""
+msgstr "Recente"
 
 #. module: edi_oca
 #: model:ir.actions.act_window,name:edi_oca.act_open_edi_exchange_record_recent_view
+#, fuzzy
 msgid "Recent exchanges"
-msgstr ""
+msgstr "Envíos recentes"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__res_id
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_related_record__res_id
+#, fuzzy
 msgid "Record"
-msgstr ""
+msgstr "Rexistro"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_backend_view_form
+#, fuzzy
 msgid "Records retention"
-msgstr ""
+msgstr "Retención de rexistros"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_view_form
+#, fuzzy
 msgid "Regenerate"
-msgstr ""
+msgstr "Rexenerar"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__related_name
+#, fuzzy
 msgid "Related Name"
-msgstr ""
+msgstr "Nome relacionado"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__related_record_exists
+#, fuzzy
 msgid "Related Record Exists"
-msgstr ""
+msgstr "Existe un rexistro relacionado"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_view_form
+#, fuzzy
 msgid "Related Records"
-msgstr ""
+msgstr "Rexistros relacionados"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__related_exchange_ids
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_view_form
+#, fuzzy
 msgid "Related exchanges"
-msgstr ""
+msgstr "Envíos relacionados"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_view_form
+#, fuzzy
 msgid "Related record"
-msgstr ""
+msgstr "Rexistro relacionado"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__related_record_ids
+#, fuzzy
 msgid "Related records"
-msgstr ""
+msgstr "Rexistros relacionados"
 
 #. module: edi_oca
 #: model:ir.model.fields.selection,name:edi_oca.selection__edi_exchange_type__encoding_in_error_handler__surrogateescape
 #: model:ir.model.fields.selection,name:edi_oca.selection__edi_exchange_type__encoding_out_error_handler__surrogateescape
+#, fuzzy
 msgid "Replace Byte with Individual Surrogate Code"
-msgstr ""
+msgstr "Substituír o byte por un código substituto individual"
 
 #. module: edi_oca
 #: model:ir.model.fields.selection,name:edi_oca.selection__edi_exchange_type__encoding_in_error_handler__backslashreplace
 #: model:ir.model.fields.selection,name:edi_oca.selection__edi_exchange_type__encoding_out_error_handler__backslashreplace
+#, fuzzy
 msgid "Replace with Backslashed Escape Sequences"
-msgstr ""
+msgstr "Substituír por secuencias de escape con barra invertida"
 
 #. module: edi_oca
 #: model:ir.model.fields.selection,name:edi_oca.selection__edi_exchange_type__encoding_in_error_handler__replace
 #: model:ir.model.fields.selection,name:edi_oca.selection__edi_exchange_type__encoding_out_error_handler__replace
+#, fuzzy
 msgid "Replace with Replacement Marker"
-msgstr ""
+msgstr "Substituír por un marcador de substitución"
 
 #. module: edi_oca
 #: model:ir.model.fields.selection,name:edi_oca.selection__edi_exchange_type__encoding_out_error_handler__xmlcharrefreplace
+#, fuzzy
 msgid "Replace with XML/HTML Numeric Character Reference"
-msgstr ""
+msgstr "Substituír por referencia numérica de carácter XML/HTML"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record_create_wiz__res_id
+#, fuzzy
 msgid "Res"
-msgstr ""
+msgstr "Resolución"
 
 #. module: edi_oca
 #: model:ir.actions.server,name:edi_oca.action_retry_edi_exchange_record
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_view_form
+#, fuzzy
 msgid "Retry"
-msgstr ""
+msgstr "Tentar de novo"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__retryable
+#, fuzzy
 msgid "Retryable"
-msgstr ""
+msgstr "Reintentable"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__rule_ids
+#, fuzzy
 msgid "Rule"
-msgstr ""
+msgstr "Regra"
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_exchange_type__rule_ids
+#, fuzzy
 msgid "Rules to handle exchanges and UI automatically"
 msgstr ""
+"Regras para xestionar intercambios e a interface de usuario automaticamente"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type__send_model_id
+#, fuzzy
 msgid "Sender"
-msgstr ""
+msgstr "Remitente"
 
 #. module: edi_oca
 #: model:ir.model.fields.selection,name:edi_oca.selection__edi_exchange_record__edi_exchange_state__output_sent
+#, fuzzy
 msgid "Sent"
-msgstr ""
+msgstr "Enviado"
 
 #. module: edi_oca
 #: model:ir.model.fields.selection,name:edi_oca.selection__edi_exchange_record__edi_exchange_state__output_sent_and_error
+#, fuzzy
 msgid "Sent and error"
-msgstr ""
+msgstr "Enviado e devolve erro"
 
 #. module: edi_oca
 #: model:ir.model.fields.selection,name:edi_oca.selection__edi_exchange_record__edi_exchange_state__output_sent_and_processed
+#, fuzzy
 msgid "Sent and processed"
-msgstr ""
+msgstr "Enviado e procesado"
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_exchange_record__ack_received_on
 #: model:ir.model.fields,help:edi_oca.field_edi_exchange_record__exchanged_on
+#, fuzzy
 msgid "Sent or received on this date."
-msgstr ""
+msgstr "Enviado ou recibido nesta data."
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_view_search
+#, fuzzy
 msgid "Show all records created in the last 7 days"
-msgstr ""
+msgstr "Mostrar todos os rexistros creados nos últimos 7 días"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_view_search
+#, fuzzy
 msgid "Show all records created today"
-msgstr ""
+msgstr "Mostrar todos os rexistros creados hoxe"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_type_rule_view_form
+#, fuzzy
 msgid "Snippet"
-msgstr ""
+msgstr "Fragmento"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_configuration__snippet_before_do
+#, fuzzy
 msgid "Snippet Before Do"
-msgstr ""
+msgstr "Fragmento antes de executar"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_configuration__snippet_do
+#, fuzzy
 msgid "Snippet Do"
-msgstr ""
+msgstr "Executar fragmento"
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_exchange_type_rule__enable_snippet
+#, fuzzy
 msgid ""
 "Snippet of code to be checked on Models,\n"
 "        You can use `record` and `exchange_type` here.\n"
 "        It will be executed if variable result has been defined as True\n"
 "        "
 msgstr ""
+"Fragmento de código que se vai comprobar nos modelos,\n"
+"        aquí pode usar `record` e `exchange_type`.\n"
+"        Executarase se a variable result foi definida como True\n"
+"        "
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_configuration__snippet_before_do
+#, fuzzy
 msgid "Snippet to validate the state and collect records to do"
 msgstr ""
+"Fragmento para validar o estado e recoller os rexistros que hai que procesar"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_view_search
+#, fuzzy
 msgid "State"
-msgstr ""
+msgstr "Estado"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_view_form
+#, fuzzy
 msgid "Status"
-msgstr ""
+msgstr "Estado"
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_view_search
+#, fuzzy
 msgid "Successful"
-msgstr ""
+msgstr "Correcto"
 
 #. module: edi_oca
 #: model:ir.model.constraint,message:edi_oca.constraint_edi_exchange_type_code_uniq
+#, fuzzy
 msgid "The code must be unique per backend"
-msgstr ""
+msgstr "O código debe ser único por backend"
 
 #. module: edi_oca
 #: model:ir.model.constraint,message:edi_oca.constraint_edi_exchange_record_external_identifier_uniq
+#, fuzzy
 msgid "The external_identifier must be unique for a type and a backend."
-msgstr ""
+msgstr "O external_identifier debe ser único para un tipo e un backend."
 
 #. module: edi_oca
 #: model:ir.model.constraint,message:edi_oca.constraint_edi_exchange_record_identifier_uniq
+#, fuzzy
 msgid "The identifier must be unique."
-msgstr ""
+msgstr "O identificador debe ser único."
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_exchange_record__retryable
+#, fuzzy
 msgid "The record state can be rolled back manually in case of failure."
-msgstr ""
+msgstr "O estado do rexistro pódese reverter manualmente en caso de fallo."
 
 #. module: edi_oca
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_view_form
+#, fuzzy
 msgid ""
 "The related record is not available anymore.\n"
 "                                    Consider deleting this record too or fixing its relation."
 msgstr ""
+"O rexistro relacionado xa non está dispoñible.\n"
+"                                    Considere eliminar tamén este rexistro "
+"ou corrixir a súa relación."
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_configuration__trigger_id
+#, fuzzy
 msgid "Trigger"
-msgstr ""
+msgstr "Activador"
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_configuration__trigger_id
+#, fuzzy
 msgid "Trigger that activates this configuration"
-msgstr ""
+msgstr "Disparador que activa esta configuración"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_type_rule__type_id
 #: model_terms:ir.ui.view,arch_db:edi_oca.edi_exchange_record_view_search
+#, fuzzy
 msgid "Type"
-msgstr ""
+msgstr "Tipo"
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_exchange_type_rule__form_btn_label
+#, fuzzy
 msgid "Type name used by default"
-msgstr ""
+msgstr "Tipo de nome empregado de forma predeterminada"
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_configuration__snippet_do
+#, fuzzy
 msgid ""
 "Used to do something specific here.\n"
 "        Receives: operation, edi_action, vals, old_vals."
 msgstr ""
+"Utilízase para facer algo específico aquí.\n"
+"        Recibe: operation, edi_action, vals, old_vals."
 
 #. module: edi_oca
 #: model:ir.model.fields.selection,name:edi_oca.selection__edi_exchange_record__edi_exchange_state__input_pending
+#, fuzzy
 msgid "Waiting to be received"
-msgstr ""
+msgstr "Agardando recepción"
 
 #. module: edi_oca
 #: model:ir.model.fields.selection,name:edi_oca.selection__edi_exchange_record__edi_exchange_state__output_pending
+#, fuzzy
 msgid "Waiting to be sent"
-msgstr ""
+msgstr "Agardando envío"
 
 #. module: edi_oca
 #: model:ir.model.fields,field_description:edi_oca.field_edi_exchange_record__website_message_ids
+#, fuzzy
 msgid "Website Messages"
-msgstr ""
+msgstr "Mensaxes do sitio web"
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_exchange_record__website_message_ids
+#, fuzzy
 msgid "Website communication history"
-msgstr ""
+msgstr "Historial de comunicación do sitio web"
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_exchange_type__quick_exec
+#, fuzzy
 msgid ""
 "When active, records of this type will be processed immediately without "
 "waiting for the cron to pass by. Requires auto generate flag to be active as"
 " well. The cron will skip these records unless forced."
 msgstr ""
+"Cando estea activo, os rexistros deste tipo procesaranse de inmediato sen "
+"agardar a que pase o cron. Tamén require que o indicador de xeración "
+"automática estea activo. O cron omitirá estes rexistros a menos que se force."
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_exchange_consumer_mixin__edi_disable_auto
+#, fuzzy
 msgid "When marked, EDI automatic processing will be avoided"
-msgstr ""
+msgstr "Se se marca, evitarase o procesamento automático EDI"
 
 #. module: edi_oca
 #: model:ir.model.fields,help:edi_oca.field_edi_exchange_type__partner_ids
+#, fuzzy
 msgid ""
 "You can use this field to limit generating/processing exchanges for specific"
 " partners. Use it directly or within models rules (domain or snippet)."
 msgstr ""
+"Pode usar este campo para limitar a xeración/procesamento de intercambios a "
+"contactos específicos. Úselo directamente ou dentro das regras do modelo "
+"(dominio ou fragmento)."
 
 #. module: edi_oca
 #: model:ir.model.fields.selection,name:edi_oca.selection__edi_exchange_record__edi_exchange_state__output_error_on_send
+#, fuzzy
 msgid "error on send"
-msgstr ""
+msgstr "Erro ao enviar"
