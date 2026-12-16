@@ -5,7 +5,7 @@
 
 from datetime import datetime
 
-import pytz
+from freezegun import freeze_time
 
 from odoo.addons.queue_job.delay import DelayableRecordset
 
@@ -33,7 +33,9 @@ class EDIRecordTestCase(EDIQueueCommonTestCase):
         self.assertEqual(delayed.delayable.channel, "root.parent_test_chan.test_chan")
         self.assertEqual(delayed.delayable.priority, 5)
 
+    @freeze_time("2024-01-15 20:00:00")
     def test_with_delay_job_eta_applied(self):
+        """The ETA of the exchange type is applied to the job, on the same day."""
         record = self._make_record()
         parent_channel = self.env["queue.job.channel"].create(
             {
@@ -47,16 +49,12 @@ class EDIRecordTestCase(EDIQueueCommonTestCase):
         self.exchange_type_in.job_channel_id = channel
         self.exchange_type_in.job_priority = 5
         self.exchange_type_in.job_eta_enabled = True
+        self.exchange_type_in.job_eta_tz = "UTC"
         self.exchange_type_in.job_eta_hour = "22"
         self.exchange_type_in.job_eta_minute = "00"
         delayed = self._get_delayed(record)
         job_eta = delayed.delayable.eta
-        utc_tz = pytz.UTC
-        user_tz = pytz.timezone(self.env.user.tz or "UTC")
-        target_22h_user = datetime.now(user_tz).replace(
-            hour=22, minute=0, second=0, microsecond=0
-        )
-        expected_eta = target_22h_user.astimezone(utc_tz).replace(tzinfo=None)
+        expected_eta = datetime(2024, 1, 15, 22, 0)
         self.assertTrue(isinstance(delayed, DelayableRecordset))
         self.assertEqual(delayed.recordset, record)
         self.assertEqual(job_eta, expected_eta)
