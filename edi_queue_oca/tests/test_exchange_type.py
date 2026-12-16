@@ -12,6 +12,8 @@ class EDIExchangeTypeTestCase(EDIQueueCommonTestCase):
     def setUp(self):
         super().setUp()
         self.record = self._make_record()
+        # The default tz comes from the user that created the type: be explicit.
+        self.exchange_type_in.job_eta_tz = "UTC"
 
     def _get_job_eta(self, record):
         return self._get_delayed(record).delayable.eta

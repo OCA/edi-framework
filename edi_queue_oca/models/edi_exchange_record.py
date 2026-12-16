@@ -2,12 +2,11 @@
 # Copyright 2025 Dixmit
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
 
-import functools
 import logging
 from ast import literal_eval
 
 from odoo import api, fields, models
-from odoo.fields import Domain
+from odoo.osv.expression import FALSE_LEAF, OR
 
 from ..utils import exchange_record_job_identity_exact, render_job_description
 
@@ -134,7 +133,9 @@ class EdiExchangeRecord(models.Model):
         """Domain of the queue jobs related to these exchange records."""
         # TODO: We should refactor the object field on queue_job to use jsonb field
         # so that we can search directly into it.
-        return Domain.OR(Domain("func_string", "like", str(rec)) for rec in self)
+        if not self:
+            return [FALSE_LEAF]
+        return OR([[("func_string", "like", str(rec))] for rec in self])
 
     def action_view_related_queue_jobs(self):
         self.ensure_one()
@@ -142,7 +143,7 @@ class EdiExchangeRecord(models.Model):
         action = self.env["ir.actions.act_window"]._for_xml_id(xmlid)
         # Searching based on task name:
         # Ex: `edi.exchange.record(1,).action_exchange_send()`
-        action["domain"] = list(self._get_related_queue_job_domain())
+        action["domain"] = self._get_related_queue_job_domain()
         # Purge default search filters from ctx to avoid hiding records
         ctx = action.get("context", {})
         if isinstance(ctx, str):

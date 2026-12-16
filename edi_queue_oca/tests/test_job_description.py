@@ -121,7 +121,7 @@ class EDIJobDescriptionTestCase(EDIQueueCommonTestCase, JobMixin):
         self.assertEqual(
             self.record_in._job_description_get(),
             f"{self.record_in.identifier}|EXT-1|Test CSV input|test_csv_input"
-            "|Demo backend|EDI EXC TEST",
+            f"|{self.backend.name}|{self.partner.name}",
         )
 
     def test_placeholders_missing_values(self):

@@ -4,6 +4,8 @@
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
 
+from odoo_test_helper import FakeModelLoader
+
 from odoo.tests import tagged
 
 from odoo.addons.edi_core_oca.tests.common import EDIBackendCommonTestCase
@@ -26,6 +28,20 @@ class EDIBackendTestOutputJobsCase(EDIBackendCommonTestCase):
     def _setup_context(cls):
         # Re-enable jobs
         return dict(super()._setup_context(), queue_job__no_delay=False)
+
+    def setUp(self):
+        super().setUp()
+        # The fake handler model is not registered by the common test case in 18.0
+        self.loader = FakeModelLoader(self.env, self.__module__)
+        self.loader.backup_registry()
+        self.addCleanup(self.loader.restore_registry)
+        from odoo.addons.edi_core_oca.tests.fake_models import EdiTestExecution
+
+        self.loader.update_registry((EdiTestExecution,))
+        model = self.env["ir.model"]._get("edi.framework.test.execution")
+        self.record.type_id.generate_model_id = model
+        self.record.type_id.send_model_id = model
+        self.record.type_id.output_validate_model_id = model
 
     def test_job(self):
         with trap_jobs() as trap:
