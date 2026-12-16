@@ -1,6 +1,6 @@
 [project]
 name = "odoo-addons-oca-edi-framework"
-version = "19.0.20261216.0"
+version = "19.0.20261216.1"
 dependencies = [
     "odoo-addon-edi_account_oca==19.0.*",
     "odoo-addon-edi_component_oca==19.0.*",
@@ -20,6 +20,7 @@ dependencies = [
     "odoo-addon-edi_record_metadata_oca==19.0.*",
     "odoo-addon-edi_sale_oca==19.0.*",
     "odoo-addon-edi_stock_oca==19.0.*",
+    "odoo-addon-edi_stock_picking_batch_oca==19.0.*",
     "odoo-addon-edi_storage_oca==19.0.*",
     "odoo-addon-edi_ubl_oca==19.0.*",
     "odoo-addon-edi_webservice_component_oca==19.0.*",
