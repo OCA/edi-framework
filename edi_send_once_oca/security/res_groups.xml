@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Copyright 2026 Camptocamp SA
+    License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+-->
+<odoo>
+    <record id="group_edi_force_send_once" model="res.groups">
+        <field name="name">EDI Force send once</field>
+        <field name="privilege_id" ref="base_edi.res_groups_privilege_edi" />
+        <field
+            name="user_ids"
+            eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"
+        />
+    </record>
+    <!-- The EDI managers can force it as well -->
+    <record id="base_edi.group_edi_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_edi_force_send_once'))]" />
+    </record>
+</odoo>
