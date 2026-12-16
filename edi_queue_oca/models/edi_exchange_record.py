@@ -1,5 +1,6 @@
 # Copyright 2021 Camptocamp SA
 # Copyright 2025 Dixmit
+# @author Simone Orsi <simahawk@gmail.com>
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
 
 import functools
@@ -60,9 +61,34 @@ class EdiExchangeRecord(models.Model):
         description = self._job_description_get()
         if description:
             params["description"] = description
+        # The context wins over the exchange type; the arguments given to
+        # ``with_delay`` / ``delayable`` win over both (see below)
+        params.update(self._job_delay_context_params())
         # Avoid generating the same job for the same record if existing
         params["identity_key"] = exchange_record_job_identity_exact
         return params
+
+    @api.model
+    def _job_delay_context_keys(self):
+        """Return the job parameters that can be set from the context.
+
+        A parameter ``<name>`` is read from the context key ``edi_job__<name>``.
+        The names are the ones of ``with_delay``.
+        """
+        return ("channel", "priority", "eta", "description", "max_retries")
+
+    def _job_delay_context_params(self):
+        """Return the job parameters set by the ``edi_job__<name>`` context keys.
+
+        The presence of the key matters, not its value: ``edi_job__eta=None``
+        runs the job without waiting for the ETA of the exchange type.
+        """
+        ctx = self.env.context
+        return {
+            name: ctx[f"edi_job__{name}"]
+            for name in self._job_delay_context_keys()
+            if f"edi_job__{name}" in ctx
+        }
 
     @api.model
     def _job_description_placeholders(self):
