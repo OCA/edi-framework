@@ -4,8 +4,9 @@
 import os
 import unittest
 
+from odoo_test_helper import FakeModelLoader
+
 from odoo import Command
-from odoo.orm.model_classes import add_to_registry
 from odoo.tests.common import RecordCapturer
 from odoo.tools import mute_logger
 from odoo.tools.convert import convert_file
@@ -28,6 +29,60 @@ class TestEDIConfigurations(EDIBackendCommonTestCase):
 
     def setUp(self):
         super().setUp()
+        self.loader = FakeModelLoader(self.env, self.__module__)
+        self.loader.backup_registry()
+        from .fake_models import EdiExchangeConsumerTest, EdiTestExecution
+
+        self.loader.update_registry((EdiExchangeConsumerTest, EdiTestExecution))
+        self.ExecutionAbstractModel = self.env["edi.framework.test.execution"]
+        self.model = self.env["ir.model"]._get("edi.framework.test.execution")
+        self.exchange_type_out.generate_model_id = self.model
+        self.exchange_type_out.send_model_id = self.model
+        self.exchange_type_out.exchange_filename_pattern = "{record.id}"
+        self.edi_configuration = self.env["edi.configuration"]
+        # The scheduled triggers are demo data, so load that file rather than
+        # declare a near-copy of it here -- which also tells us when the demo
+        # data itself stops loading.
+        convert_file(
+            self.env,
+            "edi_core_oca",
+            "demo/edi_configuration_demo.xml",
+            None,
+            mode="init",
+            noupdate=True,
+        )
+        self.cron_hourly_trigger = self.env.ref(
+            "edi_core_oca.edi_conf_trigger_cron_hourly"
+        )
+        self.cron_daily_trigger = self.env.ref(
+            "edi_core_oca.edi_conf_trigger_cron_daily"
+        )
+        self.create_trigger = self.env.ref(
+            "edi_core_oca.edi_conf_trigger_record_create"
+        )
+        self.write_trigger = self.env.ref("edi_core_oca.edi_conf_trigger_record_write")
+        self.create_config = self.edi_configuration.create(
+            {
+                "name": "Create Config",
+                "active": True,
+                "backend_id": self.backend.id,
+                "type_id": self.exchange_type_out.id,
+                "trigger_id": self.create_trigger.id,
+                "model_id": self.env["ir.model"]._get_id("edi.exchange.consumer.test"),
+                "snippet_do": "record._edi_send_via_edi(conf.type_id)",
+            }
+        )
+        self.write_config = self.edi_configuration.create(
+            {
+                "name": "Write Config 1",
+                "active": True,
+                "backend_id": self.backend.id,
+                "type_id": self.exchange_type_out.id,
+                "trigger_id": self.write_trigger.id,
+                "model_id": self.env["ir.model"]._get_id("edi.exchange.consumer.test"),
+                "snippet_do": "record._edi_send_via_edi(conf.type_id)",
+            }
+        )
         self.ExecutionAbstractModel.reset_faked("generate")
         self.ExecutionAbstractModel.reset_faked("send")
         self.ExecutionAbstractModel.reset_faked("check")
@@ -41,69 +96,9 @@ class TestEDIConfigurations(EDIBackendCommonTestCase):
             }
         )
 
-    @classmethod
-    def _setup_records(cls):  # pylint:disable=missing-return
-        super()._setup_records()
-        # Load fake models ->/
-        from .fake_models import EdiExchangeConsumerTest, EdiTestExecution
-
-        add_to_registry(cls.registry, EdiTestExecution)
-        add_to_registry(cls.registry, EdiExchangeConsumerTest)
-        cls.registry._setup_models__(cls.env.cr, ["edi.exchange.consumer.test"])
-        cls.registry.init_models(
-            cls.env.cr, ["edi.exchange.consumer.test"], {"models_to_check": True}
-        )
-        cls.registry._setup_models__(cls.env.cr, ["edi.framework.test.execution"])
-        cls.registry.init_models(
-            cls.env.cr, ["edi.framework.test.execution"], {"models_to_check": True}
-        )
-        cls.addClassCleanup(cls.registry.__delitem__, "edi.framework.test.execution")
-        cls.addClassCleanup(cls.registry.__delitem__, "edi.exchange.consumer.test")
-        cls.ExecutionAbstractModel = cls.env["edi.framework.test.execution"]
-        cls.model = cls.env["ir.model"]._get("edi.framework.test.execution")
-        cls.exchange_type_out.generate_model_id = cls.model
-        cls.exchange_type_out.send_model_id = cls.model
-        cls.exchange_type_out.exchange_filename_pattern = "{record.id}"
-        cls.edi_configuration = cls.env["edi.configuration"]
-        # The scheduled triggers are demo data, so load that file rather than
-        # declare a near-copy of it here -- which also tells us when the demo
-        # data itself stops loading.
-        convert_file(
-            cls.env,
-            "edi_core_oca",
-            "demo/edi_configuration_demo.xml",
-            None,
-            mode="init",
-            noupdate=True,
-        )
-        cls.cron_hourly_trigger = cls.env.ref(
-            "edi_core_oca.edi_conf_trigger_cron_hourly"
-        )
-        cls.cron_daily_trigger = cls.env.ref("edi_core_oca.edi_conf_trigger_cron_daily")
-        cls.create_trigger = cls.env.ref("edi_core_oca.edi_conf_trigger_record_create")
-        cls.write_trigger = cls.env.ref("edi_core_oca.edi_conf_trigger_record_write")
-        cls.create_config = cls.edi_configuration.create(
-            {
-                "name": "Create Config",
-                "active": True,
-                "backend_id": cls.backend.id,
-                "type_id": cls.exchange_type_out.id,
-                "trigger_id": cls.create_trigger.id,
-                "model_id": cls.env["ir.model"]._get_id("edi.exchange.consumer.test"),
-                "snippet_do": "record._edi_send_via_edi(conf.type_id)",
-            }
-        )
-        cls.write_config = cls.edi_configuration.create(
-            {
-                "name": "Write Config 1",
-                "active": True,
-                "backend_id": cls.backend.id,
-                "type_id": cls.exchange_type_out.id,
-                "trigger_id": cls.write_trigger.id,
-                "model_id": cls.env["ir.model"]._get_id("edi.exchange.consumer.test"),
-                "snippet_do": "record._edi_send_via_edi(conf.type_id)",
-            }
-        )
+    def tearDown(self):
+        self.loader.restore_registry()
+        super().tearDown()
 
     def test_cron_run_by_trigger(self):
         """A scheduled configuration runs on the records linked to it.

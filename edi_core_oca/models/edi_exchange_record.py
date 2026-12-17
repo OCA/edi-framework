@@ -11,7 +11,7 @@ from markupsafe import Markup
 
 from odoo import Command, api, exceptions, fields, models
 from odoo.exceptions import AccessError
-from odoo.fields import Domain
+from odoo.osv import expression
 
 from ..utils import get_checksum
 
@@ -654,16 +654,25 @@ class EDIExchangeRecord(models.Model):
         backends = self.env["edi.backend"].search(
             [("auto_archive_records_after_days", ">", 0)]
         )
-        domain = Domain.OR(
-            Domain("backend_id", "=", backend.id)
-            & Domain(
-                "create_date", "<", f"now -{backend.auto_archive_records_after_days}d"
-            )
-            for backend in backends
+        domain = expression.OR(
+            [
+                [
+                    ("backend_id", "=", backend.id),
+                    (
+                        "create_date",
+                        "<",
+                        fields.Datetime.subtract(
+                            fields.Datetime.now(),
+                            days=backend.auto_archive_records_after_days,
+                        ),
+                    ),
+                ]
+                for backend in backends
+            ]
         )
         limit = 10000
         records = self.search(
-            domain & Domain("active", "=", True),
+            expression.AND([domain, [("active", "=", True)]]),
             order="create_date",
             limit=limit + 1,
         )
@@ -681,16 +690,25 @@ class EDIExchangeRecord(models.Model):
         backends = self.env["edi.backend"].search(
             [("auto_delete_records_after_days", ">", 0)]
         )
-        domain = Domain.OR(
-            Domain("backend_id", "=", backend.id)
-            & Domain(
-                "create_date", "<", f"now -{backend.auto_delete_records_after_days}d"
-            )
-            for backend in backends
+        domain = expression.OR(
+            [
+                [
+                    ("backend_id", "=", backend.id),
+                    (
+                        "create_date",
+                        "<",
+                        fields.Datetime.subtract(
+                            fields.Datetime.now(),
+                            days=backend.auto_delete_records_after_days,
+                        ),
+                    ),
+                ]
+                for backend in backends
+            ]
         )
         limit = 1000
         records = self.search(
-            domain & Domain("active", "=", False),
+            expression.AND([domain, [("active", "=", False)]]),
             order="create_date",
             limit=limit + 1,
         )

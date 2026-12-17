@@ -31,8 +31,10 @@ class EDIRecordAutovacuumTestCase(EDIBackendCommonTestCase):
         record.invalidate_recordset(["create_date"])
 
     def _run_autovacuum(self):
-        with self.enter_registry_test_mode(), mute_logger("odoo.models.unlink"):
-            self.env.ref("base.autovacuum_job").method_direct_trigger()
+        record_model = self.env["edi.exchange.record"]
+        with mute_logger("odoo.models.unlink"):
+            record_model._gc_archive_old_records()
+            record_model._gc_delete_old_archived_records()
 
     def test_archive_old_records(self):
         """Records older than the backend's setting get archived.

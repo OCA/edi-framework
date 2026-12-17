@@ -8,7 +8,7 @@ import logging
 import pytz
 
 from odoo import api, exceptions, fields, models
-from odoo.fields import Domain
+from odoo.osv import expression
 from odoo.tools import DotDict, safe_eval
 
 _logger = logging.getLogger(__name__)
@@ -280,10 +280,12 @@ class EdiConfiguration(models.Model):
         """
         self.ensure_one()
         return model.search(
-            Domain.OR(
-                Domain(fname, "in", self.ids)
-                for fname, field in model._fields.items()
-                if field.type == "many2many" and field.comodel_name == self._name
+            expression.OR(
+                [
+                    [(fname, "in", self.ids)]
+                    for fname, field in model._fields.items()
+                    if field.type == "many2many" and field.comodel_name == self._name
+                ]
             )
         )
 

@@ -89,6 +89,8 @@ class EDIBackendTestCaseBase(EDIBackendCommonTestCase):
         self._test_get_handler(user=user)
 
     def test_get_handler_no_handler(self):
+        # In 18.0 invalidating flushes the pending writes: do it before the SQL.
+        self.exchange_type_in.flush_recordset()
         self.env.cr.execute(
             """UPDATE edi_exchange_type
                SET process_model_id = NULL,
