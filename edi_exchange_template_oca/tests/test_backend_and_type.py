@@ -20,6 +20,9 @@ class TestExchangeType(TransactionCase):
                 "generate_model_id": cls.env.ref(
                     "edi_exchange_template_oca.model_edi_oca_template_handler"
                 ).id,
+                "send_model_id": cls.env.ref(
+                    "edi_core_oca.model_edi_oca_handler_noop"
+                ).id,
                 "backend_type_id": cls.backend_type.id,
             }
         )
@@ -31,6 +34,9 @@ class TestExchangeType(TransactionCase):
                 "exchange_file_ext": "txt",
                 "generate_model_id": cls.env.ref(
                     "edi_exchange_template_oca.model_edi_oca_template_handler"
+                ).id,
+                "send_model_id": cls.env.ref(
+                    "edi_core_oca.model_edi_oca_handler_noop"
                 ).id,
                 "backend_type_id": cls.backend_type.id,
             }
