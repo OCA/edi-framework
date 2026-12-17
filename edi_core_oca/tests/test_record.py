@@ -262,3 +262,17 @@ class EDIRecordTestCase(EDIBackendCommonTestCase):
         message = self.partner.message_ids[0]
         self.assertIn("Test notification", message.body)
         self.assertIn(f"/odoo/edi-exchange-records/{record.id}", message.body)
+
+    def test_has_exchange_file(self):
+        vals = {
+            "model": self.partner._name,
+            "res_id": self.partner.id,
+        }
+        record = self.backend.create_record("test_csv_output", vals)
+        self.assertFalse(record.has_exchange_file)
+
+        record.exchange_file = base64.b64encode(b"ABC").decode()
+        self.assertTrue(record.has_exchange_file)
+
+        record.exchange_file = False
+        self.assertFalse(record.has_exchange_file)

@@ -414,7 +414,7 @@ class EDIBackend(models.Model):
             ("type_id.generate_model_id", "!=", False),
             ("type_id.send_model_id", "!=", False),
             ("edi_exchange_state", "=", "new"),
-            ("exchange_file", "=", False),
+            ("has_exchange_file", "=", False),
         ]
         if record_ids:
             domain.append(("id", "in", record_ids))
@@ -671,7 +671,7 @@ class EDIBackend(models.Model):
             ("type_id.direction", "=", "input"),
             ("type_id.receive_model_id", "!=", False),
             ("edi_exchange_state", "=", "input_pending"),
-            ("exchange_file", "=", False),
+            ("has_exchange_file", "=", False),
         ]
         if record_ids:
             domain.append(("id", "in", record_ids))

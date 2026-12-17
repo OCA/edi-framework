@@ -6,7 +6,7 @@
 {
     "name": "EDI",
     "summary": "Backends, exchange types and records, automation and views for EDI",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.1.0",
     "website": "https://github.com/OCA/edi-framework",
     "development_status": "Beta",
     "license": "LGPL-3",
