@@ -11,6 +11,7 @@
         <field name="name">Demo UBL Sale Order Response</field>
         <field name="code">demo_edi_sale_ubl_output_so_out</field>
         <field name="direction">output</field>
+        <field name="send_model_id" ref="edi_core_oca.model_edi_oca_handler_noop" />
         <field name="exchange_filename_pattern">{record_name}-{type.code}-{dt}</field>
         <field name="exchange_file_ext">xml</field>
         <field
@@ -42,6 +43,7 @@ components:
         <field name="name">Demo UBL Sale Order</field>
         <field name="code">demo_edi_sale_ubl_output_so_in</field>
         <field name="direction">input</field>
+        <field name="process_model_id" ref="edi_core_oca.model_edi_oca_handler_noop" />
         <field name="exchange_file_ext">xml</field>
         <field
             name="state_workflow_ids"
