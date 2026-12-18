@@ -47,4 +47,4 @@ class EDIBackend(models.Model):
         if not hasattr(record, "_edi_payload_has_changes"):
             return False
         payload = json.loads(exchange_record._get_file_content())
-        return not record._edi_payload_has_changes(payload)
+        return not record._edi_payload_has_changes(payload, exchange_record.type_id)
