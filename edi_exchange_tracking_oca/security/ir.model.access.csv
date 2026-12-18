@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_edi_exchange_tracking_user,access.edi.exchange.tracking.user,model_edi_exchange_tracking,base.group_user,1,0,0,0
+access_edi_exchange_tracking_manager,access.edi.exchange.tracking.manager,model_edi_exchange_tracking,base_edi.group_edi_manager,1,1,1,1
