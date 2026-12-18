@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Copyright 2026 Camptocamp SA
+    License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+-->
+<odoo>
+    <record id="edi_exchange_type_view_form" model="ir.ui.view">
+        <field name="name">edi.exchange.type.form.inherit.send.once</field>
+        <field name="model">edi.exchange.type</field>
+        <field name="inherit_id" ref="edi_core_oca.edi_exchange_type_view_form" />
+        <field name="arch" type="xml">
+            <field name="allow_empty_files_on_receive" position="after">
+                <field name="send_once" invisible="direction != 'output'" />
+                <field
+                    name="send_once_same_type"
+                    invisible="direction != 'output' or not send_once"
+                />
+                <div
+                    class="alert alert-info"
+                    role="alert"
+                    colspan="2"
+                    invisible="direction != 'output' or not send_once or send_once_same_type"
+                >
+                    A record is refused if it was already exported: if any
+                    exchange tracked was sent for it.
+                </div>
+                <div
+                    class="alert alert-info"
+                    role="alert"
+                    colspan="2"
+                    invisible="direction != 'output' or not send_once or not send_once_same_type"
+                >
+                    A record is refused if an exchange of this exchange type
+                    was already sent for it: the exchanges of the other
+                    types are ignored.
+                </div>
+            </field>
+        </field>
+    </record>
+</odoo>
