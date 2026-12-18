@@ -37,6 +37,9 @@ class TestPurchaseUBLOutputGenerate(PurchaseOrderUblMixin, TransactionCase):
                 "backend_id": cls.backend.id,
                 "backend_type_id": cls.backend_type.id,
                 "generate_model_id": generator_model.id,
+                "send_model_id": cls.env.ref(
+                    "edi_core_oca.model_edi_oca_handler_noop"
+                ).id,
             }
         )
 

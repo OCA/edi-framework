@@ -7,8 +7,11 @@ import base64
 import logging
 from collections import defaultdict
 
+from markupsafe import Markup
+
 from odoo import Command, api, exceptions, fields, models
 from odoo.exceptions import AccessError
+from odoo.osv import expression
 
 from ..utils import get_checksum
 
@@ -143,6 +146,10 @@ class EDIExchangeRecord(models.Model):
     retryable = fields.Boolean(
         compute="_compute_retryable",
         help="The record state can be rolled back manually in case of failure.",
+    )
+    external_state_checkable = fields.Boolean(
+        compute="_compute_external_state_checkable",
+        help="The state of the sent exchange can be checked manually.",
     )
     company_id = fields.Many2one("res.company", string="Company")
     active = fields.Boolean(default=True)
@@ -315,6 +322,15 @@ class EDIExchangeRecord(models.Model):
         for rec in self:
             rec.retryable = rec.edi_exchange_state in self._rollback_state_mapping
 
+    @api.depends("type_id.direction", "type_id.check_model_id", "edi_exchange_state")
+    def _compute_external_state_checkable(self):
+        for rec in self:
+            rec.external_state_checkable = (
+                rec.direction == "output"
+                and bool(rec.type_id.check_model_id)
+                and rec.edi_exchange_state in ("output_sent", "output_sent_and_error")
+            )
+
     @property
     def record(self):
         # In some case the res_model (and res_id) could be empty so we have to load
@@ -448,6 +464,17 @@ class EDIExchangeRecord(models.Model):
         self.ensure_one()
         return self.backend_id.exchange_receive(self)
 
+    def action_exchange_check_state(self):
+        for rec in self:
+            if not rec.external_state_checkable:
+                raise exceptions.UserError(
+                    self.env._(
+                        "The state of %(record)s cannot be checked.",
+                        record=rec.display_name,
+                    )
+                )
+            rec.backend_id._exchange_output_check_state(rec)
+
     def exchange_create_ack_record(self, **kw):
         return self.exchange_create_child_record(
             exc_type=self.type_id.ack_type_id, **kw
@@ -528,10 +555,50 @@ class EDIExchangeRecord(models.Model):
             # Trigger specific event on related record
             self._trigger_edi_event(event_name, target=self.record)
 
+    def _log_state_check(self, message=None):
+        """Log a check of the state of this exchange on its chatter.
+
+        :param message: what the checker reported, if anything.
+        """
+        # TODO: every check is logged on purpose (trace of all checks until
+        # the record is resolved), hence identical notes can pile up.
+        # If it becomes noisy, collapse consecutive identical notes
+        # (eg: update the last one with a counter / last check date).
+        state = self._fields["edi_exchange_state"].convert_to_export(
+            self.edi_exchange_state, self
+        )
+        self.message_post(
+            body=Markup("%s<br/>%s")
+            % (
+                message or self.env._("Exchange state checked"),
+                self.env._("State: %s", state),
+            ),
+            subtype_xmlid="mail.mt_note",
+        )
+
     def _notify_related_record(self, message, level="info"):
-        """Post notification on the original records."""
-        for rec in self.related_record_ids:
-            rec._notify_related_record(message, level)
+        """Post notification on the original records.
+
+        Skipped when the notification policy of the exchange type excludes it.
+        """
+        for exchange in self:
+            if exchange._must_notify_related_record(level):
+                for rec in exchange.related_record_ids:
+                    rec._notify_related_record(message, level)
+
+    def _must_notify_related_record(self, level):
+        """Whether a note of `level` is posted on the related records.
+
+        Depends on the notification policy of the exchange type: "always",
+        "never", or "level_<level>" to post the notes of that level and above.
+        """
+        self.ensure_one()
+        policy = self.type_id.notify_related_record_policy
+        if policy in ("always", "never"):
+            return policy == "always"
+        levels = ["info", "warning", "error"]
+        threshold = policy.removeprefix("level_")
+        return levels.index(level) >= levels.index(threshold)
 
     def _trigger_edi_event(self, name, suffix=None, target=None, **kw):
         event_name = self._trigger_edi_event_make_name(name, suffix)
@@ -575,6 +642,78 @@ class EDIExchangeRecord(models.Model):
             self._exchange_status_message("ack_received_error"),
         )
         self._trigger_edi_event("done", suffix="ack_received_error")
+
+    @api.autovacuum
+    def _gc_archive_old_records(self):
+        """Archive the records older than the archive delay of their backend,
+        in batches of 10000.
+
+        Called from the base autovacuum cron, which commits after each batch
+        and calls it again while it returns remaining records.
+        """
+        backends = self.env["edi.backend"].search(
+            [("auto_archive_records_after_days", ">", 0)]
+        )
+        domain = expression.OR(
+            [
+                [
+                    ("backend_id", "=", backend.id),
+                    (
+                        "create_date",
+                        "<",
+                        fields.Datetime.subtract(
+                            fields.Datetime.now(),
+                            days=backend.auto_archive_records_after_days,
+                        ),
+                    ),
+                ]
+                for backend in backends
+            ]
+        )
+        limit = 10000
+        records = self.search(
+            expression.AND([domain, [("active", "=", True)]]),
+            order="create_date",
+            limit=limit + 1,
+        )
+        records[:limit].sudo().action_archive()
+        return len(records[:limit]), len(records) > limit
+
+    @api.autovacuum
+    def _gc_delete_old_archived_records(self):
+        """Delete the archived records older than the delete delay of their
+        backend, in batches of 1000.
+
+        Called from the base autovacuum cron, which commits after each batch
+        and calls it again while it returns remaining records.
+        """
+        backends = self.env["edi.backend"].search(
+            [("auto_delete_records_after_days", ">", 0)]
+        )
+        domain = expression.OR(
+            [
+                [
+                    ("backend_id", "=", backend.id),
+                    (
+                        "create_date",
+                        "<",
+                        fields.Datetime.subtract(
+                            fields.Datetime.now(),
+                            days=backend.auto_delete_records_after_days,
+                        ),
+                    ),
+                ]
+                for backend in backends
+            ]
+        )
+        limit = 1000
+        records = self.search(
+            expression.AND([domain, [("active", "=", False)]]),
+            order="create_date",
+            limit=limit + 1,
+        )
+        records[:limit].sudo().unlink()
+        return len(records[:limit]), len(records) > limit
 
     @api.model
     def _search(self, domain, offset=0, limit=None, order=None):
@@ -698,3 +837,7 @@ class EDIExchangeRecord(models.Model):
     def action_exchange_generate_send_chained(self):
         self.action_exchange_generate()
         self.action_exchange_send()
+
+    def action_exchange_receive_process_chained(self):
+        self.action_exchange_receive()
+        self.action_exchange_process()

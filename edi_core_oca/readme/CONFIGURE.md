@@ -92,6 +92,16 @@ The snippet receives at least two variables in its evaluation context:
 Plus the standard `edi_exec_snippet_do` extras (`operation`,
 `edi_action`, `old_value`, `vals`, ...).
 
+Triggers can also be fired by a scheduled action instead of by an
+exchange. Add an `edi.configuration.trigger` with a code of your own,
+then a scheduled action on `edi.configuration` running
+`model._cron_run_by_trigger("your_code")` on whatever period you need.
+No such trigger ships as data, since the periods a database needs are
+its own; the demo data has an hourly and a daily one to copy from.
+
+A scheduled trigger has no originating record, so its configurations run
+on the records linked to them, or once when they are global.
+
 Two complementary lookup modes are available, and they can be combined
 freely on the same flow.
 
@@ -158,3 +168,19 @@ Typical use cases:
 - Switching between EDI and email delivery based on partner
   preferences
 
+
+## Notes on the related records
+
+Each step of an exchange (generated, sent, processed...) posts a note on
+the records the exchange relates to. For frequent exchanges these notes
+bury the chatter of the records: set the *Notify related records policy*
+of the exchange type to restrict them:
+
+- *Always*: every note (default)
+- *Warnings and errors*: skip the notes of the successful steps
+- *Errors only*
+- *Never*
+
+Other modules can add policies by extending the selection of
+`notify_related_record_policy` and implementing them in
+`edi.exchange.record._must_notify_related_record`.

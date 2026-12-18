@@ -9,7 +9,7 @@
     Define backends, exchange types, exchange records,
     basic automation and views for handling EDI exchanges.
     """,
-    "version": "18.0.1.11.0",
+    "version": "18.0.1.12.0",
     "website": "https://github.com/OCA/edi-framework",
     "development_status": "Beta",
     "license": "LGPL-3",
@@ -29,8 +29,6 @@
         "data/ir_actions_server.xml",
         "data/sequence.xml",
         "data/edi_configuration.xml",
-        "data/ir_cron_archive_old_edi_records.xml",
-        "data/ir_cron_delete_old_archived_edi_records.xml",
         "security/res_groups.xml",
         "security/ir_model_access.xml",
         "views/edi_backend_views.xml",
@@ -51,6 +49,9 @@
             "edi_core_oca/static/src/xml/widget_edi.xml",
         ],
     },
-    "demo": ["demo/edi_backend_demo.xml"],
+    "demo": [
+        "demo/edi_backend_demo.xml",
+        "demo/edi_configuration_demo.xml",
+    ],
     "installable": True,
 }

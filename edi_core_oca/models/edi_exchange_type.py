@@ -93,6 +93,12 @@ class EDIExchangeType(models.Model):
     check_model_id = fields.Many2one(
         "ir.model", domain=[("is_edi_checker", "=", True)], string="Checker"
     )
+    log_state_check = fields.Boolean(
+        string="Log state checks",
+        help="Post a note on the exchange record every time its state is "
+        "checked by the Checker, even if nothing changed. "
+        "Useful to keep a trace of the checks done until the record is resolved.",
+    )
     generate_model_id = fields.Many2one(
         "ir.model", domain=[("is_edi_generator", "=", True)], string="Generator"
     )
@@ -217,6 +223,21 @@ class EDIExchangeType(models.Model):
         "(default is always 'Raise Error').",
     )
     allow_empty_files_on_receive = fields.Boolean(string="Allow Empty Files")
+    notify_related_record_policy = fields.Selection(
+        selection=[
+            ("always", "Always"),
+            ("level_warning", "Warnings and errors"),
+            ("level_error", "Errors only"),
+            ("never", "Never"),
+        ],
+        default="always",
+        required=True,
+        help="Which notes are posted on the related records by the exchanges "
+        "of this type. Restrict them for frequent exchanges, whose notes "
+        "would bury the chatter of their records. "
+        "'Warnings and errors' and 'Errors only' post the notes of that level "
+        "or higher.",
+    )
 
     _sql_constraints = [
         (
@@ -265,6 +286,32 @@ class EDIExchangeType(models.Model):
 
     def set_settings(self, val):
         self.advanced_settings_edit = val
+
+    @api.constrains(
+        "direction",
+        "send_model_id",
+        "process_model_id",
+        "generate_model_id",
+        "exchange_file_auto_generate",
+    )
+    def _check_direction_handlers(self):
+        for rec in self:
+            if rec.direction == "output":
+                if not rec.send_model_id:
+                    raise exceptions.ValidationError(
+                        self.env._("Output exchange types require a Sender handler.")
+                    )
+                if rec.exchange_file_auto_generate and not rec.generate_model_id:
+                    raise exceptions.ValidationError(
+                        self.env._(
+                            "Output exchange types with 'Auto Generate' enabled "
+                            "require a Generator handler."
+                        )
+                    )
+            elif rec.direction == "input" and not rec.process_model_id:
+                raise exceptions.ValidationError(
+                    self.env._("Input exchange types require a Processor handler.")
+                )
 
     @api.constrains("backend_id", "backend_type_id")
     def _check_backend(self):

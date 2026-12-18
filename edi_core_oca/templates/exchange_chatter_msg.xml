@@ -5,15 +5,23 @@
             t-set="message_color_klass"
             t-value="{'error': 'text-danger', 'warning': 'text-warning'}"
         />
+        <t
+            t-set="exchange_record_path"
+            t-value="exchange_record.env.ref('edi_core_oca.act_open_edi_exchange_record_view').sudo().path"
+        />
+        <t
+            t-set="exc_type_path"
+            t-value="exchange_record.env.ref('edi_core_oca.act_open_edi_exchange_type_view').sudo().path"
+        />
         <p t-attf-class="edi-exchange level-#{level}">
             <span class="edi-exchange-ref">
                 <strong>EDI exchange:</strong>
                 <a
-                    t-attf-href="/web#id=#{exchange_record.id}&amp;model=#{exchange_record._name}&amp;view_type=form"
+                    t-attf-href="/odoo/#{exchange_record_path}/#{exchange_record.id}"
                     t-att-data-oe-model="exchange_record._name"
                     t-att-data-oe-id="exchange_record.id"
                 >
-                    <t t-esc="exchange_record.identifier" />
+                    <t t-out="exchange_record.identifier" />
                 </a>
             </span>
             <br />
@@ -21,11 +29,11 @@
             <span class="edi-exchange-type">
                 <strong>Type:</strong>
                 <a
-                    t-attf-href="/web#id=#{exc_type.id}&amp;model=#{exc_type._name}&amp;view_type=form"
+                    t-attf-href="/odoo/#{exc_type_path}/#{exc_type.id}"
                     t-att-data-oe-model="exc_type._name"
                     t-att-data-oe-id="exc_type.id"
                 >
-                    <t t-esc="exc_type.name" />
+                    <t t-out="exc_type.name" />
                 </a>
             </span>
             <br />
@@ -36,7 +44,7 @@
             <br />
             <span t-attf-class="exchange-message #{message_color_klass.get(level)}">
                 <strong>Message:</strong>
-                <span t-esc="message" />
+                <span t-out="message" />
             </span>
         </p>
     </template>

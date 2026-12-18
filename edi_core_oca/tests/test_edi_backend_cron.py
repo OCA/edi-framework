@@ -4,8 +4,10 @@
 
 from odoo_test_helper import FakeModelLoader
 
+from odoo.exceptions import UserError
 from odoo.tools import mute_logger
 
+from ..utils import EDIExchangeActionResult
 from .common import EDIBackendCommonTestCase
 
 LOGGERS = (
@@ -49,6 +51,50 @@ class EDIBackendTestCronCase(EDIBackendCommonTestCase):
     def tearDown(self):
         self.loader.restore_registry()
         super().tearDown()
+
+    @mute_logger(*LOGGERS)
+    def test_check_state_logged(self):
+        """Each check of a sent exchange is logged on it.
+
+        Scenario:
+            1. Give the output type a checker, and mark an exchange as sent.
+            2. Run the cron, the service answering the exchange is done.
+        Expected:
+            - A note on the exchange says it was checked, and its new state.
+        """
+        self.exchange_type_out.write(
+            {"check_model_id": self.model.id, "log_state_check": True}
+        )
+        self.record1.edi_exchange_state = "output_sent"
+        self.backend.with_context(
+            fake_update_values={"edi_exchange_state": "output_sent_and_processed"}
+        )._cron_check_output_exchange_sync(skip_sent=False)
+        self.assertIn("Exchange state checked", self.record1.message_ids[0].body)
+        self.assertIn("Sent and processed", self.record1.message_ids[0].body)
+
+    @mute_logger(*LOGGERS)
+    def test_check_state_logged_message(self):
+        """The message the checker returns is logged on the exchange."""
+        self.exchange_type_out.write(
+            {"check_model_id": self.model.id, "log_state_check": True}
+        )
+        self.record1.edi_exchange_state = "output_sent_and_error"
+        self.backend.with_context(
+            fake_output=EDIExchangeActionResult(message="Rejected: wrong IBAN")
+        )._cron_check_output_exchange_sync()
+        self.assertIn("Rejected: wrong IBAN", self.record1.message_ids[0].body)
+
+    @mute_logger(*LOGGERS)
+    def test_check_state_not_logged_by_default(self):
+        """Checks are not logged unless the exchange type asks for it."""
+        self.exchange_type_out.check_model_id = self.model
+        self.assertFalse(self.exchange_type_out.log_state_check)
+        self.record1.edi_exchange_state = "output_sent"
+        messages_before = self.record1.message_ids
+        self.backend.with_context(
+            fake_update_values={"edi_exchange_state": "output_sent_and_processed"}
+        )._cron_check_output_exchange_sync(skip_sent=False)
+        self.assertEqual(self.record1.message_ids, messages_before)
 
     @mute_logger(*LOGGERS)
     def test_exchange_generate_new_no_auto(self):
@@ -131,3 +177,42 @@ class EDIBackendTestCronCase(EDIBackendCommonTestCase):
         self.assertTrue(
             self.ExecutionAbstractModel.check_called_for(self.record1, "check")
         )
+
+    @mute_logger(*LOGGERS)
+    def test_action_check_state(self):
+        """A sent exchange can be checked from its form.
+
+        Scenario:
+            1. Give the output type a checker, and mark an exchange as sent.
+            2. Check it from the form, the service answering it is done.
+        Expected:
+            - Only the checker runs, nothing is generated or sent.
+            - The exchange is sent and processed.
+        """
+        self.exchange_type_out.check_model_id = self.model
+        self.record1.edi_exchange_state = "output_sent"
+        self.assertTrue(self.record1.external_state_checkable)
+        self.record1.with_context(
+            fake_update_values={"edi_exchange_state": "output_sent_and_processed"}
+        ).action_exchange_check_state()
+        self.assertEqual(self.record1.edi_exchange_state, "output_sent_and_processed")
+        self.assertTrue(
+            self.ExecutionAbstractModel.check_called_for(self.record1, "check")
+        )
+        self.assertTrue(
+            self.ExecutionAbstractModel.check_not_called_for(self.record1, "generate")
+        )
+        self.assertTrue(
+            self.ExecutionAbstractModel.check_not_called_for(self.record1, "send")
+        )
+
+    def test_external_state_not_checkable(self):
+        """The state cannot be checked without a checker, or once processed."""
+        self.exchange_type_out.check_model_id = False
+        self.record1.edi_exchange_state = "output_sent"
+        self.assertFalse(self.record1.external_state_checkable)
+        self.exchange_type_out.check_model_id = self.model
+        self.record1.edi_exchange_state = "output_sent_and_processed"
+        self.assertFalse(self.record1.external_state_checkable)
+        with self.assertRaisesRegex(UserError, "cannot be checked"):
+            self.record1.action_exchange_check_state()

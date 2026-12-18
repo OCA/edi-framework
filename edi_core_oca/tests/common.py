@@ -70,6 +70,18 @@ class EDIBackendTestMixin:
 
     @classmethod
     def _create_exchange_type(cls, **kw):
+        # Default every handler to the no-op one so test exchange types satisfy
+        # the handler constraint; callers can override by passing explicit values.
+        handler_model_name = "edi.oca.handler.noop"
+        handler_model = cls.env["ir.model"]._get(handler_model_name)
+        if handler_model:
+            kw.setdefault("receive_model_id", handler_model.id)
+            kw.setdefault("generate_model_id", handler_model.id)
+            kw.setdefault("input_validate_model_id", handler_model.id)
+            kw.setdefault("output_validate_model_id", handler_model.id)
+            kw.setdefault("send_model_id", handler_model.id)
+            kw.setdefault("process_model_id", handler_model.id)
+            kw.setdefault("check_model_id", handler_model.id)
         model = cls.env["edi.exchange.type"]
         vals = {
             "name": "Test CSV exchange",

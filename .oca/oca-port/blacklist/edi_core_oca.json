@@ -1,0 +1,13 @@
+{
+  "pull_requests": {
+    "OCA/edi-framework#215": "19.0 migration of the module (80 commits); the 18.0 branch has its own history. Nothing to port.",
+    "OCA/edi-framework#267": "Already present in edi_core_oca on 18.0 (index=True on the same fields, the cherry-pick is empty). Nothing to port.",
+    "OCA/edi-framework#286": "Forward port of the 18.0 PR OCA/edi-framework#275 (global edi.conf events, already on 18.0); the remaining commit only adds a docstring. Nothing to port.",
+    "OCA/edi-framework#308": "Test-only fix already present in edi_core_oca on 18.0 (the cherry-pick is empty). Nothing to port.",
+    "OCA/edi-framework#342": "Adds **kw to the _search signature, which only exists in 19.0: _search has no extra keywords on 18.0. Nothing to port.",
+    "OCA/edi-framework#344": "Already present in edi_core_oca on 18.0 (the cherry-pick is empty). Nothing to port.",
+    "OCA/edi-framework#348": "Already present in edi_core_oca on 18.0 (backport 4f53377e: pagination after the access filter). Nothing to port.",
+    "OCA/edi-framework#411": "Forward port from 18.0 (active_test propagation and handlers page columns are on 18.0); the edi_webservice_oca commit is out of scope for edi_core_oca. Nothing to port.",
+    "OCA/edi-framework#415": "Forward port of the 18.0 PRs OCA/edi-framework#404 and OCA/edi-framework#414 (cancelled state, deduplicate cleanup), already on 18.0. Nothing to port."
+  }
+}

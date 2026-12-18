@@ -407,6 +407,8 @@ class EDIBackend(models.Model):
             ("backend_id", "=", self.id),
             ("type_id.exchange_file_auto_generate", "=", True),
             ("type_id.direction", "=", "output"),
+            ("type_id.generate_model_id", "!=", False),
+            ("type_id.send_model_id", "!=", False),
             ("edi_exchange_state", "=", "new"),
             ("exchange_file", "=", False),
         ]
@@ -434,6 +436,7 @@ class EDIBackend(models.Model):
             states += ("output_sent",)
         domain = [
             ("type_id.direction", "=", "output"),
+            ("type_id.send_model_id", "!=", False),
             ("backend_id", "=", self.id),
             ("edi_exchange_state", "in", states),
         ]
@@ -442,6 +445,14 @@ class EDIBackend(models.Model):
         return domain
 
     def _exchange_output_check_state(self, exchange_record):
+        """Check the state of a sent exchange, and log the check on it."""
+        check_result = self._exchange_check(exchange_record)
+        if exchange_record.type_id.log_state_check:
+            exchange_record._log_state_check(check_result.message)
+        return check_result.output
+
+    @EDIExchangeActionResult.wrap_result
+    def _exchange_check(self, exchange_record):
         exchange_function = self._get_exec_handler(exchange_record, "check")
         ctx = self._get_record_env_ctx(exchange_record, "check")
         return exchange_function(exchange_record.with_context(**ctx))
@@ -634,7 +645,9 @@ class EDIBackend(models.Model):
             len(pending_records),
         )
         for rec in pending_records:
-            rec.action_exchange_receive()
+            # Chained, so a record does not have to wait for the next run of
+            # this cron to be processed once it has been received.
+            rec.action_exchange_receive_process_chained()
 
         pending_process_records = self.exchange_record_model.search(
             self._input_pending_process_records_domain(record_ids=record_ids)
@@ -650,6 +663,7 @@ class EDIBackend(models.Model):
         domain = [
             ("backend_id", "=", self.id),
             ("type_id.direction", "=", "input"),
+            ("type_id.receive_model_id", "!=", False),
             ("edi_exchange_state", "=", "input_pending"),
             ("exchange_file", "=", False),
         ]
@@ -662,6 +676,7 @@ class EDIBackend(models.Model):
         domain = [
             ("backend_id", "=", self.id),
             ("type_id.direction", "=", "input"),
+            ("type_id.process_model_id", "!=", False),
             ("edi_exchange_state", "in", states),
         ]
         if record_ids:
