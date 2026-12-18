@@ -1,4 +1,4 @@
-Glue between `edi_exchange_deduplicate_oca` and `edi_payload_tracking_oca`.
+Glue between `edi_exchange_deduplicate_oca` and `edi_exchange_tracking_oca`.
 
 It adds the *Deduplicate unchanged payloads* option to output exchange types:
 an exchange whose payload holds nothing new compared with the payload already
