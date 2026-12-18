@@ -27,6 +27,9 @@ class TestSaleOrderSplitStrategy(BaseCommon, OrderMixin):
                 "backend_type_id": backend_type.id,
                 "direction": "input",
                 "exchange_file_ext": "xml",
+                "process_model_id": cls.env.ref(
+                    "edi_core_oca.model_edi_oca_handler_noop"
+                ).id,
             }
         )
         cls.exc_record_in = cls.backend.create_record(
