@@ -307,3 +307,13 @@ class EDIRecordTestCase(EDIBackendCommonTestCase):
         new_message = self.partner.message_ids - messages
         self.assertEqual(len(new_message), 1)
         self.assertIn("Unknown level note", new_message.body)
+
+    def test_notify_ack_received_error_is_posted_when_errors_only(self):
+        """The note of an ACK received with errors is an error: it is posted."""
+        record = self.backend.create_record(
+            "test_csv_output", {"model": self.partner._name, "res_id": self.partner.id}
+        )
+        record.type_id.notify_related_record_policy = "level_error"
+        messages = self.partner.message_ids
+        record._notify_ack_received_error()
+        self.assertEqual(len(self.partner.message_ids - messages), 1)

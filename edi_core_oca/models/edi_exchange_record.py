@@ -643,6 +643,7 @@ class EDIExchangeRecord(models.Model):
     def _notify_ack_received_error(self):
         self._notify_related_record(
             self._exchange_status_message("ack_received_error"),
+            level="error",
         )
         self._trigger_edi_event("done", suffix="ack_received_error")
 
