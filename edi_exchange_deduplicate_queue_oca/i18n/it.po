@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-12-12 12:46+0000\n"
+"PO-Revision-Date: 2026-12-21 12:47+0000\n"
 "Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: none\n"
 "Language: it\n"
@@ -30,7 +30,7 @@ msgstr "Record di scambio EDI"
 #. odoo-python
 #: code:addons/edi_exchange_deduplicate_queue_oca/models/edi_exchange_record.py:0
 msgid "Exchange record is cancelled."
-msgstr ""
+msgstr "La registrazione dello scambio è annullata."
 
 #. module: edi_exchange_deduplicate_queue_oca
 #: model:ir.model.fields,field_description:edi_exchange_deduplicate_queue_oca.field_edi_exchange_record__id
