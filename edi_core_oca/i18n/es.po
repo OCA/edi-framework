@@ -1780,9 +1780,3 @@ msgstr ""
 #: model:ir.model.fields.selection,name:edi_core_oca.selection__edi_exchange_record__edi_exchange_state__output_error_on_send
 msgid "error on send"
 msgstr ""
-
-#. module: edi_core_oca
-#. odoo-python
-#: code:addons/edi_core_oca/models/edi_configuration.py:0
-msgid "id"
-msgstr ""

@@ -1902,11 +1902,8 @@ msgstr ""
 msgid "error on send"
 msgstr "errore nell'invio"
 
-#. module: edi_core_oca
-#. odoo-python
-#: code:addons/edi_core_oca/models/edi_configuration.py:0
-msgid "id"
-msgstr "id"
+#~ msgid "id"
+#~ msgstr "id"
 
 #~ msgid "Archive Old EDI Exchange Records"
 #~ msgstr "Archivia i vecchi record EDI"
