@@ -137,9 +137,3 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:edi_webservice_core_oca.edi_backend_view_form
 msgid "endpoints configured"
 msgstr ""
-
-#. module: edi_webservice_core_oca
-#. odoo-python
-#: code:addons/edi_webservice_core_oca/models/webservice_endpoint.py:0
-msgid "webservice_endpoint_id"
-msgstr ""
