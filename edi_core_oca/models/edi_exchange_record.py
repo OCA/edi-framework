@@ -575,9 +575,33 @@ class EDIExchangeRecord(models.Model):
         )
 
     def _notify_related_record(self, message, level="info"):
-        """Post notification on the original records."""
-        for rec in self.related_record_ids:
-            rec._notify_related_record(message, level)
+        """Post notification on the original records.
+
+        Skipped when the notification policy of the exchange type excludes it.
+        """
+        for exchange in self:
+            if exchange._must_notify_related_record(level):
+                for rec in exchange.related_record_ids:
+                    rec._notify_related_record(message, level)
+
+    def _must_notify_related_record(self, level):
+        """Whether a note of `level` is posted on the related records.
+
+        Depends on the notification policy of the exchange type: "always",
+        "never", or "level_<level>" to post the notes of that level and above.
+        A note of an unknown level, or under an unknown policy, is posted.
+        """
+        self.ensure_one()
+        policy = self.type_id.notify_related_record_policy
+        if policy in ("always", "never"):
+            return policy == "always"
+        levels = ["info", "warning", "error"]
+        threshold = policy.removeprefix("level_")
+        if level not in levels or threshold not in levels:
+            # Unknown level or policy (e.g. added by another module): post the
+            # note rather than crash or lose it.
+            return True
+        return levels.index(level) >= levels.index(threshold)
 
     def _trigger_edi_event(self, name, suffix=None, target=None, **kw):
         """Trigger a component event linked to this backend and edi exchange."""
@@ -620,6 +644,7 @@ class EDIExchangeRecord(models.Model):
     def _notify_ack_received_error(self):
         self._notify_related_record(
             self._exchange_status_message("ack_received_error"),
+            level="error",
         )
         self._trigger_edi_event("done", suffix="ack_received_error")
 
