@@ -1,1 +1,2 @@
 responses
+odoo-addon-edi_tabular_input_oca @ git+https://github.com/OCA/edi-framework@refs/pull/428/head#subdirectory=edi_tabular_input_oca
