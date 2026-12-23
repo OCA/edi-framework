@@ -4,11 +4,8 @@
 
 {
     "name": "EDI WebService Component",
-    "summary": """
-        Component-based webservice send for EDI Exchange records -
-        legacy integration style, superseded by edi_webservice_core_oca's
-        handler""",
-    "version": "19.0.1.0.0",
+    "summary": "Legacy component-based webservice send for EDI Exchange records",
+    "version": "20.0.1.0.0",
     "license": "AGPL-3",
     "development_status": "Beta",
     "author": "Dixmit, Camptocamp, Odoo Community Association (OCA)",

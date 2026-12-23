@@ -4,8 +4,9 @@ under `components: send: usage: webservice.send`), for setups that still
 rely on it - including any custom `_inherit` of this component.
 
 It used to be part of `edi_webservice_oca` itself; it now lives here so
-that installing `edi_webservice_oca` no longer requires `component`
-unless you actually need this integration style.
+that `component` is only required if you actually need this integration
+style. In Odoo 20.0 the deprecated `edi_webservice_oca` umbrella is not
+provided any more.
 
 This module itself is not deprecated: it's the supported way to get
 `component`-based integration on demand. The integration *style* is the

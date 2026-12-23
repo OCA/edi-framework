@@ -26,7 +26,7 @@ class TestEDIWebserviceBase(EDIBackendCommonComponentTestCase):
         super()._setup_records()
         cls.ws_backend = _setup_webservice_backend(cls.env)
         cls.backend.webservice_backend_id = cls.ws_backend
-        cls.filedata = base64.b64encode(b"This is a simple file")
+        cls.filedata = base64.b64encode(b"This is a simple file").decode()
         cls.record = cls.backend.create_record(
             "test_csv_output",
             {
