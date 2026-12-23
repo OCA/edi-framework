@@ -1,0 +1,2 @@
+odoo-addon-base_edi @ git+https://github.com/ForgeFlow/edi@20.0-mig-base_edi#subdirectory=base_edi
+odoo-addon-edi_core_oca @ git+https://github.com/OCA/edi-framework.git@refs/pull/377/head#subdirectory=edi_core_oca
