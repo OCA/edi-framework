@@ -3,7 +3,7 @@
     <record id="uom_uom_form_view_inherit" model="ir.ui.view">
         <field name="name">uom.uom.form.view - edi_product_oca</field>
         <field name="model">uom.uom</field>
-        <field name="inherit_id" ref="product.uom_uom_form_view_inherit" />
+        <field name="inherit_id" ref="product.uom_uom_view_form" />
         <field name="arch" type="xml">
             <group name="uom_details" position="inside">
                 <field name="edi_disable_auto" />
@@ -12,7 +12,7 @@
                 <button
                     type="object"
                     class="oe_stat_button"
-                    icon="fa-retweet"
+                    icon="sync_alt"
                     invisible="exchange_record_count == 0"
                     name="action_view_edi_records"
                 >

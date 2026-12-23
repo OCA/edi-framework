@@ -3,10 +3,8 @@
 
 {
     "name": "EDI Product",
-    "summary": """
-       EDI framework configuration and base logic
-       for products and units of measure""",
-    "version": "19.0.1.0.0",
+    "summary": "EDI configuration and base logic for products and units of measure",
+    "version": "20.0.1.0.0",
     "license": "AGPL-3",
     "author": "ForgeFlow, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/edi-framework",
