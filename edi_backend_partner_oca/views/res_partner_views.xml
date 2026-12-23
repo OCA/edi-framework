@@ -12,8 +12,8 @@
                     class="oe_stat_button"
                     type="object"
                     name="action_edi_backend"
-                    attrs="{'invisible': [('edi_backend_count', '=', 0)]}"
-                    icon="fa-retweet"
+                    invisible="edi_backend_count == 0"
+                    icon="sync_alt"
                     groups="base_edi.group_edi_manager"
                 >
                     <field

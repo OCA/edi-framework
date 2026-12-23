@@ -1,7 +1,7 @@
 # Copyright 2021 ForgeFlow S.L. (https://www.forgeflow.com)
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
-from odoo.addons.edi_oca.tests.common import EDIBackendCommonTestCase
+from odoo.addons.edi_core_oca.tests.common import EDIBackendCommonTestCase
 
 
 class EDIBackendPartnerTestCase(EDIBackendCommonTestCase):
