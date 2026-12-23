@@ -34,7 +34,7 @@ class EDIExchangeType(models.Model):
         registry = self.env.registry
         handler_cls = registry["edi.webservice.send"]
         for rec in self:
-            model_name = rec.send_model_id.model
+            model_name = rec.send_model_id.sudo().model
             rec.webservice_send_enabled = bool(
                 model_name
                 and model_name in registry

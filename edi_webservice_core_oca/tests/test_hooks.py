@@ -45,9 +45,11 @@ class TestMigrationHelpers(TestEDIWebserviceCoreBase):
         self.assertEqual(
             logs.output,
             [
-                f"WARNING:{HOOKS_LOGGER}:webservice.endpoint({endpoint.id}): "
-                "url_param 'other' is not a placeholder in the backend URL, "
-                "kept in YAML for manual review."
+                (
+                    f"WARNING:{HOOKS_LOGGER}:webservice.endpoint({endpoint.id}): "
+                    "url_param 'other' is not a placeholder in the backend URL, "
+                    "kept in YAML for manual review."
+                )
             ],
         )
 

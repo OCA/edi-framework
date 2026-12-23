@@ -9,7 +9,7 @@ class TestEDIWebserviceCoreBase(EDIBackendCommonTestCase):
     @classmethod
     def _setup_records(cls):  # pylint:disable=missing-return
         super()._setup_records()
-        cls.filedata = base64.b64encode(b"This is a simple file")
+        cls.filedata = base64.b64encode(b"This is a simple file").decode()
         vals = {
             "model": cls.partner._name,
             "res_id": cls.partner.id,

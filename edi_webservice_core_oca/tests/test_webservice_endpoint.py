@@ -1,6 +1,8 @@
 # Copyright 2026 Camptocamp SA
 # @author Simone Orsi <simahawk@gmail.com>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+from odoo.tests.common import new_test_user
+
 from .common import TestEDIWebserviceCoreBase
 
 
@@ -18,3 +20,14 @@ class TestWebserviceEndpoint(TestEDIWebserviceCoreBase):
         self.assertEqual(
             action["domain"], [("webservice_endpoint_id", "=", self.endpoint.id)]
         )
+
+    def test_edi_manager_configuration(self):
+        """An EDI manager can configure webservices and exchange types."""
+        user = new_test_user(
+            self.env, login="edi_ws_manager", groups="base_edi.group_edi_manager"
+        )
+        self.env.invalidate_all()
+        exchange_type = self.record.type_id.with_user(user)
+        self.assertTrue(exchange_type.webservice_send_enabled)
+        self.ws_backend.with_user(user).name = "Renamed"
+        self.assertEqual(self.ws_backend.name, "Renamed")

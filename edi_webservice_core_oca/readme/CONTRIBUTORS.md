@@ -1,2 +1,3 @@
 - Simone Orsi \<<simone.orsi@camptocamp.com>\>
 - Enric Tobella \<<etobella@creublanca.es>\>
+- Jasmin Solanki \<<jasmin.solanki@forgeflow.com>\>
