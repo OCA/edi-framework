@@ -1,0 +1,7 @@
+responses
+odoo-addon-base_edi @ git+https://github.com/OCA/edi@refs/pull/1434/head#subdirectory=base_edi
+odoo-addon-component_event @ git+https://github.com/OCA/connector@refs/pull/541/head#subdirectory=component_event
+odoo-addon-edi_component_oca @ git+https://github.com/OCA/edi-framework@refs/pull/376/head#subdirectory=edi_component_oca
+odoo-addon-edi_core_oca @ git+https://github.com/OCA/edi-framework@refs/pull/377/head#subdirectory=edi_core_oca
+odoo-addon-edi_webservice_core_oca @ git+https://github.com/OCA/edi-framework@refs/pull/430/head#subdirectory=edi_webservice_core_oca
+odoo-addon-webservice_core @ git+https://github.com/OCA/web-api@refs/pull/219/head#subdirectory=webservice_core
