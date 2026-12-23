@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="edi_exchange_record_view_tree" model="ir.ui.view">
+        <field name="name">edi.exchange.record.list.tabular</field>
+        <field name="model">edi.exchange.record</field>
+        <field name="inherit_id" ref="edi_core_oca.edi_exchange_record_view_tree" />
+        <field name="arch" type="xml">
+            <field name="edi_exchange_state" position="after">
+                <field name="split_key" optional="show" />
+                <field name="split_state" optional="show" />
+            </field>
+        </field>
+    </record>
+    <record id="edi_exchange_record_view_form" model="ir.ui.view">
+        <field name="name">edi.exchange.record.form.tabular</field>
+        <field name="model">edi.exchange.record</field>
+        <field name="inherit_id" ref="edi_core_oca.edi_exchange_record_view_form" />
+        <field name="arch" type="xml">
+            <header position="inside">
+                <button
+                    name="action_exchange_process_uploaded"
+                    type="object"
+                    string="Process Uploaded File"
+                    invisible="direction != 'input' or edi_exchange_state != 'new' or not exchange_file"
+                />
+            </header>
+            <xpath
+                expr="//field[@name='related_exchange_ids']/list/field[@name='identifier']"
+                position="after"
+            >
+                <field name="split_key" optional="show" />
+                <field name="exchange_error" optional="show" />
+            </xpath>
+            <!-- Given at creation: required here, a new record cannot be saved. -->
+            <field name="identifier" position="attributes">
+                <attribute name="required">0</attribute>
+            </field>
+            <group name="status" position="inside">
+                <field name="split_key" invisible="not split_key" />
+                <field name="split_state" invisible="not split_state" />
+            </group>
+        </field>
+    </record>
+    <record id="edi_exchange_record_view_search" model="ir.ui.view">
+        <field name="name">edi.exchange.record.search.tabular</field>
+        <field name="model">edi.exchange.record</field>
+        <field name="inherit_id" ref="edi_core_oca.edi_exchange_record_view_search" />
+        <field name="arch" type="xml">
+            <field name="parent_id" position="after">
+                <field name="split_key" />
+            </field>
+        </field>
+    </record>
+</odoo>

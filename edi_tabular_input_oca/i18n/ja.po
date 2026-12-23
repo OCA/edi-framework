@@ -1,0 +1,304 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* edi_tabular_input_oca
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 05:45+0000\n"
+"PO-Revision-Date: 2026-12-21 05:45+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: edi_tabular_input_oca
+#. odoo-python
+#: code:addons/edi_tabular_input_oca/models/edi_exchange_type.py:0
+msgid ""
+"%(type)s has no header row, so its columns are required, and are read by "
+"position."
+msgstr "%(type)s にはヘッダ行がないため、列の定義が必須です。列は位置で読み取られます。"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields,help:edi_tabular_input_oca.field_edi_exchange_type_column__required
+msgid "A row without a value here rejects its document."
+msgstr "この列に値のない行があると、その伝票は却下されます。"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields,help:edi_tabular_input_oca.field_edi_exchange_type_column__value_type
+msgid ""
+"A value that is not of this type rejects its document. A date is written "
+"year first, as 2026-01-05 or 2026/1/5, and a time follows it as 9:30 or "
+"09:30:15. A date and time is handed over as the file gives it, with no time "
+"zone applied."
+msgstr "この型でない値があると、その伝票は却下されます。日付は 2026-01-05 や 2026/1/5 のように年から書き、時刻は 9:30 や 09:30:15 のように続けます。日時はファイルの値のまま渡され、タイムゾーンは適用されません。"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields.selection,name:edi_tabular_input_oca.selection__edi_exchange_record__split_state__done
+msgid "All Processed"
+msgstr "すべて処理済"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields.selection,name:edi_tabular_input_oca.selection__edi_exchange_record__split_state__error
+msgid "All in Error"
+msgstr "すべてエラー"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields,field_description:edi_tabular_input_oca.field_edi_exchange_type__tabular_column_ids
+msgid "Columns"
+msgstr "列"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields,field_description:edi_tabular_input_oca.field_edi_exchange_type_column__create_uid
+msgid "Created by"
+msgstr "作成者"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields,field_description:edi_tabular_input_oca.field_edi_exchange_type_column__create_date
+msgid "Created on"
+msgstr "作成日"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields.selection,name:edi_tabular_input_oca.selection__edi_exchange_type_column__value_type__date
+msgid "Date"
+msgstr "日付"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields.selection,name:edi_tabular_input_oca.selection__edi_exchange_type_column__value_type__datetime
+msgid "Date and Time"
+msgstr "日時"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields.selection,name:edi_tabular_input_oca.selection__edi_exchange_type_column__value_type__float
+msgid "Decimal"
+msgstr "小数"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields,field_description:edi_tabular_input_oca.field_edi_exchange_record__display_name
+#: model:ir.model.fields,field_description:edi_tabular_input_oca.field_edi_exchange_type__display_name
+#: model:ir.model.fields,field_description:edi_tabular_input_oca.field_edi_exchange_type_column__display_name
+#: model:ir.model.fields,field_description:edi_tabular_input_oca.field_edi_oca_handler_tabular__display_name
+msgid "Display Name"
+msgstr "表示名"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields,field_description:edi_tabular_input_oca.field_edi_exchange_record__split_key
+msgid "Document Key"
+msgstr "伝票キー"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields,field_description:edi_tabular_input_oca.field_edi_exchange_type__tabular_split_column
+msgid "Document Column"
+msgstr "伝票列"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields,field_description:edi_tabular_input_oca.field_edi_exchange_record__split_state
+msgid "Document Status"
+msgstr "伝票の処理状況"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model,name:edi_tabular_input_oca.model_edi_exchange_type
+msgid "EDI Exchange Type"
+msgstr "EDI取引タイプ"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model,name:edi_tabular_input_oca.model_edi_exchange_type_column
+msgid "EDI Exchange Type Column"
+msgstr "EDI取引タイプの列"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model,name:edi_tabular_input_oca.model_edi_oca_handler_tabular
+msgid "EDI OCA Handler Tabular Input"
+msgstr "EDI OCAハンドラ（表形式入力）"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model,name:edi_tabular_input_oca.model_edi_exchange_record
+msgid "EDI exchange Record"
+msgstr "EDI取引レコード"
+
+#. module: edi_tabular_input_oca
+#: model:ir.actions.server,name:edi_tabular_input_oca.cron_split_conclude_ir_actions_server
+msgid "EDI: conclude split input files"
+msgstr "EDI：分割した入力ファイルの完了処理"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields,field_description:edi_tabular_input_oca.field_edi_exchange_type_column__type_id
+msgid "Exchange Type"
+msgstr "取引タイプ"
+
+#. module: edi_tabular_input_oca
+#. odoo-python
+#: code:addons/edi_tabular_input_oca/models/edi_exchange_type.py:0
+msgid "Give a header to every column of %(type)s, or to none."
+msgstr "%(type)s の列には、すべてにヘッダを設定するか、いずれにも設定しないでください。"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields,field_description:edi_tabular_input_oca.field_edi_exchange_type_column__header
+msgid "Header"
+msgstr "ヘッダ"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields,field_description:edi_tabular_input_oca.field_edi_exchange_type__tabular_has_header
+msgid "Header Row"
+msgstr "ヘッダ行"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields,field_description:edi_tabular_input_oca.field_edi_exchange_record__id
+#: model:ir.model.fields,field_description:edi_tabular_input_oca.field_edi_exchange_type__id
+#: model:ir.model.fields,field_description:edi_tabular_input_oca.field_edi_exchange_type_column__id
+#: model:ir.model.fields,field_description:edi_tabular_input_oca.field_edi_oca_handler_tabular__id
+msgid "ID"
+msgstr "ID"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields.selection,name:edi_tabular_input_oca.selection__edi_exchange_record__split_state__pending
+msgid "In Progress"
+msgstr "処理中"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields.selection,name:edi_tabular_input_oca.selection__edi_exchange_type_column__value_type__integer
+msgid "Integer"
+msgstr "整数"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields,field_description:edi_tabular_input_oca.field_edi_exchange_type_column__write_uid
+msgid "Last Updated by"
+msgstr "最終更新者"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields,field_description:edi_tabular_input_oca.field_edi_exchange_type_column__write_date
+msgid "Last Updated on"
+msgstr "最終更新日"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields,field_description:edi_tabular_input_oca.field_edi_exchange_type_column__name
+msgid "Name"
+msgstr "名称"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields,help:edi_tabular_input_oca.field_edi_exchange_type__tabular_split_column
+msgid ""
+"Name of the column, not its header, whose value tells which rows make one "
+"document: rows sharing it are processed all or not at all, as one exchange. "
+"Leave empty to process every row on its own."
+msgstr "どの行が1つの伝票になるかを示す列の名称（ヘッダではありません）。同じ値を持つ行は1つの取引として、すべて処理されるか、すべて処理されないかのいずれかになります。空欄の場合は1行ずつ処理されます。"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields,help:edi_tabular_input_oca.field_edi_exchange_type_column__name
+msgid "Name the handler reads the value of the column by."
+msgstr "ハンドラが列の値を読み取るときの名称。"
+
+#. module: edi_tabular_input_oca
+#: model_terms:ir.ui.view,arch_db:edi_tabular_input_oca.edi_exchange_record_view_form
+msgid "Process Uploaded File"
+msgstr "アップロードしたファイルを処理"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields,field_description:edi_tabular_input_oca.field_edi_exchange_type_column__required
+msgid "Required"
+msgstr "必須"
+
+#. module: edi_tabular_input_oca
+#. odoo-python
+#: code:addons/edi_tabular_input_oca/models/edi_oca_handler_tabular.py:0
+msgid "Row %(row)s, %(column)s: %(value)s is not accepted (%(kind)s)."
+msgstr "%(row)s 行目 %(column)s：%(value)s は受け付けられません（%(kind)s）。"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields,field_description:edi_tabular_input_oca.field_edi_exchange_type_column__sequence
+msgid "Sequence"
+msgstr "順序"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields,help:edi_tabular_input_oca.field_edi_exchange_record__split_concluded
+msgid ""
+"Set once every document of this file is processed, in error or cancelled."
+msgstr "このファイルのすべての伝票が処理済、エラーまたは取消済になると設定されます。"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields.selection,name:edi_tabular_input_oca.selection__edi_exchange_record__split_state__partial
+msgid "Some in Error"
+msgstr "一部エラー"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields,field_description:edi_tabular_input_oca.field_edi_exchange_record__split_concluded
+msgid "Split Concluded"
+msgstr "分割完了"
+
+#. module: edi_tabular_input_oca
+#. odoo-python
+#: code:addons/edi_tabular_input_oca/models/edi_oca_handler_tabular.py:0
+msgid "Split into %(count)s documents."
+msgstr "%(count)s 件の伝票に分割しました。"
+
+#. module: edi_tabular_input_oca
+#: model_terms:ir.ui.view,arch_db:edi_tabular_input_oca.edi_exchange_type_view_form
+msgid "Tabular Input"
+msgstr "表形式入力"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields.selection,name:edi_tabular_input_oca.selection__edi_exchange_type_column__value_type__char
+msgid "Text"
+msgstr "テキスト"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields,help:edi_tabular_input_oca.field_edi_exchange_type_column__header
+msgid ""
+"Text of the header row that marks the column, for a file read by its header."
+" Leave empty on every column to read the file by position."
+msgstr "ヘッダで読み取るファイルで、この列を示すヘッダ行の文字列。位置で読み取る場合は、すべての列で空欄にしてください。"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields,help:edi_tabular_input_oca.field_edi_exchange_type__tabular_column_ids
+msgid ""
+"The columns of a file, in the order they appear in it. Leave empty to take "
+"every column as text under the name its header gives."
+msgstr "ファイルの列（ファイル内の並び順）。空欄の場合、すべての列をヘッダの名称でテキストとして取り込みます。"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields,help:edi_tabular_input_oca.field_edi_exchange_record__split_key
+msgid "What names, in the parent file, the document this exchange carries."
+msgstr "この取引が持つ伝票を、親ファイル内で識別する値。"
+
+#. module: edi_tabular_input_oca
+#. odoo-python
+#: code:addons/edi_tabular_input_oca/models/edi_oca_handler_tabular.py:0
+msgid "The file has no column %(column)s."
+msgstr "ファイルに列 %(column)s がありません。"
+
+#. module: edi_tabular_input_oca
+#. odoo-python
+#: code:addons/edi_tabular_input_oca/models/edi_oca_handler_tabular.py:0
+msgid "The file has rows of more than its %(count)s columns."
+msgstr "ファイルに %(count)s 列を超える行があります。"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields,field_description:edi_tabular_input_oca.field_edi_exchange_type_column__value_type
+msgid "Type"
+msgstr "型"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields,help:edi_tabular_input_oca.field_edi_exchange_record__split_state
+msgid "What became of the documents this file was split into."
+msgstr "このファイルから分割された伝票の処理結果。"
+
+#. module: edi_tabular_input_oca
+#: model:ir.model.fields,help:edi_tabular_input_oca.field_edi_exchange_type__tabular_has_header
+msgid "Whether the first row of a file that is not empty holds the column names."
+msgstr "ファイルの空でない最初の行が列名かどうか。"
+
+#. module: edi_tabular_input_oca
+#. odoo-python
+#: code:addons/edi_tabular_input_oca/models/edi_oca_handler_tabular.py:0
+msgid "no value"
+msgstr "値なし"
+
+#. module: edi_tabular_input_oca
+#. odoo-python
+#: code:addons/edi_tabular_input_oca/models/edi_oca_handler_tabular.py:0
+msgid "%(kind)s: %(error)s"
+msgstr "%(kind)s：%(error)s"
