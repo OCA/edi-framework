@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_edi_exchange_type_column_manager,edi.exchange.type.column manager,model_edi_exchange_type_column,base_edi.group_edi_manager,1,1,1,1
+access_edi_exchange_type_column_user,edi.exchange.type.column user,model_edi_exchange_type_column,base.group_user,1,0,0,0
