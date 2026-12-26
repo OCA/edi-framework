@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-12-02 12:46+0000\n"
+"PO-Revision-Date: 2026-12-26 16:21+0000\n"
 "Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: none\n"
 "Language: it\n"
@@ -39,7 +39,7 @@ msgstr "Duplica alla spedizione"
 #. module: edi_exchange_deduplicate_oca
 #: model:ir.model.fields,field_description:edi_exchange_deduplicate_oca.field_edi_exchange_record__deduplicated
 msgid "Deduplicated"
-msgstr ""
+msgstr "Duplicato"
 
 #. module: edi_exchange_deduplicate_oca
 #: model:ir.model.fields,field_description:edi_exchange_deduplicate_oca.field_edi_exchange_type__delete_obsolete_records
@@ -52,6 +52,8 @@ msgid ""
 "Delete records cancelled by the deduplication mechanism (manually cancelled "
 "records are never deleted)."
 msgstr ""
+"Elimina i record annullati dal meccanismo di deduplicazione (i record "
+"annullati manualmente non vengono mai eliminati)."
 
 #. module: edi_exchange_deduplicate_oca
 #: model:ir.model.fields,help:edi_exchange_deduplicate_oca.field_edi_exchange_type__deduplicate_on_send
@@ -111,6 +113,9 @@ msgid ""
 "because a fresher one exists. Only these records are subject to the "
 "automatic cleanup."
 msgstr ""
+"Indicatore tecnico: il record è stato annullato dal meccanismo di "
+"deduplicazione poiché ne esiste uno più recente. Solo questi record sono "
+"soggetti alla rimozione automatica."
 
 #. module: edi_exchange_deduplicate_oca
 #: model:ir.model.fields,help:edi_exchange_deduplicate_oca.field_edi_exchange_type__deduplicate_on_exchange
