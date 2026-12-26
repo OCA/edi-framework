@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-11-08 22:46+0000\n"
+"PO-Revision-Date: 2026-12-26 16:21+0000\n"
 "Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: none\n"
 "Language: it\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields,field_description:edi_exchange_record_file_manager.field_edi_exchange_record_file_manager__ace_mode
@@ -69,12 +69,12 @@ msgstr ""
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields,field_description:edi_exchange_record_file_manager.field_edi_exchange_record_file_manager__create_new_version
 msgid "Create New Version"
-msgstr ""
+msgstr "Crea nuova versione"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields,field_description:edi_exchange_record_file_manager.field_edi_exchange_record_file_manager__create_new_version_info_msg
 msgid "Create New Version Info Msg"
-msgstr ""
+msgstr "Messaggio informazione crea nuova versione"
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields,field_description:edi_exchange_record_file_manager.field_edi_exchange_record_file_manager__create_uid
@@ -170,6 +170,9 @@ msgid ""
 "If field '%(field_descr)s' is flagged, a new Exchange Record will be created "
 "with the provided file content, and the current one will be cancelled."
 msgstr ""
+"Se il campo '%(field_descr)s' è contrassegnato, verrà creato un nuovo record "
+"di scambio con il contenuto del file fornito, mentre quello attuale verrà "
+"annullato."
 
 #. module: edi_exchange_record_file_manager
 #: model:ir.model.fields.selection,name:edi_exchange_record_file_manager.selection__edi_exchange_record_file_manager__ace_mode__javascript
