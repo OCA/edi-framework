@@ -21,12 +21,12 @@ class TestDeduplicateUnchangedPayload(EDIBackendCommonTestCase):
     def setUpClass(cls):
         super().setUpClass()
         cls._setup_fake_models()
-        cls.payload_model = cls.env["edi.payload.output"]
         cls.consumer_model = cls.env["edi.dedup.payload.consumer.test"]
         cls.record = cls.consumer_model.create({"name": "Rec"})
         cls.exchange_type_out.write(
             {
                 "deduplicate_unchanged_payload": True,
+                "track_payload": True,
                 "exchange_filename_pattern": "{record.name}-{type.code}-{dt}",
                 "exchange_file_ext": "json",
             }
@@ -69,7 +69,9 @@ class TestDeduplicateUnchangedPayload(EDIBackendCommonTestCase):
 
     def test_changed_payload_is_sent(self):
         """A payload with a key holding a new value is sent."""
-        self.record.edi_payload_set_output({"name": "Rec", "qty": 1})
+        self.record.edi_payload_set_output(
+            {"name": "Rec", "qty": 1}, self.exchange_type_out
+        )
         exchange = self._pending_exchange({"qty": 2})
         self.assertTrue(self.backend._output_check_send(exchange))
         self.backend.exchange_send(exchange)
@@ -77,13 +79,15 @@ class TestDeduplicateUnchangedPayload(EDIBackendCommonTestCase):
 
     def test_new_key_is_sent(self):
         """A payload with a key not stored yet is sent."""
-        self.record.edi_payload_set_output({"name": "Rec"})
+        self.record.edi_payload_set_output({"name": "Rec"}, self.exchange_type_out)
         exchange = self._pending_exchange({"name": "Rec", "qty": 1})
         self.assertTrue(self.backend._output_check_send(exchange))
 
     def test_unchanged_payload_is_obsolete(self):
         """A payload already exported is not sent and becomes obsolete."""
-        self.record.edi_payload_set_output({"name": "Rec", "qty": 1})
+        self.record.edi_payload_set_output(
+            {"name": "Rec", "qty": 1}, self.exchange_type_out
+        )
         exchange = self._pending_exchange({"qty": 1})
         self.assertFalse(self.backend._output_check_send(exchange))
         result = self.backend.exchange_send(exchange)
@@ -103,14 +107,14 @@ class TestDeduplicateUnchangedPayload(EDIBackendCommonTestCase):
     def test_flag_off_sends_unchanged(self):
         """Without the flag, an unchanged payload is sent as usual."""
         self.exchange_type_out.deduplicate_unchanged_payload = False
-        self.record.edi_payload_set_output({"qty": 1})
+        self.record.edi_payload_set_output({"qty": 1}, self.exchange_type_out)
         exchange = self._pending_exchange({"qty": 1})
         self.backend.exchange_send(exchange)
         self.assertEqual(exchange.edi_exchange_state, "output_sent")
 
     def test_already_sent_is_left_alone(self):
         """A record not pending is neither sent nor made obsolete."""
-        self.record.edi_payload_set_output({"qty": 1})
+        self.record.edi_payload_set_output({"qty": 1}, self.exchange_type_out)
         exchange = self._pending_exchange({"qty": 1})
         exchange.edi_exchange_state = "output_sent"
         self.backend.exchange_send(exchange)
@@ -120,7 +124,9 @@ class TestDeduplicateUnchangedPayload(EDIBackendCommonTestCase):
         """Once stored, the same payload is skipped on the next export."""
         first = self._pending_exchange({"name": "Rec", "qty": 1})
         self.backend.exchange_send(first)
-        self.record.edi_payload_set_output({"name": "Rec", "qty": 1})
+        self.record.edi_payload_set_output(
+            {"name": "Rec", "qty": 1}, self.exchange_type_out
+        )
         second = self._pending_exchange({"qty": 1})
         self.backend.exchange_send(second)
         self.assertEqual(second.edi_exchange_state, "cancelled")
@@ -139,11 +145,11 @@ class TestDeduplicateUnchangedPayload(EDIBackendCommonTestCase):
 
     def test_model_comparison_is_used(self):
         """The comparison of the record's model decides."""
-        self.record.edi_payload_set_output({"qty": 1})
+        self.record.edi_payload_set_output({"qty": 1}, self.exchange_type_out)
         exchange = self._pending_exchange({"qty": 2})
         with patch.object(
             type(self.consumer_model), "_edi_payload_has_changes", return_value=False
         ) as has_changes:
             self.backend.exchange_send(exchange)
-        has_changes.assert_called_once_with({"qty": 2})
+        has_changes.assert_called_once_with({"qty": 2}, self.exchange_type_out)
         self.assertEqual(exchange.edi_exchange_state, "cancelled")

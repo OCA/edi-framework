@@ -9,7 +9,7 @@ class EDIDeduplicatePayloadConsumerTest(models.Model):
     """Record whose exported payload is tracked, for tests only."""
 
     _name = "edi.dedup.payload.consumer.test"
-    _inherit = ["edi.payload.consumer.mixin"]
+    _inherit = ["edi.exchange.tracking.consumer.mixin"]
     _description = "Model used only for test"
 
     name = fields.Char()

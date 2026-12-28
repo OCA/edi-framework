@@ -12,7 +12,7 @@
     "maintainers": ["simahawk"],
     "depends": [
         "edi_exchange_deduplicate_oca",
-        "edi_payload_tracking_oca",
+        "edi_exchange_tracking_oca",
     ],
     "data": [
         "views/edi_exchange_type_views.xml",

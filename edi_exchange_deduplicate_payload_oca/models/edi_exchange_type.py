@@ -13,5 +13,6 @@ class EDIExchangeType(models.Model):
         help="Do not send a payload holding nothing new compared with the "
         "payload exported for its record: the exchange is marked as obsolete "
         "instead. Only for records whose model tracks its exported payload "
-        "(edi.payload.consumer.mixin). The payload must be a JSON object.",
+        "(edi.exchange.tracking.consumer.mixin), for the exchange types "
+        "tracking the exported payload. The payload must be a JSON object.",
     )

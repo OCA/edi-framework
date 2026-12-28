@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Copyright 2026 Camptocamp SA
+    License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
+-->
+<odoo>
+    <record id="edi_exchange_tracking_view_tree" model="ir.ui.view">
+        <field name="name">edi.exchange.tracking.list</field>
+        <field name="model">edi.exchange.tracking</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="model" />
+                <field name="res_id" />
+                <field name="type_id" />
+                <field name="create_date" string="First exchange" />
+                <field name="write_date" string="Last exchange" />
+                <field name="last_exchange_record_id" />
+            </list>
+        </field>
+    </record>
+    <record id="edi_exchange_tracking_view_form" model="ir.ui.view">
+        <field name="name">edi.exchange.tracking.form</field>
+        <field name="model">edi.exchange.tracking</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <sheet>
+                    <group>
+                        <field name="model" />
+                        <field name="res_id" />
+                        <field name="type_id" />
+                        <field name="create_date" string="First exchange" />
+                        <field name="write_date" string="Last exchange" />
+                        <field name="last_exchange_record_id" />
+                    </group>
+                    <group string="Payload" invisible="not payload">
+                        <field name="payload" nolabel="1" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="edi_exchange_tracking_view_search" model="ir.ui.view">
+        <field name="name">edi.exchange.tracking.search</field>
+        <field name="model">edi.exchange.tracking</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="model" />
+                <field name="res_id" />
+                <field name="type_id" />
+                <group>
+                    <filter
+                        name="groupby_type"
+                        string="Exchange type"
+                        context="{'group_by': 'type_id'}"
+                    />
+                    <filter
+                        name="groupby_model"
+                        string="Model"
+                        context="{'group_by': 'model'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="act_open_edi_exchange_tracking_view" model="ir.actions.act_window">
+        <field name="name">EDI Exchange tracking</field>
+        <field name="res_model">edi.exchange.tracking</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem
+        id="menu_edi_exchange_tracking"
+        parent="edi_core_oca.menu_edi_exchange_record_root"
+        name="Tracking"
+        sequence="400"
+        action="act_open_edi_exchange_tracking_view"
+        groups="base_edi.group_edi_manager"
+    />
+</odoo>
