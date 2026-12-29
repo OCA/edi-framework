@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <!-- Copyright 2022 Camptocamp SA
      License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 <odoo>
     <record
-        model="ir.actions.act_window"
         id="act_open_edi_exchange_record_sale_order_view"
+        model="ir.actions.act_window"
     >
         <field name="name">Sale Order Exchange Records</field>
         <field name="type">ir.actions.act_window</field>

@@ -66,7 +66,7 @@ class OrderMixin:
     @classmethod
     def _create_sale_order(cls, **kw):
         model = cls.env["sale.order"]
-        vals = dict(commitment_date=fields.Date.today())
+        vals = {"commitment_date": fields.Date.today()}
         vals.update(kw)
         # Loose dependency on onchange_helper
         if hasattr(model, "play_onchanges"):
