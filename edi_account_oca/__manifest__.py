@@ -3,9 +3,8 @@
 
 {
     "name": "Edi Account",
-    "summary": """
-        Define EDI Configuration for Account Moves""",
-    "version": "19.0.1.0.1",
+    "summary": "Define EDI Configuration for Account Moves",
+    "version": "20.0.1.0.0",
     "license": "LGPL-3",
     "author": "Dixmit,Odoo Community Association (OCA)",
     "maintainers": ["etobella"],
