@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <!-- Copyright 2022 ForgeFlow S.L. (https://www.forgeflow.com)
      License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl). -->
 <odoo>
@@ -22,8 +22,8 @@
                 <button
                     type="object"
                     class="oe_stat_button"
-                    icon="fa-retweet"
-                    invisible="not exchange_record_count"
+                    icon="repeat"
+                    invisible="exchange_record_count == 0"
                     name="action_view_edi_records"
                 >
                     <div class="o_form_field o_stat_info">
@@ -35,7 +35,7 @@
                 </button>
             </xpath>
             <xpath
-                expr="//field[@name='order_line']/list/field[@name='name']"
+                expr="//field[@name='order_line']/list/column[@name='product_and_description']"
                 position="before"
             >
                 <field name="edi_id" optional="hide" />

@@ -3,9 +3,8 @@
 
 {
     "name": "EDI Purchase",
-    "summary": """
-        Define EDI Configuration for Purchase Orders""",
-    "version": "19.0.1.1.0",
+    "summary": "Define EDI Configuration for Purchase Orders",
+    "version": "20.0.1.0.0",
     "license": "LGPL-3",
     "author": "ForgeFlow, Camptocamp, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/edi-framework",
