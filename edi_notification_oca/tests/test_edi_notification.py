@@ -1,11 +1,9 @@
 # Copyright 2024 Camptocamp SA
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
-
-import base64
-
 from odoo import Command
 from odoo.tests.common import RecordCapturer
+from odoo.tools import BinaryBytes
 
 from odoo.addons.edi_core_oca.tests.common import EDIBackendCommonTestCase
 
@@ -18,7 +16,7 @@ class TestEDINotification(EDIBackendCommonTestCase):
         vals = {
             "model": cls.partner._name,
             "res_id": cls.partner.id,
-            "exchange_file": base64.b64encode(b"1234"),
+            "exchange_file": BinaryBytes(b"1234"),
         }
         cls.record = cls.backend.create_record("test_csv_input", vals)
         cls.group_portal = cls.env.ref("base.group_portal")

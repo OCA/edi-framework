@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo noupdate="1">
     <record id="edi_conf_notify_on_exchange_error" model="edi.configuration">
         <field name="name">Notify Users On Exchange Error</field>

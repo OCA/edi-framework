@@ -3,8 +3,8 @@
 
 {
     "name": "EDI Notification",
-    "summary": """Define notification activities on exchange records.""",
-    "version": "19.0.1.0.0",
+    "summary": "Define notification activities on exchange records.",
+    "version": "20.0.1.0.0",
     "development_status": "Alpha",
     "license": "LGPL-3",
     "website": "https://github.com/OCA/edi-framework",

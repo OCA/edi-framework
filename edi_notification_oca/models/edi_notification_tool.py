@@ -19,11 +19,7 @@ class EDINotificationTool(models.AbstractModel):
         exc_type = exchange_record.type_id
         activity_type = exc_type.notify_on_process_error_activity_type_id
         groups = exc_type.notify_on_process_error_groups_ids
-        group_users_field = "users" if "users" in groups._fields else "user_ids"
-        users = (
-            groups.mapped(group_users_field)
-            | exc_type.notify_on_process_error_users_ids
-        )
+        users = groups.user_ids | exc_type.notify_on_process_error_users_ids
         for user in users:
             exchange_record.activity_schedule(
                 activity_type_id=activity_type.id,
