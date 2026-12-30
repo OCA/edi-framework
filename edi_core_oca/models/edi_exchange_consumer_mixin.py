@@ -166,8 +166,13 @@ class EDIExchangeConsumerMixin(models.AbstractModel):
     def _edi_create_exchange_record(self, exchange_type, backend=None, vals=None):
         backend = exchange_type.backend_id or backend
         assert backend
-        vals = vals or {}
+        vals = dict(vals or {})
         vals.update(self._edi_create_exchange_record_vals(exchange_type))
+        # Link an ack to the exchange it answers, also when created manually
+        if "parent_id" not in vals and self._edi_can_generate_ack(
+            exchange_type, force=True
+        ):
+            vals["parent_id"] = self._edi_get_origin().id
         return backend.create_record(exchange_type.code, vals)
 
     def edi_create_exchange_record(self, exchange_type_id):
@@ -362,7 +367,6 @@ class EDIExchangeConsumerMixin(models.AbstractModel):
         """
         if not self._edi_can_generate_ack(exchange_type, force=force):
             return False, False
-        parent = self._edi_get_origin()
         # Filter acks that are not valued yet.
         exchange_record = self._get_exchange_record(exchange_type).filtered(
             lambda x: not x.exchange_file
@@ -376,13 +380,11 @@ class EDIExchangeConsumerMixin(models.AbstractModel):
             "output_error_on_send",
         )
         if not exchange_record or still_pending:
-            vals = exchange_record._exchange_child_record_values()
-            vals["parent_id"] = parent.id
             # NOTE: to fully automatize this,
             # is recommended to enable `quick_exec` on the type
             # otherwise records will have to wait for the cron to pass by.
             exchange_record = self._edi_create_exchange_record(
-                exchange_type, backend=backend, vals=vals
+                exchange_type, backend=backend
             )
             created = True
         return created, exchange_record
