@@ -225,6 +225,69 @@ result = not record._has_exchange_record(exchange_type, exchange_type.backend_id
             self.assertTrue(form.xpath("//field[@name='edi_has_form_config']"))
             self.assertTrue(form.xpath("//field[@name='edi_config']"))
 
+    def _create_origin_exchange(self):
+        origin = self.backend.create_record(
+            self.exchange_type_in.code,
+            {
+                "model": self.consumer_record._name,
+                "res_id": self.consumer_record.id,
+            },
+        )
+        self.consumer_record._edi_set_origin(origin)
+        return origin
+
+    def _get_out_exchange(self):
+        return self.consumer_record.exchange_record_ids.filtered(
+            lambda rec: rec.type_id == self.exchange_type_out
+        )
+
+    def test_manual_ack_has_parent(self):
+        origin = self._create_origin_exchange()
+        self.exchange_type_in.ack_type_id = self.exchange_type_out
+        # The manual creation ignores the flag, as it does for the other types
+        self.consumer_record.edi_disable_auto = True
+        self.consumer_record.edi_create_exchange_record(self.exchange_type_out.id)
+        ack = self._get_out_exchange()
+        self.assertEqual(ack.parent_id, origin)
+        self.assertEqual(origin.ack_exchange_id, ack)
+
+    def test_automatic_ack_has_parent(self):
+        origin = self._create_origin_exchange()
+        self.exchange_type_in.ack_type_id = self.exchange_type_out
+        get_or_create = self.consumer_record._edi_get_or_create_ack_record
+        created, ack = get_or_create(self.exchange_type_out)
+        self.assertTrue(created)
+        self.assertEqual(ack.parent_id, origin)
+        # A pending ack is replaced by a new one, which answers the same exchange
+        ack.edi_exchange_state = "output_pending"
+        created, new_ack = get_or_create(self.exchange_type_out)
+        self.assertTrue(created)
+        self.assertNotEqual(new_ack, ack)
+        self.assertEqual(new_ack.parent_id, origin)
+
+    def test_ack_parent_not_shared_between_records(self):
+        self._create_origin_exchange()
+        self.exchange_type_in.ack_type_id = self.exchange_type_out
+        vals = {"external_identifier": "TEST"}
+        self.consumer_record._edi_create_exchange_record(
+            self.exchange_type_out, vals=vals
+        )
+        self.assertEqual(vals, {"external_identifier": "TEST"})
+
+    def test_manual_ack_without_origin(self):
+        self.exchange_type_in.ack_type_id = self.exchange_type_out
+        self.consumer_record.edi_create_exchange_record(self.exchange_type_out.id)
+        ack = self._get_out_exchange()
+        self.assertTrue(ack)
+        self.assertFalse(ack.parent_id)
+
+    def test_manual_exchange_not_ack_has_no_parent(self):
+        self._create_origin_exchange()
+        self.consumer_record.edi_create_exchange_record(self.exchange_type_out.id)
+        exchange = self._get_out_exchange()
+        self.assertTrue(exchange)
+        self.assertFalse(exchange.parent_id)
+
     # Don't care about real data processing here
     @mock.patch("odoo.addons.edi_core_oca.models.edi_backend.EDIBackend._validate_data")
     @mock.patch(
