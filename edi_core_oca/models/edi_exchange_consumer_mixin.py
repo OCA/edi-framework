@@ -7,7 +7,7 @@
 
 from lxml import etree
 
-from odoo import api, fields, models
+from odoo import api, exceptions, fields, models
 from odoo.tools import safe_eval
 from odoo.tools.misc import frozendict
 
@@ -95,6 +95,7 @@ class EDIExchangeConsumerMixin(models.AbstractModel):
     @api.model
     def _edi_get_exchange_type_rule_conf(self, rule):
         conf = {
+            "id": rule.id,
             "form": {},
             "type": {
                 "id": rule.type_id.id,
@@ -172,6 +173,18 @@ class EDIExchangeConsumerMixin(models.AbstractModel):
 
     def edi_create_exchange_record(self, exchange_type_id):
         self.ensure_one()
+        # Sent by the form button: the record may have changed since the form was loaded
+        rule_id = self.env.context.get("edi_exchange_type_rule_id")
+        if rule_id:
+            if rule_id not in self._edi_get_exchange_type_config():
+                raise exceptions.UserError(
+                    self.env._(
+                        "This action is not available anymore. "
+                        "Reload the page and try again."
+                    )
+                )
+            # Don't propagate the key to the returned action
+            self = self.with_context(edi_exchange_type_rule_id=False)
         exchange_type = self.env["edi.exchange.type"].browse(exchange_type_id)
         backend = exchange_type.backend_id
         if (
