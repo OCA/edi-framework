@@ -9,6 +9,7 @@ from unittest import mock, skipIf
 
 from lxml import etree
 
+from odoo.exceptions import UserError
 from odoo.orm.model_classes import add_to_registry
 from odoo.tests import Form
 
@@ -145,6 +146,7 @@ result = not record._has_exchange_record(exchange_type, exchange_type.backend_id
 
         def make_config_data(**kw):
             data = {
+                "id": rule.id,
                 "form": {},
                 "type": {
                     "id": self.exchange_type_out.id,
@@ -208,6 +210,36 @@ result = not record._has_exchange_record(exchange_type, exchange_type.backend_id
         self.assertTrue(self.consumer_record.exchange_record_ids)
         self.assertEqual(
             self.consumer_record.exchange_record_ids.type_id, self.exchange_type_new
+        )
+
+    def test_form_btn_rule_checked_on_click(self):
+        rule = self.exchange_type_out.rule_ids
+        rule.write({"kind": "form_btn", "enable_snippet": "result = False"})
+        # Another enabled rule of the same type must not allow the click
+        rule.copy({"enable_snippet": "result = True"})
+        record = self.consumer_record.with_context(edi_exchange_type_rule_id=rule.id)
+        with self.assertRaisesRegex(UserError, "not available anymore"):
+            record.edi_create_exchange_record(self.exchange_type_out.id)
+        self.assertFalse(self.consumer_record.exchange_record_ids)
+
+    def test_form_btn_rule_enabled_on_click(self):
+        rule = self.exchange_type_out.rule_ids
+        rule.kind = "form_btn"
+        record = self.consumer_record.with_context(edi_exchange_type_rule_id=rule.id)
+        action = record.edi_create_exchange_record(self.exchange_type_out.id)
+        self.assertEqual(action["res_model"], "edi.exchange.record")
+        self.assertFalse(action["context"].get("edi_exchange_type_rule_id"))
+        self.assertEqual(
+            self.consumer_record.exchange_record_ids.type_id, self.exchange_type_out
+        )
+
+    def test_form_btn_rule_not_checked_without_click(self):
+        self.exchange_type_out.rule_ids.write(
+            {"kind": "form_btn", "enable_snippet": "result = False"}
+        )
+        self.consumer_record.edi_create_exchange_record(self.exchange_type_out.id)
+        self.assertEqual(
+            self.consumer_record.exchange_record_ids.type_id, self.exchange_type_out
         )
 
     def test_form(self):

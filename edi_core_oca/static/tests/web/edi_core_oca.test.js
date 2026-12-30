@@ -3,7 +3,13 @@
     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 */
 import {defineMailModels, startServer} from "@mail/../tests/mail_test_helpers";
-import {defineModels, fields, models, mountView} from "@web/../tests/web_test_helpers";
+import {
+    defineModels,
+    fields,
+    models,
+    mountView,
+    onRpc,
+} from "@web/../tests/web_test_helpers";
 import {expect, test} from "@odoo/hoot";
 import {click} from "@odoo/hoot-dom";
 class Partner extends models.Model {
@@ -26,6 +32,7 @@ test("EDI OCA Test widget", async () => {
         name: "Awesome partner",
         edi_config: {
             1: {
+                id: 11,
                 form: {btn: {label: "EDI Task 01", tooltip: "EDI Task Tooltip"}},
                 type: {
                     id: 1,
@@ -33,6 +40,7 @@ test("EDI OCA Test widget", async () => {
                 },
             },
             2: {
+                id: 22,
                 form: {btn: {label: "EDI Task 02", tooltip: "EDI Task Tooltip"}},
                 type: {
                     id: 2,
@@ -40,6 +48,7 @@ test("EDI OCA Test widget", async () => {
                 },
             },
             3: {
+                id: 33,
                 form: {},
                 type: {
                     id: 1,
@@ -47,6 +56,9 @@ test("EDI OCA Test widget", async () => {
                 },
             },
         },
+    });
+    onRpc("partner", "edi_create_exchange_record", ({kwargs}) => {
+        expect(kwargs.context.edi_exchange_type_rule_id).toBe(11);
     });
     await mountView({
         type: "form",
@@ -72,5 +84,5 @@ test("EDI OCA Test widget", async () => {
     // The one without form, shouldn't be shown
     await click(".o_field_edi_configuration .o_edi_action");
     await expect.waitForSteps(["EDI Launched for 1"]);
-    expect.assertions(3);
+    expect.assertions(4);
 });

@@ -19,7 +19,12 @@ export class EdiConfigurationWidget extends Component {
             this.props.record.resModel,
             "edi_create_exchange_record",
             [[this.props.record.resId], typeId],
-            {context: this.props.record.context}
+            {
+                context: {
+                    ...this.props.record.context,
+                    edi_exchange_type_rule_id: rule.id,
+                },
+            }
         );
         this.action.doAction(action);
     }

@@ -57,7 +57,8 @@ add one or more rule, one per model. On each rule you can define a
 domain or a snippet to activate it. In case of a "Form button" kind, if
 the domain and/ the snippet is/are satisfied, a form btn will appear on
 the top of the form. This button can be used by the end user to manually
-generate an exchange. If there's more than a backend and the exchange
+generate an exchange. The conditions are checked again on click. If
+there's more than a backend and the exchange
 type has not a backend set, a wizard will appear asking to select a
 backend to be used for the exchange.
 
