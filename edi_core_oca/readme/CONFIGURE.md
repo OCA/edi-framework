@@ -100,7 +100,8 @@ No such trigger ships as data, since the periods a database needs are
 its own; the demo data has an hourly and a daily one to copy from.
 
 A scheduled trigger has no originating record, so its configurations run
-on the records linked to them, or once when they are global.
+on the records linked to them, or once when they are global. The
+configurations of an archived exchange type are skipped.
 
 Two complementary lookup modes are available, and they can be combined
 freely on the same flow.
@@ -156,7 +157,8 @@ Compared with global configurations:
   database-wide search; this is the right place to model "this partner
   wants this behaviour" rules
 - **Filtering** is reduced to `trigger` and (optionally) `backend_id`,
-  since the recordset is already narrowed by the relation
+  since the recordset is already narrowed by the relation. The
+  configurations of an archived exchange type are skipped
 - The same `snippet_do` API applies, so a snippet can be reused
   verbatim between global and partner-specific configurations
 
