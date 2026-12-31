@@ -74,6 +74,21 @@ the job is automatically scheduled for the same time tomorrow.
 When **Enable ETA Scheduling** is off, jobs are dispatched immediately as
 usual.
 
+## Job parameters from the context
+
+The parameters of the jobs of the exchange records can be set for one call
+with the context keys `edi_job__<name>`, where `<name>` is `channel`,
+`priority`, `eta`, `description` or `max_retries` (the arguments of
+`with_delay`). They win over the settings of the exchange type, but not over
+the arguments explicitly given to `with_delay` / `delayable`, which win over
+both. The presence of the key matters, not its value. For instance, to run the jobs of a record
+now, whatever the ETA of its exchange type:
+
+    backend.with_context(edi_job__eta=None).create_record(type_code, values)
+
+Developers can allow more names by extending `_job_delay_context_keys` on
+`edi.exchange.record`.
+
 ## Duplicate-job prevention
 
 An identity key is attached to every queued job, so re-triggering an action
