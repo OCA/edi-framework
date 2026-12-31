@@ -201,16 +201,25 @@ class EdiConfiguration(models.Model):
             return self._evaluate_code_snippet(self.snippet_do, **vals)
         return True
 
+    @api.model
+    def _get_usable_type_domain(self):
+        """Exclude the configurations of an archived exchange type.
+
+        No exchange record can be created for an archived type. A configuration
+        without a type is not bound to any exchange, so it is always usable.
+        """
+        return Domain("type_id", "=", False) | Domain("type_id.active", "=", True)
+
     def edi_get_conf(self, trigger, backend=None):
-        domain = [("trigger", "=", trigger)]
+        domain = Domain("trigger", "=", trigger) & self._get_usable_type_domain()
         if backend:
-            domain.append(("backend_id", "=", backend.id))
+            domain &= Domain("backend_id", "=", backend.id)
         else:
             # We will only get confs that have backend_id = False
             # or are equal to self.type_id.backend_id.id
             backend_ids = self.mapped("type_id.backend_id.id")
             backend_ids.append(False)
-            domain.append(("backend_id", "in", backend_ids))
+            domain &= Domain("backend_id", "in", backend_ids)
         return self.filtered_domain(domain)
 
     @api.model
@@ -251,7 +260,8 @@ class EdiConfiguration(models.Model):
         therefore executed once, bound to nothing; any other one is executed
         against each of the records subscribed to it.
         """
-        for conf in self.search([("trigger", "=", trigger_code)]):
+        domain = Domain("trigger", "=", trigger_code) & self._get_usable_type_domain()
+        for conf in self.search(domain):
             if not conf.model_name:
                 # Event triggers fall back on the record that fired them, a
                 # scheduled one has none. Without a model there is not even an

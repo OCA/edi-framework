@@ -1,0 +1,5 @@
+Skip the configurations of an archived exchange type when a record is created or
+written, and in the scheduled triggers.
+
+Before, saving a subscribed record failed with "Exchange type not found". The
+global configurations still react to the events of existing exchange records.

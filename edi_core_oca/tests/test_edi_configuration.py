@@ -279,6 +279,64 @@ class TestEDIConfigurations(EDIBackendCommonTestCase):
         self.assertEqual(exchange_record.type_id, self.exchange_type_out)
         self.assertEqual(exchange_record.edi_exchange_state, "output_sent")
 
+    def test_edi_get_conf_skips_archived_type(self):
+        """An archived exchange type stops its configurations, not the others.
+
+        Scenario:
+            1. Subscribe a record to a configuration with an exchange type, and
+               to one without, both listening to the write of the record.
+            2. Archive the exchange type.
+            3. Write the record.
+        Expected:
+            - The write succeeds and creates no exchange record.
+            - The configuration without an exchange type runs.
+        """
+        untyped_config = self.edi_configuration.create(
+            {
+                "name": "Write Config No Type",
+                "trigger_id": self.write_trigger.id,
+                "snippet_do": "conf.write({'description': record.name})",
+            }
+        )
+        self.consumer_record.edi_config_ids = [Command.link(untyped_config.id)]
+        existing = self.consumer_record.exchange_record_ids
+        self.exchange_type_out.active = False
+
+        self.consumer_record.name = "Archived type"
+
+        self.consumer_record.invalidate_recordset()
+        self.assertEqual(self.consumer_record.exchange_record_ids, existing)
+        self.assertEqual(untyped_config.description, "Archived type")
+
+    def test_cron_run_by_trigger_skips_archived_type(self):
+        """A scheduled configuration of an archived exchange type does not run.
+
+        Scenario:
+            1. Add a configuration with an exchange type, listening to the hourly
+               schedule, and link a consumer record to it.
+            2. Archive the exchange type.
+            3. Run the hourly scheduled action.
+        Expected:
+            - The record is left untouched.
+        """
+        conf = self.edi_configuration.create(
+            {
+                "name": "Hourly Config",
+                "type_id": self.exchange_type_out.id,
+                "trigger_id": self.cron_hourly_trigger.id,
+                "model_id": self.env["ir.model"]._get_id("edi.exchange.consumer.test"),
+                "snippet_do": 'record.write({"ref": "processed"})',
+            }
+        )
+        record = self.env["edi.exchange.consumer.test"].create(
+            {"name": "Linked", "edi_config_ids": [Command.link(conf.id)]}
+        )
+        self.exchange_type_out.active = False
+
+        self.edi_configuration._cron_run_by_trigger("on_cron_hourly")
+
+        self.assertFalse(record.ref)
+
     def test_edi_code_snippet(self):
         expected_value = {
             "todo": True,
